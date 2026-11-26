@@ -1,0 +1,16 @@
+{
+  "ig_user_id": "17841480690973198",
+  "api_host": "https://graph.facebook.com",
+  "api_version": "v26.0",
+
+  "overview_hour": 7,
+  "story_hours_before": 3,
+
+  "league_groups": {
+    "^DOBERMANN": "ZIMSKA LIGA DOBERMANN"
+  },
+  "no_match_stories": ["ZIMSKA LIGA DOBERMANN"],
+  "skip_leagues": [],
+
+  "max_posts_per_run": 15
+}

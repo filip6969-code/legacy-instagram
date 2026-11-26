@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Sports – gledaj uživo</title>
+<meta name="description" content="Utakmice koje se upravo igraju i one koje slijede na Legacy Sports.">
+<link rel="icon" href="https://d36t7dxy4sauub.cloudfront.net/categories/logo-1b60c15ba0e2a5537aad33bddc83df2d49d814027e36e429.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --gold:#d4af5a; --gold2:#f0cd78; --navy:#0c1b3c; --bg:#070d1e; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:linear-gradient(160deg,var(--bg),#111f41 70%); color:#fff;
+         font-family:'Barlow Condensed',system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; padding:28px 16px 40px; }
+  header { text-align:center; margin-bottom:18px; }
+  header img { width:76px; filter:drop-shadow(0 0 18px rgba(212,175,90,.45)); }
+  h1 { font-family:Anton,sans-serif; font-weight:400; font-size:30px; letter-spacing:1px; margin:10px 0 2px; }
+  .sub { color:var(--gold); letter-spacing:4px; font-weight:700; font-size:14px; }
+  main { width:100%; max-width:520px; display:flex; flex-direction:column; gap:12px; }
+  .label { color:var(--gold); letter-spacing:4px; font-weight:700; font-size:15px; margin:10px 0 2px; display:flex; align-items:center; gap:10px; }
+  .label::before,.label::after { content:''; flex:1; height:2px; background:rgba(212,175,90,.5); }
+  a.card { display:grid; grid-template-columns:44px 1fr auto 1fr 44px; align-items:center; gap:8px; padding:12px; border-radius:14px;
+           background:rgba(255,255,255,.05); border:1.5px solid rgba(212,175,90,.35); color:#fff; text-decoration:none; }
+  a.card.live { border-color:#e5484d; background:rgba(229,72,77,.12); }
+  a.card img { width:44px; height:44px; object-fit:contain; }
+  .t { font-weight:700; font-size:16px; line-height:1.05; text-transform:uppercase; }
+  .t.r { text-align:right; }
+  .mid { text-align:center; min-width:62px; }
+  .mid b { display:block; font-family:Anton,sans-serif; font-weight:400; font-size:20px; color:var(--gold2); }
+  .mid small { color:#c9cfdb; font-size:12px; letter-spacing:1px; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#e5484d; margin-right:5px; animation:p 1.2s infinite; }
+  @keyframes p { 50% { opacity:.3; } }
+  .lg { grid-column:1/-1; font-size:12px; letter-spacing:2px; color:#aeb6c8; text-align:center; margin-top:-2px; }
+  .btn { display:block; text-align:center; padding:14px; border-radius:12px; background:var(--gold); color:#0c1428; font-weight:700;
+         letter-spacing:3px; text-decoration:none; margin-top:8px; }
+  .msg { text-align:center; color:#c9cfdb; padding:16px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="https://d36t7dxy4sauub.cloudfront.net/categories/logo-1b60c15ba0e2a5537aad33bddc83df2d49d814027e36e429.png" alt="Legacy Sports">
+  <h1>GLEDAJ UŽIVO</h1>
+  <div class="sub">LEGACY SPORTS</div>
+</header>
+<main id="m"><div class="msg">Tražim utakmice…</div></main>
+<script>
+const API = 'https://legacysports.watch.pixellot.tv/api/event/list';
+const SITE = 'https://www.legacysports.app';
+const list = async (status, size) => {
+  const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ page: 0, size, next: true, count: false, filters: { status } }) });
+  return ((await r.json()).content || {}).entries || [];
+};
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const DAYS = ['NED', 'PON', 'UTO', 'SRI', 'ČET', 'PET', 'SUB'];
+function card(e, live) {
+  const t = e.eventTeams || {}, h = t.homeTeam || {}, a = t.awayTeam || {};
+  const d = new Date(e.gameStartDate), hm = d.toLocaleTimeString('hr-HR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Zagreb' });
+  const day = `${DAYS[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`;
+  const img = x => x.logo ? `<img src="${esc(x.logo)}" alt="">` : '<span></span>';
+  const name = h.name ? null : esc(e.title);
+  return `<a class="card${live ? ' live' : ''}" href="${SITE}/events/${e._id}/">
+    ${img(h)}<span class="t">${esc(h.name) || name}</span>
+    <span class="mid">${live ? '<small><span class="dot"></span>UŽIVO</small>' : `<b>${hm}</b><small>${day}</small>`}</span>
+    <span class="t r">${esc(a.name)}</span>${img(a)}
+    <span class="lg">${esc(e.title)}</span></a>`;
+}
+(async () => {
+  const m = document.getElementById('m');
+  try {
+    const live = await list('live', 20);
+    if (live.length === 1 && !location.search.includes('stay')) { location.replace(`${SITE}/events/${live[0]._id}/`); return; }
+    let html = '';
+    if (live.length) html += '<div class="label">UŽIVO SADA</div>' + live.map(e => card(e, true)).join('');
+    const up = (await list('upcoming', 30)).sort((x, y) => x.gameStartDate - y.gameStartDate).slice(0, live.length ? 6 : 10);
+    if (up.length) html += '<div class="label">SLJEDEĆE UTAKMICE</div>' + up.map(e => card(e, false)).join('');
+    if (!html) html = '<div class="msg">Trenutno nema zakazanih utakmica.</div>';
+    m.innerHTML = html + `<a class="btn" href="${SITE}/">SVE UTAKMICE I SNIMKE</a>`;
+  } catch (e) {
+    location.replace(SITE + '/');
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Legacy Sports – automatski storyji</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body { background:#0b1430; color:#eee; font-family: system-ui, sans-serif; margin:20px; }
+  #out { display:flex; flex-wrap:wrap; gap:16px; }
+  .it { display:flex; flex-direction:column; gap:6px; align-items:center; width:216px; }
+  .it img { width:216px; height:384px; border:1px solid #333; }
+  .it a { color:#d4af5a; font-size:12px; word-break:break-all; }
+</style>
+</head>
+<body>
+<h1 style="font-size:18px">Legacy Sports – storyji iz data.json</h1>
+<div id="out">Generiram...</div>
+<script>
+const GOLD = 'rgb(212,175,90)', GOLD2 = 'rgb(240,205,120)', NAVY = 'rgb(12,27,60)';
+const W = 1080, H = 1920;
+// Legacy štit (isti kao na bannerima)
+const LOGO_URL = 'https://wsrv.nl/?url=d36t7dxy4sauub.cloudfront.net/categories/logo-1b60c15ba0e2a5537aad33bddc83df2d49d814027e36e429.png&w=600&output=png';
+
+const rgb = (c, k = 1, a) => a === undefined ? `rgb(${c.map(v => Math.round(v * k)).join(',')})` : `rgba(${c.map(v => Math.round(v * k)).join(',')},${a})`;
+const slug = s => s.toLowerCase().replace(/[šđčćž]/g, ch => ({ 'š': 's', 'đ': 'd', 'č': 'c', 'ć': 'c', 'ž': 'z' }[ch])).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// učitaj sliku, obreži prozirne rubove, izračunaj dominantnu boju (za sjene i gradijente)
+async function loadImg(src) {
+  const bm = await createImageBitmap(await (await fetch(src)).blob());
+  const c = new OffscreenCanvas(bm.width, bm.height), x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(bm, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height).data;
+  // ako slika nema prozirnost (jpeg s bijelom/crnom pozadinom), ne režemo po alfi
+  let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0, clear = 0;
+  const bins = new Array(12).fill(0).map(() => [0, 0, 0, 0]);
+  for (let y = 0; y < c.height; y++) for (let i = 0; i < c.width; i++) {
+    const p = (y * c.width + i) * 4, a = d[p + 3];
+    if (a <= 20) { clear++; continue; }
+    if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    const r = d[p] / 255, g = d[p + 1] / 255, b = d[p + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), s = mx ? (mx - mn) / mx : 0;
+    if (s < 0.45 || mx < 0.3) continue;
+    let h = mx === mn ? 0 : mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4;
+    const k = Math.floor(((h * 60 + 360) % 360) / 30); bins[k][0] += d[p]; bins[k][1] += d[p + 1]; bins[k][2] += d[p + 2]; bins[k][3]++;
+  }
+  const best = bins.reduce((m, v) => v[3] > m[3] ? v : m, [0, 0, 0, 0]);
+  const color = best[3] > 200 ? [best[0], best[1], best[2]].map(v => Math.round(v / best[3])) : [70, 95, 160];
+  const o = new OffscreenCanvas(x1 - x0 + 1, y1 - y0 + 1); o.getContext('2d').drawImage(c, -x0, -y0);
+  return { img: o, color, opaque: clear < c.width * c.height * 0.02 };
+}
+function initialsCrest(name) { // zamjena kad ekipa nema grb
+  const c = new OffscreenCanvas(400, 400), x = c.getContext('2d');
+  x.beginPath(); x.arc(200, 200, 190, 0, 7); x.fillStyle = 'rgb(22,40,85)'; x.fill(); x.lineWidth = 14; x.strokeStyle = GOLD; x.stroke();
+  const t = name.split(/\s+/).filter(w => w.length > 1).slice(0, 2).map(w => w[0]).join('');
+  x.font = '170px Anton'; x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, 200, 210);
+  return { img: c, color: [70, 95, 160] };
+}
+
+const fitDraw = (x, img, cx, cy, box) => { const s = Math.min(box / img.width, box / img.height); x.drawImage(img, cx - img.width * s / 2, cy - img.height * s / 2, img.width * s, img.height * s); };
+const spaced = (x, t, font, fill, px, py, sp, align, maxW) => {
+  x.save(); x.font = font; x.fillStyle = fill; x.letterSpacing = sp + 'px'; x.textAlign = align || 'left'; x.textBaseline = 'middle';
+  let w = x.measureText(t).width;
+  if (maxW && w > maxW) { const k = maxW / w; x.translate(px, py); x.scale(k, 1); x.fillText(t, 0, 0); w = maxW; } else x.fillText(t, px, py);
+  x.restore(); return w;
+};
+const lined = (x, t, font, fill, cy, sp, len) => {
+  const w = spaced(x, t, font, fill, W / 2, cy, sp, 'center', 760);
+  x.fillStyle = GOLD; x.fillRect(W / 2 - w / 2 - 30 - len, cy - 2, len, 3); x.fillRect(W / 2 + w / 2 + 30, cy - 2, len, 3);
+};
+const nameWidth = (x, t, s) => { x.save(); x.font = `${s}px Anton`; const w = x.measureText(t).width; x.restore(); return w; };
+const skewName = (x, t, px, py, maxW, size, shadowCol, align, sh, min = 20) => {
+  x.save(); let s = size; x.font = `${s}px Anton`; while (x.measureText(t).width > maxW && s > min) { s -= 2; x.font = `${s}px Anton`; }
+  let w = x.measureText(t).width, k = w > maxW ? maxW / w : 1; w *= k;
+  const sx = align === 'center' ? px - w / 2 : align === 'right' ? px - w : px;
+  x.translate(sx, py); x.transform(k, 0, -0.18, 1, 0, 0); x.textBaseline = 'alphabetic';
+  x.fillStyle = shadowCol; x.fillText(t, sh, sh * 0.8); x.fillStyle = '#fff'; x.fillText(t, 0, 0); x.restore(); return s;
+};
+// predugo ime: prve riječi idu u gornji (zlatni) red
+function splitFit(x, prefix, name, maxW, size) {
+  let p = prefix, w = name.split(' ');
+  while (w.length > 1 && nameWidth(x, w.join(' '), size) > maxW * 1.12) { p = (p ? p + ' ' : '') + w.shift(); }
+  return [p, w.join(' ')];
+}
+function leagueParts(l) { const m = l.match(/^(\d\.\s?[A-ZČĆŽŠĐ]+)\s+(.+)$/); return m ? [m[1], m[2]] : [l, '']; }
+
+const bg = (x, col) => {
+  const g = x.createLinearGradient(0, 0, W * 0.4, H); g.addColorStop(0, 'rgb(7,13,30)'); g.addColorStop(0.6, 'rgb(14,27,60)'); g.addColorStop(1, col ? rgb(col, 0.22) : 'rgb(17,31,65)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(255,255,255,0.025)'; x.lineWidth = 1;
+  for (let i = -H; i < W; i += 26) { x.beginPath(); x.moveTo(i, H); x.lineTo(i + H, 0); x.stroke(); }
+};
+const watermark = (x, img, cx, cy, box, a, opaque) => { if (opaque) return; x.save(); x.globalAlpha = a; x.filter = 'grayscale(0.7)'; fitDraw(x, img, cx, cy, box); x.restore(); };
+const bar = (x, h, fs) => {
+  x.fillStyle = NAVY; x.fillRect(0, H - h, W, h); x.fillStyle = GOLD; x.fillRect(0, H - h - 6, W, 6);
+  x.fillStyle = 'rgb(170,130,50)';
+  x.beginPath(); x.moveTo(0, H); x.lineTo(0, H - h); x.lineTo(h * 1.2, H - h); x.lineTo(h * 0.2, H); x.fill();
+  x.beginPath(); x.moveTo(W, H - h); x.lineTo(W, H); x.lineTo(W - h * 1.2, H); x.lineTo(W - h * 0.2, H - h); x.fill();
+  spaced(x, 'UŽIVO   •   SNIMKE   •   SAŽECI', `600 ${fs}px "Barlow Condensed"`, 'rgb(240,240,245)', W / 2, H - h / 2, 5, 'center');
+};
+const badge = (x, cx, cy, h, t) => {
+  x.save(); let fs = Math.round(h * 0.6); x.font = `700 ${fs}px "Barlow Condensed"`; x.letterSpacing = '3px';
+  while (x.measureText(t).width > 900 && fs > 16) { fs -= 1; x.font = `700 ${fs}px "Barlow Condensed"`; }
+  const w = x.measureText(t).width + h * 1.2; const left = cx - w / 2;
+  x.beginPath(); x.moveTo(left + h * 0.3, cy - h / 2); x.lineTo(left + w + h * 0.3, cy - h / 2); x.lineTo(left + w - h * 0.3, cy + h / 2); x.lineTo(left - h * 0.3, cy + h / 2); x.closePath();
+  x.fillStyle = GOLD; x.fill(); x.fillStyle = 'rgb(12,20,40)'; x.textBaseline = 'middle'; x.fillText(t, left + h * 0.6, cy + 1); x.restore();
+};
+const ring = (x, crest, cx, cy, r) => {
+  x.save(); x.beginPath(); x.arc(cx, cy, r + 18, 0, 7); x.strokeStyle = 'rgba(255,255,255,0.12)'; x.lineWidth = 2; x.stroke();
+  const g = x.createRadialGradient(cx, cy, 10, cx, cy, r); g.addColorStop(0, 'rgba(30,55,110,0.9)'); g.addColorStop(1, 'rgba(8,16,40,0.95)');
+  x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = g; x.fill(); x.lineWidth = 6; x.strokeStyle = GOLD; x.stroke();
+  x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 20; x.shadowOffsetY = 8; fitDraw(x, crest, cx, cy, r * 1.4); x.restore();
+};
+const header = (x, logo) => { x.save(); x.shadowColor = 'rgba(212,175,90,0.45)'; x.shadowBlur = 30; fitDraw(x, logo, W / 2, 150, 105); x.restore(); };
+
+// ===== PREGLED KOLA (jedna liga, max ~7 utakmica po storyju) =====
+function drawOverview(x, logo, g, matches, crest, page, pages) {
+  bg(x); watermark(x, logo, W / 2, 1100, 900, 0.05); header(x, logo);
+  lined(x, pages > 1 ? `RASPORED  •  ${page}/${pages}` : 'RASPORED', '700 36px "Barlow Condensed"', GOLD, 270, 8, 150);
+  const [big, sub] = leagueParts(g.league);
+  if (sub) {
+    skewName(x, big, W / 2, 425, 900, 150, 'rgb(150,110,35)', 'center', 9);
+    skewName(x, sub, W / 2, 510, 960, 74, 'rgba(0,0,0,0.6)', 'center', 6);
+  } else skewName(x, big, W / 2, 490, 960, 120, 'rgb(150,110,35)', 'center', 8);
+  spaced(x, g.dates, '600 34px "Barlow Condensed"', 'rgb(215,220,230)', W / 2, 565, 4, 'center', 900);
+  let y = 600, lastDay = null; const ROW = 118, GAP = 12;
+  for (const m of matches) {
+    if (m.date !== lastDay) { y += 40; lined(x, `${m.day}  •  ${m.date}`, '700 34px "Barlow Condensed"', GOLD, y, 6, 120); y += 40; lastDay = m.date; }
+    const h = crest[m.home.logo] || crest['@' + m.home.full], a = crest[m.away.logo] || crest['@' + m.away.full];
+    const pg = x.createLinearGradient(40, 0, 1040, 0);
+    pg.addColorStop(0, rgb(h.color, 1, 0.30)); pg.addColorStop(0.35, 'rgba(12,24,55,0.85)'); pg.addColorStop(0.65, 'rgba(12,24,55,0.85)'); pg.addColorStop(1, rgb(a.color, 1, 0.30));
+    x.beginPath(); x.roundRect(40, y, 1000, ROW, 18); x.fillStyle = pg; x.fill(); x.lineWidth = 2; x.strokeStyle = 'rgba(212,175,90,0.35)'; x.stroke();
+    x.save(); x.shadowColor = 'rgba(0,0,0,0.5)'; x.shadowBlur = 10; x.shadowOffsetY = 4;
+    fitDraw(x, h.img, 105, y + ROW / 2, 86); fitDraw(x, a.img, 975, y + ROW / 2, 86); x.restore();
+    const [hp, hn] = splitFit(x, m.home.prefix, m.home.name, 270, 46), [ap, an] = splitFit(x, m.away.prefix, m.away.name, 270, 46);
+    if (hp) spaced(x, hp, '700 24px "Barlow Condensed"', GOLD, 165, y + 28, 3, 'left', 280);
+    skewName(x, hn, 168, hp ? y + 98 : y + 78, 270, 46, rgb(h.color), 'left', 4, 34);
+    if (ap) spaced(x, ap, '700 24px "Barlow Condensed"', GOLD, 915, y + 28, 3, 'right', 280);
+    skewName(x, an, 912, ap ? y + 98 : y + 78, 270, 46, rgb(a.color), 'right', 4, 34);
+    const bw = 150, bh = 62, cx = W / 2, cy = y + ROW / 2;
+    x.beginPath(); x.moveTo(cx - bw / 2 + 12, cy - bh / 2); x.lineTo(cx + bw / 2 + 12, cy - bh / 2); x.lineTo(cx + bw / 2 - 12, cy + bh / 2); x.lineTo(cx - bw / 2 - 12, cy + bh / 2); x.closePath();
+    x.fillStyle = GOLD; x.fill();
+    x.save(); x.font = '42px Anton'; x.fillStyle = 'rgb(12,20,40)'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(m.time, cx, cy + 2); x.restore();
+    y += ROW + GAP;
+  }
+  spaced(x, 'GLEDAJ UŽIVO  •  LINK U BIO', '700 40px "Barlow Condensed"', '#fff', W / 2, Math.min(y + 60, 1760), 4, 'center');
+  bar(x, 76, 32);
+}
+// podijeli utakmice na storyje tako da stanu (red 130px, naslov dana 80px, prostor 600-1650)
+function paginate(ms) {
+  const pages = []; let cur = [], used = 0, last = null;
+  for (const m of ms) {
+    const cost = 130 + (m.date !== last ? 80 : 0);
+    if (cur.length && used + cost > 1080) { pages.push(cur); cur = []; used = 0; last = null; }
+    used += 130 + (m.date !== last ? 80 : 0); last = m.date; cur.push(m);
+  }
+  if (cur.length) pages.push(cur); return pages;
+}
+
+// ===== STORY PO UTAKMICI =====
+function drawMatch(x, logo, g, m, crest) {
+  const h = crest[m.home.logo] || crest['@' + m.home.full], a = crest[m.away.logo] || crest['@' + m.away.full];
+  bg(x, h.color);
+  watermark(x, h.img, 300, 1150, 900, 0.07, h.opaque); watermark(x, a.img, 800, 1150, 900, 0.07, a.opaque);
+  header(x, logo);
+  const [big, sub] = leagueParts(g.league);
+  badge(x, W / 2, 285, 52, sub ? `${big}  •  ${sub}` : big);
+  ring(x, h.img, 280, 560, 165); ring(x, a.img, 800, 560, 165);
+  skewName(x, 'VS', W / 2 + 6, 595, 200, 96, 'rgb(150,110,35)', 'center', 6);
+  const [hp, hn] = splitFit(x, m.home.prefix, m.home.name, 960, 120), [ap, an] = splitFit(x, m.away.prefix, m.away.name, 960, 120);
+  if (hp) spaced(x, hp, '700 40px "Barlow Condensed"', GOLD, W / 2, 785, 8, 'center', 960);
+  skewName(x, hn, W / 2, 945, 960, 120, rgb(h.color), 'center', 8);
+  lined(x, '–', '700 40px "Barlow Condensed"', GOLD, 1005, 0, 60);
+  if (ap) spaced(x, ap, '700 40px "Barlow Condensed"', GOLD, W / 2, 1060, 8, 'center', 960);
+  skewName(x, an, W / 2, 1215, 960, 120, rgb(a.color), 'center', 8);
+  lined(x, `${m.day}  •  ${m.date}`, '700 46px "Barlow Condensed"', '#fff', 1300, 6, 110);
+  skewName(x, m.time, W / 2, 1470, 600, 160, 'rgb(150,110,35)', 'center', 9);
+  spaced(x, 'GLEDAJ UŽIVO  •  LINK U BIO', '700 38px "Barlow Condensed"', GOLD2, W / 2, 1565, 4, 'center');
+  bar(x, 76, 32);
+}
+
+async function generate(DATA, opts = {}) {
+  const type = opts.type || 'image/jpeg'; // Instagram API prima samo JPEG
+  await Promise.all([document.fonts.load('160px Anton', 'ŠĆŽĐČ AZ0123456789:'), document.fonts.load('700 40px "Barlow Condensed"', 'NK ŠĆŽĐČ'), document.fonts.load('600 36px "Barlow Condensed"', 'UŽIVO SAŽECI')]);
+  const logo = (await loadImg(DATA.legacy_logo || LOGO_URL)).img;
+  const crest = {};
+  for (const g of DATA.groups) for (const m of g.matches) for (const t of [m.home, m.away]) {
+    if (crest[t.logo] || crest['@' + t.full]) continue;
+    const src = DATA.logos[t.logo];
+    try { if (!src) throw 0; crest[t.logo] = await loadImg(src); } catch { crest['@' + t.full] = initialsCrest(t.full); }
+  }
+  const out = [], ext = type === 'image/png' ? 'png' : 'jpg';
+  const blob = c => c.convertToBlob({ type, quality: 0.92 });
+  for (const g of DATA.groups) {
+    const ls = slug(g.league);
+    if (g.overview !== false && g.matches.length >= (opts.minOverview || 2)) {
+      const pages = paginate(g.matches);
+      for (let i = 0; i < pages.length; i++) {
+        const c = new OffscreenCanvas(W, H); drawOverview(c.getContext('2d'), logo, g, pages[i], crest, i + 1, pages.length);
+        out.push({ name: `${ls}_raspored${pages.length > 1 ? '_' + (i + 1) : ''}.${ext}`, kind: 'raspored', league: g.league, link: g.matches[0].category_link, date: g.matches[0].iso.slice(0, 10), blob: await blob(c) });
+      }
+    }
+    for (const m of g.matches) {
+      if (g.stories && !g.stories.includes(m.event_id)) continue;
+      const c = new OffscreenCanvas(W, H); drawMatch(c.getContext('2d'), logo, g, m, crest);
+      out.push({ name: `${ls}_${m.date.replace(/\./g, '')}_${slug(m.home.name)}_vs_${slug(m.away.name)}.${ext}`, kind: 'utakmica', league: g.league, link: m.link, iso: m.iso, event_id: m.event_id, blob: await blob(c) });
+    }
+  }
+  return out;
+}
+
+if (window.DATA) {
+  window.__stories = generate(window.DATA);
+  window.__stories.then(list => {
+    const o = document.getElementById('out'); o.textContent = '';
+    for (const s of list) {
+      const u = URL.createObjectURL(s.blob), d = document.createElement('div'); d.className = 'it';
+      d.innerHTML = `<img src="${u}"><a href="${u}" download="${s.name}">${s.name}</a><span style="font-size:11px">link: ${s.link}</span>`;
+      o.appendChild(d);
+    }
+  }).catch(e => { document.getElementById('out').textContent = 'Greška: ' + e; console.error(e); });
+} else document.getElementById('out').textContent = 'Nema data.js – prvo pokreni fetch_events.py';
+</script>
+</body>
+</html>
