@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'run = normalno, check = samo provjeri token'
+        description: 'run = normalno, check = samo provjeri token, grbovi = povuci grbove s Instagrama'
         default: run
 
 permissions:
@@ -36,6 +36,8 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.mode }}" = "check" ]; then
             python publish.py check
+          elif [ "${{ github.event.inputs.mode }}" = "grbovi" ]; then
+            python grbovi.py
           else
             python publish.py
           fi
