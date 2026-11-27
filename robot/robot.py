@@ -135,8 +135,15 @@ def event_teams(eid):
     return (g.get('team1Id'), g.get('team2Id')), a.get('status'), s
 
 
+def title(m):
+    return f"{m['group']} · {m['home']} vs {m['away']}"
+
+
 def set_teams(eid, m):
-    s, d = api('PATCH', f'/events/{eid}', {'gameInfo': {'team1Id': m['homeId'], 'team2Id': m['awayId']}})
+    s, d = api('PATCH', f'/events/{eid}', {'name': title(m), 'gameInfo': {'team1Id': m['homeId'], 'team2Id': m['awayId']}})
+    if s >= 300:  # ako naslov ne prođe, barem ekipe
+        log('naslov odbijen, šaljem samo ekipe:', s)
+        s, d = api('PATCH', f'/events/{eid}', {'gameInfo': {'team1Id': m['homeId'], 'team2Id': m['awayId']}})
     log(f"PATCH {s}: {m['home']} vs {m['away']} ({m['group']})" + ('' if s < 300 else f' {json.dumps(d)[:200]}'))
     return s < 300
 
