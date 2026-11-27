@@ -135,12 +135,23 @@ def event_teams(eid):
     return (g.get('team1Id'), g.get('team2Id')), a.get('status'), s
 
 
+MAIN_CAT = '6b012f9b6b9d6b74e643af15'
+SEASON = '6b012f6c94c8de7d4e3a1eb5'
+GROUPS = {'2017 B1': '6b0604922143c4abda346c63', '2017 B2': '6b0604936b3807bf16c0ee3b', '2018 A': '6b0604945c2687b7a3b14e89',
+          '2018 B1': '6b0604960c8e9b9501ebe62e', '2018 B2': '6b0604975c2687b7a3b14e92', '2018 B3': '6b0604982143c4abda346cb5',
+          '2019 A': '6b0604992143c4abda346cbe', '2019 B1': '6b06049b5c2687b7a3b14ed4', '2019 B2': '6b06049c6b3807bf16c0ee6d',
+          '2020 A': '6b06049d5c2687b7a3b14ee6', '2020 B': '6b06049e6b3807bf16c0ee83'}
+
+
 def title(m):
     return f"{m['group']} · {m['home']} vs {m['away']}"
 
 
 def set_teams(eid, m):
-    s, d = api('PATCH', f'/events/{eid}', {'name': title(m), 'gameInfo': {'team1Id': m['homeId'], 'team2Id': m['awayId']}})
+    body = {'name': title(m), 'gameInfo': {'team1Id': m['homeId'], 'team2Id': m['awayId']}}
+    if m['group'] in GROUPS:  # live se pojavi na stranici skupine koja trenutno igra
+        body['categories'] = [{'main': MAIN_CAT, 'sub': [SEASON, GROUPS[m['group']]]}]
+    s, d = api('PATCH', f'/events/{eid}', body)
     if s >= 300:  # ako naslov ne prođe, barem ekipe
         log('naslov odbijen, šaljem samo ekipe:', s)
         s, d = api('PATCH', f'/events/{eid}', {'gameInfo': {'team1Id': m['homeId'], 'team2Id': m['awayId']}})
