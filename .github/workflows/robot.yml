@@ -1,0 +1,29 @@
+name: robot (mijenja ekipe u liveu)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check = provjeri login i evente, run = pokreni robota'
+        default: run
+  schedule:
+    - cron: '40 5 28,29 11 *'   # rezerva: 06:40 po našem vremenu, ako robot već ne radi
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: robot
+  cancel-in-progress: false
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Robot
+        env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python robot/robot.py ${{ github.event.inputs.mode || 'run' }}

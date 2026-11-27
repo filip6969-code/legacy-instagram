@@ -1,0 +1,193 @@
+"""Robot za Pixellot: u jednom dugom live eventu mijenja ekipe po rasporedu.
+
+Radi na GitHub Actions (bez ičijeg računala). Login ide preko tajni PIXELLOT_EMAIL i PIXELLOT_PASSWORD.
+
+Načini:
+  python robot/robot.py check   -> samo login + ispiše evente iz robot.json i trenutne ekipe
+  python robot/robot.py run     -> vrti se i mijenja ekipe po satnici (do ~5h40m, onda pokrene sam sebe ponovno)
+
+Postavke su u robot/robot.json:
+  events      : {"YYYY-MM-DD": "<pixellot event id dugog eventa za taj dan>"}
+  offset_min  : koliko minuta NAKON početka utakmice mijenja ekipe (stream kasni nekoliko minuta)
+  delay_min   : kašnjenje terena u odnosu na raspored (mijenja se workflowom "kasnimo")
+"""
+import json, os, sys, time, datetime as dt, urllib.request, urllib.error, zoneinfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+API = 'https://abe.pixellot.tv/api/v3'
+TENANT = 'legacysports'
+TZ = zoneinfo.ZoneInfo('Europe/Zagreb')
+MAX_RUN = 5 * 3600 + 40 * 60
+
+_token = {'v': None, 't': 0}
+
+
+def log(*a):
+    print(dt.datetime.now(TZ).strftime('%H:%M:%S'), *a, flush=True)
+
+
+def http(method, url, body=None, headers=None):
+    h = {'Content-Type': 'application/json', 'Accept': 'application/json'}
+    h.update(headers or {})
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            txt = r.read().decode()
+            return r.status, (json.loads(txt) if txt else {})
+    except urllib.error.HTTPError as e:
+        txt = e.read().decode(errors='replace')
+        try:
+            return e.code, json.loads(txt)
+        except Exception:
+            return e.code, {'raw': txt[:300]}
+
+
+def find_token(obj):
+    """Nađe token u odgovoru logina bez obzira na točan oblik."""
+    if isinstance(obj, dict):
+        for k in ('token', 'accessToken', 'access_token', 'idToken', 'jwt'):
+            if isinstance(obj.get(k), str) and len(obj[k]) > 20:
+                return obj[k]
+        for v in obj.values():
+            t = find_token(v)
+            if t:
+                return t
+    return None
+
+
+def login(force=False):
+    if _token['v'] and not force and time.time() - _token['t'] < 40 * 60:
+        return _token['v']
+    email, pw = os.environ.get('PIXELLOT_EMAIL'), os.environ.get('PIXELLOT_PASSWORD')
+    if not email or not pw:
+        sys.exit('Nema PIXELLOT_EMAIL / PIXELLOT_PASSWORD tajni.')
+    s, d = http('POST', f'{API}/auth/login', {'email': email, 'password': pw})
+    tok = find_token(d) if s < 300 else None
+    if not tok:
+        keys = list(d.keys()) if isinstance(d, dict) else type(d).__name__
+        sys.exit(f'Login nije uspio: HTTP {s}, ključevi odgovora: {keys}')
+    _token.update(v=tok, t=time.time())
+    log('login ok')
+    return tok
+
+
+def api(method, path, body=None):
+    for attempt in range(2):
+        tok = login(force=attempt == 1)
+        s, d = http(method, f'{API}{path}{"&" if "?" in path else "?"}tenant={TENANT}', body,
+                    {'X-Authorization': f'Bearer {tok}'})
+        if s != 401:
+            return s, d
+    return s, d
+
+
+def load_cfg():
+    """robot.json čita svježe s GitHuba (da 'kasnimo' djeluje odmah), a ako ne ide, lokalno."""
+    repo, gh = os.environ.get('GITHUB_REPOSITORY'), os.environ.get('GITHUB_TOKEN')
+    if repo and gh:
+        s, d = http('GET', f'https://api.github.com/repos/{repo}/contents/robot/robot.json?ref=main',
+                    headers={'Authorization': f'Bearer {gh}', 'Accept': 'application/vnd.github.raw+json'})
+        if s == 200 and isinstance(d, dict) and 'events' in d:
+            return d
+    return json.load(open(os.path.join(HERE, 'robot.json'), encoding='utf-8'))
+
+
+def schedule():
+    M = json.load(open(os.path.join(HERE, 'raspored.json'), encoding='utf-8'))
+    for m in M:
+        m['t'] = dt.datetime.fromisoformat(m['start'].replace('Z', '+00:00'))
+        m['day'] = m['t'].astimezone(TZ).date().isoformat()
+    return sorted(M, key=lambda m: m['t'])
+
+
+def current_match(M, cfg, now):
+    shift = dt.timedelta(minutes=cfg.get('offset_min', 5) + cfg.get('delay_min', 0))
+    day = now.astimezone(TZ).date().isoformat()
+    todays = [m for m in M if m['day'] == day]
+    cur = None
+    for m in todays:
+        if now >= m['t'] + shift:
+            cur = m
+    if cur is None and todays:
+        cur = todays[0]  # prije prve utakmice odmah pokaži prvi par
+    return cur, todays
+
+
+def event_teams(eid):
+    s, d = api('GET', f'/events/{eid}')
+    if s >= 300:
+        return None, None, s
+    a = d['data']['attributes']
+    g = a.get('gameInfo') or {}
+    return (g.get('team1Id'), g.get('team2Id')), a.get('status'), s
+
+
+def set_teams(eid, m):
+    s, d = api('PATCH', f'/events/{eid}', {'gameInfo': {'team1Id': m['homeId'], 'team2Id': m['awayId']}})
+    log(f"PATCH {s}: {m['home']} vs {m['away']} ({m['group']})" + ('' if s < 300 else f' {json.dumps(d)[:200]}'))
+    return s < 300
+
+
+def check():
+    login(force=True)
+    cfg = load_cfg()
+    print('offset', cfg.get('offset_min'), 'delay', cfg.get('delay_min'))
+    for day, eid in cfg['events'].items():
+        if not eid:
+            print(day, 'nema event id')
+            continue
+        s, d = api('GET', f'/events/{eid}')
+        if s >= 300:
+            print(day, eid, 'GREŠKA', s, json.dumps(d)[:200])
+            continue
+        a = d['data']['attributes']
+        g = a.get('gameInfo') or {}
+        print(day, eid, a['name'], a['startDateTime'], '-', a['endDateTime'], a['status'], '|', g.get('team1'), 'vs', g.get('team2'))
+
+
+def redispatch():
+    repo, gh = os.environ.get('GITHUB_REPOSITORY'), os.environ.get('GITHUB_TOKEN')
+    if not (repo and gh):
+        return
+    s, d = http('POST', f'https://api.github.com/repos/{repo}/actions/workflows/robot.yml/dispatches',
+                {'ref': 'main', 'inputs': {'mode': 'run'}}, {'Authorization': f'Bearer {gh}'})
+    log('ponovno pokretanje robota:', s)
+
+
+def run():
+    start = time.time()
+    M = schedule()
+    last_day = max(m['day'] for m in M)
+    login(force=True)
+    applied = {}
+    while True:
+        now = dt.datetime.now(dt.timezone.utc)
+        cfg = load_cfg()
+        cur, todays = current_match(M, cfg, now)
+        eid = cfg['events'].get(now.astimezone(TZ).date().isoformat())
+        if cur and eid:
+            key = (eid, cur['homeId'], cur['awayId'])
+            if applied.get(eid) != key:
+                teams, status, s = event_teams(eid)
+                if teams == (cur['homeId'], cur['awayId']):
+                    applied[eid] = key
+                elif status in ('upcoming', 'initializing', 'live') or s >= 300:
+                    if set_teams(eid, cur):
+                        applied[eid] = key
+                else:
+                    log('event je', status, '- ne diram')
+        # kraj: nakon zadnjeg dana i zadnje utakmice
+        last = M[-1]['t'] + dt.timedelta(minutes=60)
+        if now > last:
+            log('raspored gotov, kraj')
+            return
+        if time.time() - start > MAX_RUN:
+            redispatch()
+            return
+        time.sleep(20)
+
+
+if __name__ == '__main__':
+    mode = sys.argv[1] if len(sys.argv) > 1 else 'check'
+    {'check': check, 'run': run}[mode]()

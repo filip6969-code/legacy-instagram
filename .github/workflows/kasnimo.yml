@@ -1,0 +1,22 @@
+name: kasnimo (pomak rasporeda za robota)
+on:
+  workflow_dispatch:
+    inputs:
+      minute:
+        description: 'Koliko minuta teren kasni u odnosu na raspored (0 = vrati na raspored)'
+        default: '5'
+permissions:
+  contents: write
+jobs:
+  kasnimo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<PY
+          import json
+          p='robot/robot.json'; c=json.load(open(p)); c['delay_min']=int('${{ github.event.inputs.minute }}'); json.dump(c,open(p,'w'),indent=1)
+          print(c)
+          PY
+          git config user.name "legacy-bot"; git config user.email "bot@users.noreply.github.com"
+          git commit -am "kasnimo ${{ github.event.inputs.minute }} min" && git push
