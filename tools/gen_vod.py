@@ -29,5 +29,13 @@ def opci():
     return img.convert('RGB')
 os.makedirs('vod',exist_ok=True)
 for e in VOD: cover(e).save(f'vod/{e[0]}.jpg',quality=88,optimize=True,progressive=True)
-opci().save('vod/6b0165086b9d6b74e6454e3a.jpg',quality=88,optimize=True,progressive=True)
+KZ=('6b0165086b9d6b74e6454e3a','2026-11-21T09:35:00Z','DOBERMANN 2026/2027','NK KURILOVEC','NK MLADOST ZABOK')
+U={'NK KURILOVEC':'https://d36t7dxy4sauub.cloudfront.net/events/6b0165086b9d6b74e6454e3a/teams/36f5860d8c42654814eb34c2304cb7e9d22f3a9a047dbf72.png','NK MLADOST ZABOK':'https://d36t7dxy4sauub.cloudfront.net/events/6b0165086b9d6b74e6454e3a/teams/7d2103bbff1cd9ee2bb3984a00b07d5cca59d8ab9ebe8055.png'}
+import hashlib,urllib.request
+for u in U.values():
+    fn='logos/'+hashlib.md5(u.encode()).hexdigest()+'.png'
+    if not os.path.exists(fn): urllib.request.urlretrieve(u,fn)
+_lu=logo_url
+logo_url=lambda n: U.get(n) or _lu(n)
+cover(KZ).save('vod/6b0165086b9d6b74e6454e3a.jpg',quality=88,optimize=True,progressive=True)
 print(sorted(os.listdir('vod')))

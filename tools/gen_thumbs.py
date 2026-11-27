@@ -4,7 +4,7 @@ ANTON='Anton-Regular.ttf'; BAR='BarlowCondensed-SemiBold.ttf'; BARB='BarlowConde
 GOLD=(211,172,54); GOLD_L=(245,214,120); GOLD_D=(150,112,30)
 TZ=zoneinfo.ZoneInfo('Europe/Zagreb'); DAYS=['PONEDJELJAK','UTORAK','SRIJEDA','ČETVRTAK','PETAK','SUBOTA','NEDJELJA']
 HD='/home/claude/grbovi_hd/'
-HDMAP={'NK ZELENGAJ':'zelengaj','NK VELIKA MLAKA':'velika_mlaka','NK ZAPRUĐE':'zaprude','NK ODRA':'odra','NK DINAMO (OO)':'dinamo_oo','NK KOBRE SAMOBOR':'kobre','MŠN LAVIĆI':'lavici'}
+HDMAP={'NK ZELENGAJ':'zelengaj','NK VELIKA MLAKA':'velika_mlaka','NK ZAPRUĐE':'zaprude','NK ODRA':'odra','NK DINAMO (OO)':'dinamo_oo','NK KOBRE SAMOBOR':'kobre','MŠN LAVIĆI':'lavici','NK BAN JELAČIĆ':'ban_jelacic','NK MLADOST (P)':'mladost_petrinja'}
 W,H=1920,1080
 logo=Image.open('logo-ad88710bac0845f6441a1d0dec8ba8339e41787697522199.png').convert('RGBA')
 leg=Image.open('legacy.png').convert('RGBA'); leg=leg.crop(leg.getchannel('A').getbbox())
@@ -59,7 +59,7 @@ def base_name(n):
     return n
 
 def crest(name,url):
-    b=base_name(name)
+    name=name.strip(); b=base_name(name)
     if b in HDMAP: return Image.open(HD+HDMAP[b]+'.png').convert('RGBA')
     if url: return Image.open('logos/'+hashlib.md5(url.encode()).hexdigest()+'.png').convert('RGBA')
     # grb od inicijala
@@ -74,7 +74,9 @@ def split(n):
     pre,_,rest=n.partition(' ')
     return (pre,rest) if pre in ('NK','HNK','ŽNK','MŠN','GNK') else ('',n)
 
+DISPLAY={'NK MLADOST (P)':'NK MLADOST PETRINJA'}
 def name_block(img,cx,y,name):
+    name=DISPLAY.get(name.strip(),name.strip())
     d=ImageDraw.Draw(img); pre,core=split(name)
     size=96; f=ImageFont.truetype(ANTON,size)
     while f.getlength(core)>700 and size>50: size-=4; f=ImageFont.truetype(ANTON,size)
