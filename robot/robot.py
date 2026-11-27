@@ -7,7 +7,7 @@ Načini:
   python robot/robot.py run     -> vrti se i mijenja ekipe po satnici (do ~5h40m, onda pokrene sam sebe ponovno)
 
 Postavke su u robot/robot.json:
-  events      : {"YYYY-MM-DD": "<pixellot event id dugog eventa za taj dan>"}
+  events      : [{"id": "<pixellot event id>", "start": "ISO", "end": "ISO"}, ...]  (dugi eventi, do 3 po danu)
   offset_min  : koliko minuta NAKON početka utakmice mijenja ekipe (stream kasni nekoliko minuta)
   delay_min   : kašnjenje terena u odnosu na raspored (mijenja se workflowom "kasnimo")
 """
@@ -114,6 +114,18 @@ def current_match(M, cfg, now):
     return cur, todays
 
 
+def active_event(cfg, now):
+    """Event koji je sad u tijeku, ili prvi idući danas (da se ekipe postave prije starta)."""
+    evs = [e for e in cfg.get('events', []) if e.get('id')]
+    for e in evs:
+        e['_s'] = dt.datetime.fromisoformat(e['start'].replace('Z', '+00:00'))
+        e['_e'] = dt.datetime.fromisoformat(e['end'].replace('Z', '+00:00'))
+    for e in evs:
+        if e['_s'] - dt.timedelta(minutes=20) <= now < e['_e']:
+            return e
+    return None
+
+
 def event_teams(eid):
     s, d = api('GET', f'/events/{eid}')
     if s >= 300:
@@ -133,17 +145,18 @@ def check():
     login(force=True)
     cfg = load_cfg()
     print('offset', cfg.get('offset_min'), 'delay', cfg.get('delay_min'))
-    for day, eid in cfg['events'].items():
+    for ev in cfg['events']:
+        eid = ev.get('id')
         if not eid:
-            print(day, 'nema event id')
+            print(ev, 'nema event id')
             continue
         s, d = api('GET', f'/events/{eid}')
         if s >= 300:
-            print(day, eid, 'GREŠKA', s, json.dumps(d)[:200])
+            print(eid, 'GREŠKA', s, json.dumps(d)[:200])
             continue
         a = d['data']['attributes']
         g = a.get('gameInfo') or {}
-        print(day, eid, a['name'], a['startDateTime'], '-', a['endDateTime'], a['status'], '|', g.get('team1'), 'vs', g.get('team2'))
+        print(eid, a['name'], a['startDateTime'], '-', a['endDateTime'], a['status'], '|', g.get('team1'), 'vs', g.get('team2'))
 
 
 def redispatch():
@@ -165,7 +178,8 @@ def run():
         now = dt.datetime.now(dt.timezone.utc)
         cfg = load_cfg()
         cur, todays = current_match(M, cfg, now)
-        eid = cfg['events'].get(now.astimezone(TZ).date().isoformat())
+        ev = active_event(cfg, now)
+        eid = ev['id'] if ev else None
         if cur and eid:
             key = (eid, cur['homeId'], cur['awayId'])
             if applied.get(eid) != key:
