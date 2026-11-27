@@ -62,11 +62,14 @@ def login(force=False):
     email, pw = os.environ.get('PIXELLOT_EMAIL'), os.environ.get('PIXELLOT_PASSWORD')
     if not email or not pw:
         sys.exit('Nema PIXELLOT_EMAIL / PIXELLOT_PASSWORD tajni.')
-    s, d = http('POST', f'{API}/auth/login', {'email': email, 'password': pw})
-    tok = find_token(d) if s < 300 else None
+    # Pixellot admin koristi Firebase login (isti javni ključ kao club.pixellot.tv), token ide kao Bearer
+    fb = 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=AIzaSyD2D07zEVw1XhbnAqaz8zkQLFz4txVbahs'
+    s, d = http('POST', fb, {'email': email, 'password': pw, 'returnSecureToken': True},
+                {'Referer': 'https://club.pixellot.tv/', 'Origin': 'https://club.pixellot.tv'})
+    tok = d.get('idToken') if s < 300 and isinstance(d, dict) else None
     if not tok:
-        keys = list(d.keys()) if isinstance(d, dict) else type(d).__name__
-        sys.exit(f'Login nije uspio: HTTP {s}, ključevi odgovora: {keys}')
+        err = (d.get('error') or {}).get('message') if isinstance(d, dict) else d
+        sys.exit(f'Login nije uspio: HTTP {s} {err}')
     _token.update(v=tok, t=time.time())
     log('login ok')
     return tok
