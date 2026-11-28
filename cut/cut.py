@@ -1,27 +1,36 @@
-"""Izrezi komad iz Pixellot VOD HLS-a i probaj ga uploadati kao mp4 event.
-python cut.py <hls_url> <ss_sec> <dur_sec> <name> [create]"""
-import sys, os, json, subprocess, requests
+"""Izrezi tekmu iz Pixellot VOD HLS-a, uploadaj multipartom i napravi VOD event.
+python cut/cut.py <hls> <ss_sec> <dur_sec> <name> <startISO> <team1Id> <team2Id> <main> <sub1,sub2>"""
+import sys, os, json, subprocess, uuid, datetime as dt, requests
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'robot'))
 import robot as R
-hls, ss, dur, name = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
-create = len(sys.argv) > 5 and sys.argv[5] == 'create'
+hls, ss, dur, name, start, t1, t2, main, subs = sys.argv[1:10]
 out = '/tmp/clip.mp4'
-subprocess.run(['ffmpeg','-v','error','-y','-ss',str(ss),'-i',hls,'-t',str(dur),'-c','copy','-bsf:a','aac_adtstoasc','-movflags','+faststart',out], check=True)
-size = os.path.getsize(out); print('CLIP bytes', size)
-pr = subprocess.run(['ffprobe','-v','error','-show_entries','format=duration:stream=width,height,codec_name','-of','json',out],capture_output=True,text=True).stdout
-print('PROBE', pr.replace('\n',' '))
-s, d = R.http('GET', R.API + '/files/signedUrl/temporary?contentType=video/mp4', None, {'X-Authorization': 'Bearer ' + R.login()})
-print('SIGNED', s, json.dumps(d)[:300])
-dd = d.get('data', d); dd = dd.get('attributes', dd) if isinstance(dd, dict) else dd
-url = dd.get('url') or dd.get('signedUrl'); key = dd.get('fileKey') or dd.get('key')
-with open(out,'rb') as f:
-    r = requests.put(url, data=f, headers={'Content-Type':'video/mp4'})
-print('PUT', r.status_code, r.text[:200]); print('FILEKEY', key)
-real = float(json.loads(pr)['format']['duration'])
-body = {"name": name, "tenant": "legacysports", "clubId": "6b012effa0008c882924d9cd",
-        "permission": "club",
-        "categories": [{"main": "6b09f832efeb8f2557544744", "sub": ["6b09f845b9ee9e5c814401db"]}],
-        "mp4FileInfo": {"fileKey": key, "duration": int(real)}}
-open('/tmp/body.json','w').write(json.dumps(body))
+subprocess.run(['ffmpeg','-v','error','-y','-ss',ss,'-i',hls,'-t',dur,'-c','copy','-bsf:a','aac_adtstoasc','-movflags','+faststart',out], check=True)
+size = os.path.getsize(out)
+real = float(json.loads(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','json',out],capture_output=True,text=True).stdout)['format']['duration'])
+print('CLIP', size, real, flush=True)
+H = lambda: {'X-Authorization': 'Bearer ' + R.login()}
+fn = '$' + uuid.uuid4().hex
+s, d = R.http('GET', f'{R.API}/files/multipart-upload-id?fileName={fn}', None, H()); print('UPID', s, str(d)[:120])
+uid = d['data']['uploadId']; parts = []; CH = 100*1024*1024
+with open(out, 'rb') as f:
+    n = 1
+    while True:
+        blob = f.read(CH)
+        if not blob: break
+        s, d = R.http('GET', f'{R.API}/files/multipart-upload-part?' + requests.compat.urlencode({'fileName': fn, 'uploadId': uid, 'partNumber': n}), None, H())
+        url = d['data']['preSignedUrl']
+        r = requests.put(url, data=blob, headers={'Content-Type': 'video/mp4'}); 
+        parts.append({'ETag': r.headers.get('ETag'), 'PartNumber': n}); print('PART', n, r.status_code, flush=True); n += 1
+s, d = R.http('POST', f'{R.API}/files/complete-multipart-upload', {'fileName': fn, 'uploadId': uid, 'parts': parts}, H())
+print('COMPLETE', s, json.dumps(d)[:400]); dd = d.get('data', d)
+st = dt.datetime.fromisoformat(start.replace('Z','+00:00')); en = st + dt.timedelta(seconds=int(real))
+z = lambda t: t.strftime('%Y-%m-%dT%H:%M:%S.000Z')
+body = {"name": name, "clubId": "6b012effa0008c882924d9cd", "status": "vod", "permission": "club",
+        "startDateTime": z(st), "endDateTime": z(en),
+        "gameInfo": {"team1Id": t1, "team2Id": t2},
+        "categories": [{"main": main, "sub": [x for x in subs.split(',') if x]}],
+        "mp4FileInfo": {"key": dd.get('key'), "location": dd.get('location'), "duration": real}}
+print('BODY', json.dumps(body))
 s, d = R.api('POST', '/events', body)
-print('POST', s, json.dumps(d)[:2500])
+print('POST', s, json.dumps(d)[:3000])

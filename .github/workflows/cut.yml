@@ -6,6 +6,11 @@ on:
       ss: {required: true}
       dur: {required: true}
       name: {required: true}
+      start: {required: true}
+      t1: {required: true}
+      t2: {required: true}
+      main: {required: true}
+      subs: {required: false, default: ''}
 permissions: {contents: read}
 concurrency: {group: cut}
 jobs:
@@ -20,4 +25,4 @@ jobs:
       - env:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
-        run: python cut/cut.py "${{ github.event.inputs.hls }}" "${{ github.event.inputs.ss }}" "${{ github.event.inputs.dur }}" "${{ github.event.inputs.name }}"
+        run: python cut/cut.py "${{ github.event.inputs.hls }}" "${{ github.event.inputs.ss }}" "${{ github.event.inputs.dur }}" "${{ github.event.inputs.name }}" "${{ github.event.inputs.start }}" "${{ github.event.inputs.t1 }}" "${{ github.event.inputs.t2 }}" "${{ github.event.inputs.main }}" "${{ github.event.inputs.subs }}"
