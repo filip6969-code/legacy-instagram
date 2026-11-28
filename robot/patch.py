@@ -1,10 +1,14 @@
-import robot as R, json
-for eid in ['6b0a11f22c4e84aed7480c93','6b0a11f35c2687b7a3cd195e','6b0a1165a315a70ed74b4087']:
-    s,d=R.api('GET',f'/events/{eid}')
-    if s!=200: print('ST', eid, 'HTTP', s, str(d)[:200]); continue
-    a=d['data']['attributes']; print('ST', eid, a.get('status'), a.get('startDateTime'), a.get('endDateTime'), a.get('name'))
-s,d=R.api('GET','/events?tenant=legacysports&limit=50&sort=-startDateTime')
-for e in d.get('data',[]):
-    a=e['attributes']
-    if a.get('startDateTime','').startswith('2026-11-28') and a.get('system',{}).get('name','').endswith('82'):
-        print('EV', e['id'], a.get('status'), a.get('startDateTime'), a.get('endDateTime'), a.get('name'))
+import robot as R, json, re
+eid='6b0a11f22c4e84aed7480c93'
+s,d=R.api('GET',f'/events/{eid}'); a=d['data']['attributes']
+print('KEYS', sorted(a.keys()))
+def walk(o,p=''):
+    if isinstance(o,dict):
+        for k,v in o.items(): walk(v,p+'.'+k)
+    elif isinstance(o,list):
+        for i,v in enumerate(o[:5]): walk(v,p+f'[{i}]')
+    elif isinstance(o,str) and ('http' in o or o.endswith(('.mp4','.m3u8'))):
+        print('URL', p, o[:300])
+walk(a)
+for k in ('vod','vods','media','mp4FileInfo','urls','video','assets','production'):
+    if k in a: print('FIELD', k, json.dumps(a[k])[:800])
