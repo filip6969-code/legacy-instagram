@@ -11,4 +11,17 @@ gi=dict(gi); gi['team1Id']="6b0607355c2687b7a3b16a93"; gi['team2Id']="6b0607340c
 for k in list(gi):
     if k.endswith('Logo') or k in ('team1Name','team2Name','team1Score','team2Score','score'): gi.pop(k)
 body['gameInfo']=gi
-s,d=R.api('POST','/events',body); print('POST3', s, json.dumps(d)[:2500])
+gi.pop('team1','');gi.pop('team2','')
+for k in ('team1Short','team2Short','team1Players','team2Players','score1','score2'): gi.pop(k,None)
+body['gameInfo']=gi
+for it in range(12):
+    s,d=R.api('POST','/events',body); print('TRY', it, s, json.dumps(d)[:600])
+    if s<300: print('CREATED', json.dumps(d)[:1500]); break
+    errs=[e for x in d.get('errors',[]) for e in x.get('schemaErrors',[]) if e['schemaPath'].startswith('#/oneOf/0/')]
+    if not errs: break
+    e=errs[0]
+    if e['keyword']=='additionalProperties':
+        obj=body
+        for part in [x for x in e['dataPath'].split('.') if x]: obj=obj[part]
+        obj.pop(e['params']['additionalProperty']); continue
+    print('STOP', e); break
