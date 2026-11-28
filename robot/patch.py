@@ -1,5 +1,11 @@
 import robot as R, json
-H={'X-Authorization':'Bearer '+R.login()}
-for p in ['/files/multipart-upload-id','/files/multipart-upload-id?contentType=video/mp4','/files/multipart-upload-part']:
-    s,d=R.http('GET',R.API+p,None,H); print('MP',p,s,json.dumps(d)[:1500])
-s,d=R.http('POST',R.API+'/files/complete-multipart-upload',{},H); print('MP complete',s,json.dumps(d)[:1500])
+body = {"name": "TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B", "clubId": "6b012effa0008c882924d9cd", "status": "vod", "permission": "club",
+ "system": "69961836d23a5a0499c55b35",
+ "startDateTime": "2026-11-28T07:18:00.000Z", "endDateTime": "2026-11-28T07:53:00.000Z",
+ "gameInfo": {"team1Id": "6b0607355c2687b7a3b16a93", "team2Id": "6b0607340c8e9b9501ec0937"},
+ "categories": [{"main": "6b09f832efeb8f2557544744", "sub": ["6b09f845b9ee9e5c814401db"]}],
+ "mp4FileInfo": {"key": "temporary-video-upload/$5e820e41984045348b9a1b3d6a6fd8cd", "location": "https://pixellot-gl-prod.s3.amazonaws.com/temporary-video-upload%2F%245e820e41984045348b9a1b3d6a6fd8cd", "duration": 2100.002}}
+s,d=R.api('POST','/events',body); print('POST', s, json.dumps(d)[:3000])
+if s>=300:
+    body['system']={"id":"69961836d23a5a0499c55b35"}
+    s,d=R.api('POST','/events',body); print('POST2', s, json.dumps(d)[:3000])
