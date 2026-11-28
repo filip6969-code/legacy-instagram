@@ -5,7 +5,10 @@ body = {"name": "TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B", "clubId":
  "gameInfo": {"team1Id": "6b0607355c2687b7a3b16a93", "team2Id": "6b0607340c8e9b9501ec0937"},
  "categories": [{"main": "6b09f832efeb8f2557544744", "sub": ["6b09f845b9ee9e5c814401db"]}],
  "mp4FileInfo": {"key": "temporary-video-upload/$5e820e41984045348b9a1b3d6a6fd8cd", "location": "https://pixellot-gl-prod.s3.amazonaws.com/temporary-video-upload%2F%245e820e41984045348b9a1b3d6a6fd8cd", "duration": 2100.002}}
-s,d=R.api('POST','/events',body); print('POST', s, json.dumps(d)[:3000])
-if s>=300:
-    body['system']={"id":"69961836d23a5a0499c55b35"}
-    s,d=R.api('POST','/events',body); print('POST2', s, json.dumps(d)[:3000])
+body['system']={"id":"69961836d23a5a0499c55b35"}
+s,d=R.api('GET','/events/6b0a11f22c4e84aed7480c93'); gi=d['data']['attributes']['gameInfo']; print('GI', json.dumps(gi)[:1500])
+gi=dict(gi); gi['team1Id']="6b0607355c2687b7a3b16a93"; gi['team2Id']="6b0607340c8e9b9501ec0937"
+for k in list(gi):
+    if k.endswith('Logo') or k in ('team1Name','team2Name','team1Score','team2Score','score'): gi.pop(k)
+body['gameInfo']=gi
+s,d=R.api('POST','/events',body); print('POST3', s, json.dumps(d)[:2500])
