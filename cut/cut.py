@@ -10,7 +10,7 @@ subprocess.run(['ffmpeg','-v','error','-y','-ss',str(ss),'-i',hls,'-t',str(dur),
 size = os.path.getsize(out); print('CLIP bytes', size)
 pr = subprocess.run(['ffprobe','-v','error','-show_entries','format=duration:stream=width,height,codec_name','-of','json',out],capture_output=True,text=True).stdout
 print('PROBE', pr.replace('\n',' '))
-s, d = R.api('GET', '/files/signedUrl/temporary?contentType=video/mp4')
+s, d = R.http('GET', R.API + '/files/signedUrl/temporary?contentType=video/mp4', None, {'X-Authorization': 'Bearer ' + R.login()})
 print('SIGNED', s, json.dumps(d)[:300])
 dd = d.get('data', d); dd = dd.get('attributes', dd) if isinstance(dd, dict) else dd
 url = dd.get('url') or dd.get('signedUrl'); key = dd.get('fileKey') or dd.get('key')
