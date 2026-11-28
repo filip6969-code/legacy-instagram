@@ -1,0 +1,19 @@
+name: pomak starta eventa
+on:
+  workflow_dispatch:
+    inputs:
+      event: {description: 'Pixellot event id', required: true}
+      start: {description: 'novi start, UTC ISO npr 2026-11-28T07:05:00.000Z', required: true}
+permissions: {contents: read}
+concurrency: {group: pomak}
+jobs:
+  pomak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+        run: cd robot && python pomak.py "${{ github.event.inputs.event }}" "${{ github.event.inputs.start }}"
