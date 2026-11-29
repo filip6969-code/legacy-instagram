@@ -1,10 +1,7 @@
-import robot as R, json, requests
-L=json.load(open('nl_thumbs.json')); H={'X-Authorization':'Bearer '+R.login()}
-for e in L:
-    blob=open(f"../docs/thumbs/2nl/{e['id']}.jpg",'rb').read()
-    s,d=R.http('GET',R.API+'/files/signedUrl/temporary?contentType=image/jpeg',None,{'X-Authorization':'Bearer '+R.login()})
-    dd=d.get('data',d); dd=dd.get('attributes',dd)
-    r=requests.put(dd['url'],data=blob,headers={'Content-Type':'image/jpeg'})
-    s,d=R.api('PATCH','/events/'+e['id'],{'thumbnails':{'hd':dd['fileKey']}})
-    u=(((d.get('data') or {}).get('attributes') or {}).get('thumbnails') or {}).get('hd') if s<300 else None
-    print('TH', e['id'], e['n'], r.status_code, s, (json.dumps(u) if u else str(d)[:200])[:160])
+import robot as R, json
+s,d=R.api('GET','/events?limit=20&sort=-startDateTime&search=USKOK')
+for e in d.get('data',[]):
+    a=e['attributes']
+    if not a.get('startDateTime','').startswith('2026-11-28'): continue
+    keys={k:a.get(k) for k in a if k not in ('graphics','sponsorsBanners','plugins','ppvTickets','urls','thumbnails','gameInfo','streamConfig','metaData','vidSwap')}
+    print('UK', e['id'], json.dumps(keys,ensure_ascii=False)[:1800])
