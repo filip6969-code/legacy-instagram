@@ -13,3 +13,4 @@ for e in d.get('data',[]):
         dur=sum(float(x) for x in re.findall(r'#EXTINF:([\d.]+)',m))
     except Exception as ex: dur=str(ex)[:40]
     print('DUR', e['id'], a['startDateTime'], a['endDateTime'], a.get('name'), dur)
+    print('URL', e['id'], u)
