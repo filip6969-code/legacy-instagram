@@ -31,6 +31,14 @@
   "dry:story:6b06ffa789e13a252bf1067e": {
    "at": "2026-11-29T11:11:10.988747+01:00",
    "file": "docs/stories/2026-11-29/2-nl-kadeti-i-juniori_2911_primorac_vs_inker.jpg"
+  },
+  "dry:overview:2026-11-29:NK SAMOBOR VS NK ZAGREB": {
+   "at": "2026-11-29T20:08:39.944552+01:00",
+   "file": "docs/stories/2026-11-29/nk-samobor-vs-nk-zagreb_raspored.jpg"
+  },
+  "dry:overview:2026-11-29:NK PRIMORAC VS NK INKER": {
+   "at": "2026-11-29T20:08:39.944552+01:00",
+   "file": "docs/stories/2026-11-29/nk-primorac-vs-nk-inker_raspored.jpg"
   }
  }
 }
