@@ -1,7 +1,7 @@
 import robot as R, json
-s,d=R.api('GET','/events?limit=20&sort=-startDateTime&search=USKOK')
-for e in d.get('data',[]):
-    a=e['attributes']
-    if not a.get('startDateTime','').startswith('2026-11-28'): continue
-    keys={k:a.get(k) for k in a if k not in ('graphics','sponsorsBanners','plugins','ppvTickets','urls','thumbnails','gameInfo','streamConfig','metaData','vidSwap')}
-    print('UK', e['id'], json.dumps(keys,ensure_ascii=False)[:1800])
+for eid in ['6b0aee125c2687b7a3d34d8f','6b0af0c049219efd13317b83','6b0ac48849219efd13302426']:
+    s,d=R.api('GET','/events/'+eid); a=d['data']['attributes']
+    print('PRIJE', eid, a.get('name'), a.get('status'), 'isTest=',a.get('isTest'), a.get('permission'), a.get('clubId'))
+    s,d=R.api('PATCH','/events/'+eid,{'isTest':True})
+    print('PATCH', eid, s, str(d)[:300] if s>=300 else '')
+    s,d=R.api('GET','/events/'+eid); print('POSLIJE', eid, 'isTest=', d['data']['attributes'].get('isTest'))
