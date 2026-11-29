@@ -14,3 +14,6 @@ jobs:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
         run: cd robot && python patch.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: out, path: /tmp/out, if-no-files-found: ignore}
