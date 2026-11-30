@@ -11,7 +11,7 @@ for name,short,logo in [('ZIMSKA LIGA DOBERMANN','DOBERMANN','../docs/thumbs/cij
     ex=[t for t in d.get('data',[]) if t['attributes'].get('name')==name]
     if ex: tid=ex[0]['id']; print('POSTOJI',name,tid)
     else:
-        s,d=R.api('POST','/teams',{'name':name,'shortName':short,'color':'#000000','tenant':R.TENANT,'sportType':'soccer','gender':'male','categories':[R.MAIN_CAT]})
+        s,d=R.api('POST','/teams',{'name':name,'shortName':short,'color':'#000000','tenant':R.TENANT,'sportType':'soccer','gender':'male'})
         print('CREATE',name,s,json.dumps(d,ensure_ascii=False)[:300]); tid=d['data']['id']
         s,d=R.api('PATCH','/teams/'+tid,{'logo':up(logo)}); print('LOGO',name,s,'' if s==200 else str(d)[:200])
     ids.append(tid)
