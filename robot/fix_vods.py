@@ -3,6 +3,7 @@ MODE=dry|apply, ONLY=eventId,eventId (opcionalno)"""
 import os, json, datetime as dt, requests
 import robot as R
 MODE=os.environ.get('MODE','dry'); ONLY=[x for x in os.environ.get('ONLY','').split(',') if x]
+FORCE=dict(x.split('=') for x in os.environ.get('FORCE','').split(',') if x)  # adminId=oldEventId (ručno mapiranje)
 M=json.load(open('raspored.json'))
 P=lambda s: dt.datetime.fromisoformat(s.replace('Z','+00:00'))
 s,d=R.api('GET','/events?limit=100&sort=-createdAt&status=vod')
@@ -11,10 +12,13 @@ for e in d.get('data',[]):
     if a.get('clubId')!='6b012effa0008c882924d9cd' or a.get('createdAt','')<'2026-11-28T21' : continue
     if ONLY and e['id'] not in ONLY: continue
     st,en=P(a['startDateTime']),P(a['endDateTime']); mins=(en-st).total_seconds()/60
-    if mins>50 or (a.get('name') or '').startswith('TEST'): continue
-    cand=[m for m in M if st-dt.timedelta(minutes=10)<=P(m['start'])<=en]
-    if not cand: print('NEMA', e['id'], a['startDateTime'], a.get('name')); continue
-    m=min(cand,key=lambda m:abs((P(m['start'])-st).total_seconds()-300))
+    if e['id'] not in FORCE and (mins>50 or (a.get('name') or '').startswith('TEST')): continue
+    if e['id'] in FORCE:
+        m=next(x for x in M if x['oldEventId']==FORCE[e['id']])
+    else:
+        cand=[m for m in M if st-dt.timedelta(minutes=10)<=P(m['start'])<=en]
+        if not cand: print('NEMA', e['id'], a['startDateTime'], a.get('name')); continue
+        m=min(cand,key=lambda m:abs((P(m['start'])-st).total_seconds()-300))
     name=f"{m['group']} · {m['home']} vs {m['away']}"
     gi=dict(a.get('gameInfo') or {}); gi['team1Id']=m['homeId']; gi['team2Id']=m['awayId']
     body={'name':name,'categories':[{'main':R.MAIN_CAT,'sub':[R.SEASON,R.GROUPS[m['group']]]}],'gameInfo':{'team1Id':m['homeId'],'team2Id':m['awayId']}}
