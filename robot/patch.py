@@ -1,12 +1,3 @@
-"""READ-ONLY: imaju li današnji Dobermann VOD-ovi video."""
-import json, robot as R
-s,d=R.api('GET','/events?limit=100&sort=-createdAt&status=vod')
-first=True
-for e in d.get('data',[]):
-    a=e['attributes']
-    if a.get('createdAt','')<'2026-11-30' or a.get('clubId')!='6b012effa0008c882924d9cd': continue
-    if first:
-        print('KEYS',sorted(a.keys())); first=False
-        print('SAMPLE',json.dumps({k:a.get(k) for k in a if any(x in k.lower() for x in ['vod','hls','url','mp4','dur','stream','upload','file','media','proc','ready'])},ensure_ascii=False)[:2500])
-    vk={k:a.get(k) for k in a if any(x in k.lower() for x in ['hls','mp4','duration','vodstatus','processing','uploadstatus'])}
-    print('V',e['id'],a.get('name')[:40],json.dumps(vk,ensure_ascii=False)[:400])
+import os, runpy
+os.environ['ONLY']=','.join(['6b0d9f5db5146de96f047053','6b0d9d6db5146de96f043f8c','6b0d9b78b5146de96f041a57','6b0d997c08748ea43ba9118e','6b0d95ab5c2687b7a3e67523','6b0d939a5c2687b7a3e660dd','6b0d918408748ea43ba8b3b4','6b0d8f9a5c2687b7a3e6255b','6b0d8df04241d7591e4db397','6b0d8c2f4241d7591e4d9cc1','6b0d8a425c2687b7a3e5f128','6b0d83a94241d7591e4d5f0b','6b0d81beb5146de96f0311a1','6b0d7675b5146de96f02af26','6b0d748a5c2687b7a3e546fc','6b0d72a75c2687b7a3e537b0','6b0d70c85c2687b7a3e527e5','6b0d6eed5c2687b7a3e51e43'])
+runpy.run_path('fix_vods.py', run_name='__main__')
