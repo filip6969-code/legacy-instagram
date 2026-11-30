@@ -17,9 +17,16 @@ print('POSTOJI',[c['id'] for c in ex], s)
 if ex: CAT=ex[0]['id']
 elif MODE=='apply':
     s,g=R.api('GET','/categories/6b0604922143c4abda346c63'); ga=g['data']['attributes']
-    post={k:[{'target':p.get('target','None'),'imageUrl':p['imageUrl']} for p in v] for k,v in ga['posters'].items()}
-    body={'name':NAME,'type':'sub','tenant':R.TENANT,'color':ga.get('color','#000000'),'logo':ga['logo'],'posters':post,'permission':'public','isHidden':False}
-    s,c=R.api('POST','/categories',body); print('CREATE',s,json.dumps(c,ensure_ascii=False)[:400]); CAT=c['data']['id']
+    def up(url,ct):
+        b=requests.get(url,timeout=60).content
+        s3,d3=R.http('GET',R.API+f'/files/signedUrl/temporary?contentType={ct}',None,{'X-Authorization':'Bearer '+R.login()})
+        dd=d3.get('data',d3); dd=dd.get('attributes',dd)
+        r=requests.put(dd['url'],data=b,headers={'Content-Type':ct}); print('UP',url[-30:],r.status_code); return dd['fileKey']
+    post={k:[{'target':p.get('target','None'),'imageUrl':up(p['imageUrl'],'image/jpeg')} for p in v] for k,v in ga['posters'].items()}
+    body={'name':NAME,'type':'sub','tenant':R.TENANT,'color':ga.get('color','#000000'),'logo':up(ga['logo'],'image/png'),'posters':post,'permission':'public','isHidden':False}
+    s,c=R.api('POST','/categories',body); print('CREATE',s,json.dumps(c,ensure_ascii=False)[:400])
+    if s>=300: raise SystemExit('kategorija nije kreirana')
+    CAT=c['data']['id']
 else: CAT='(novi)'
 for i,name in L7.items():
     s,e=R.api('GET','/events/'+i); a=e['data']['attributes']
