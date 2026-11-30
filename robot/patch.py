@@ -1,3 +1,3 @@
 import json, robot as R
-for i in ['6b014e1894c8de7d4e3afa68','6b0161d4e92e8299017efc03','6b0a1165a315a70ed74b4087','6b0c5b255c2687b7a3de3877']:
-    s,d=R.api('PATCH','/events/'+i,{'commerceType':'members'}); print('CT',i,'staro=premium',s,'' if s==200 else json.dumps(d)[:250])
+s,d=R.api('GET','/categories/6b0604922143c4abda346c63'); print('SUB',s,json.dumps(d,ensure_ascii=False)[:3000])
+s,d=R.api('GET','/categories/6b012f9b6b9d6b74e643af15/sub?limit=50'); print('SUBS',s,json.dumps([(x['id'],x['attributes'].get('name'),x['attributes'].get('order')) for x in d.get('data',[])],ensure_ascii=False) if s==200 else str(d)[:300])
