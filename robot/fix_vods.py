@@ -17,13 +17,13 @@ for e in d.get('data',[]):
     m=min(cand,key=lambda m:abs((P(m['start'])-st).total_seconds()-300))
     name=f"{m['group']} · {m['home']} vs {m['away']}"
     gi=dict(a.get('gameInfo') or {}); gi['team1Id']=m['homeId']; gi['team2Id']=m['awayId']
-    body={'name':name,'categories':[{'main':R.MAIN_CAT,'sub':[R.SEASON,R.GROUPS[m['group']]]}],'gameInfo':{k:v for k,v in gi.items() if k in ('name','type','team1Id','team2Id','team1Color','team2Color','autoProduction','cameraAutoProduction','numberOfPlayers','gender')}}
+    body={'name':name,'categories':[{'main':R.MAIN_CAT,'sub':[R.SEASON,R.GROUPS[m['group']]]}],'gameInfo':{'team1Id':m['homeId'],'team2Id':m['awayId']}}
     th=f"../docs/thumbs/dobermann-28-29-11/{m['oldEventId']}.jpg"
     print('PLAN', e['id'], a['startDateTime'][5:16], f'{mins:.0f}min', '|', a.get('name'), '->', name, '| thumb', os.path.exists(th))
     if MODE!='apply': continue
     print('OLD', e['id'], json.dumps({'name':a.get('name'),'categories':a.get('categories'),'thumbnails':a.get('thumbnails'),'gameInfo':a.get('gameInfo')},ensure_ascii=False)[:600])
     s2,d2=R.api('PATCH','/events/'+e['id'],body); print('PATCH', e['id'], s2, str(d2)[:200] if s2>=300 else '')
-    if os.path.exists(th):
+    if os.path.exists(th) and not ((a.get('thumbnails') or {}).get('hd') or '').count('thumbnails/'):
         s3,d3=R.http('GET',R.API+'/files/signedUrl/temporary?contentType=image/jpeg',None,{'X-Authorization':'Bearer '+R.login()})
         dd=d3.get('data',d3); dd=dd.get('attributes',dd)
         r=requests.put(dd['url'],data=open(th,'rb').read(),headers={'Content-Type':'image/jpeg'})
