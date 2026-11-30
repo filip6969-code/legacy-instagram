@@ -12,7 +12,7 @@ for e in d.get('data',[]):
     if ONLY and e['id'] not in ONLY: continue
     st,en=P(a['startDateTime']),P(a['endDateTime']); mins=(en-st).total_seconds()/60
     if mins>50 or (a.get('name') or '').startswith('TEST'): continue
-    cand=[m for m in M if st<=P(m['start'])<=en]
+    cand=[m for m in M if st-dt.timedelta(minutes=10)<=P(m['start'])<=en]
     if not cand: print('NEMA', e['id'], a['startDateTime'], a.get('name')); continue
     m=min(cand,key=lambda m:abs((P(m['start'])-st).total_seconds()-300))
     name=f"{m['group']} · {m['home']} vs {m['away']}"
