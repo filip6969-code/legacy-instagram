@@ -15,5 +15,5 @@ print('UKUPNO',len(seen))
 for i,a in sorted(seen.items(), key=lambda x:x[1].get('startDateTime','')):
     hd=((a.get('thumbnails') or {}).get('hd') or '')
     print('EV',i,a.get('status'),a.get('commerceType'),a.get('vodCommerceType'),a.get('isTest'),a.get('startDateTime','')[:16],a.get('endDateTime','')[11:16],'|',(a.get('name') or '')[:50],'| th:', 'custom' if 'thumbnails/' in hd else ('cam' if hd else 'NONE'))
-    if MODE=='apply' and a.get('status')=='vod' and a.get('vodCommerceType')=='premium':
+    if MODE=='apply' and a.get('status') in ('vod','moving-to-vod') and a.get('vodCommerceType')=='premium' and not (a.get('name') or '').startswith('TEST'):
         s2,d2=R.api('PATCH','/events/'+i,{'vodCommerceType':'members'}); print('MEMBERS',i,'staro=premium',s2, '' if s2==200 else str(d2)[:200])
