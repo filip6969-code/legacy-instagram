@@ -6,7 +6,7 @@ os.makedirs('/tmp/out', exist_ok=True)
 s,d=R.api('GET',f'/categories/{R.MAIN_CAT}')
 a=d.get('data',{}).get('attributes',{}) if isinstance(d,dict) else {}
 print('MAIN',s,a.get('name'),json.dumps(a.get('relations'),ensure_ascii=False)[:1500])
-subs=[R.SEASON]+list(R.GROUPS.values())
+subs=list(R.GROUPS.values())
 for c in subs:
     s,d=R.api('GET',f'/categories/{c}'); a=d.get('data',{}).get('attributes',{}) if isinstance(d,dict) else {}
     print('SUB',c,s,a.get('name'),a.get('type'),a.get('isHidden'))
