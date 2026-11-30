@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zimska liga Dobermann – gledaj uživo i snimke</title>
+<meta name="description" content="Sve utakmice Zimske lige Dobermann uživo i na snimci na Legacy Sports.">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --gold:#d4af5a; --gold2:#f0cd78; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(ellipse at top,#3a2c0c 0%,#0b0a07 55%,#070707 100%); color:#fff;
+         font-family:'Barlow Condensed',system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; padding:26px 16px 40px; }
+  header { text-align:center; margin-bottom:14px; }
+  header img { width:120px; filter:drop-shadow(0 0 22px rgba(212,175,90,.45)); }
+  .sub { color:#ddd; letter-spacing:5px; font-weight:600; font-size:15px; margin-top:8px; }
+  h1 { font-family:Anton,sans-serif; font-weight:400; font-size:38px; letter-spacing:1px; margin:4px 0 0;
+       background:linear-gradient(#f6d98a,#b8892e); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  main { width:100%; max-width:460px; display:flex; flex-direction:column; gap:14px; }
+  .pkg { border:1.5px solid rgba(212,175,90,.45); border-radius:16px; padding:18px; background:rgba(255,255,255,.04); position:relative; }
+  .pkg.best { border-color:var(--gold); background:rgba(212,175,90,.09); }
+  .tag { position:absolute; top:-11px; right:14px; background:var(--gold); color:#151005; font-weight:700; font-size:12px; letter-spacing:2px; padding:3px 10px; border-radius:20px; }
+  .name { font-family:Anton,sans-serif; font-size:24px; letter-spacing:.5px; }
+  .price { font-family:Anton,sans-serif; font-size:40px; color:var(--gold2); line-height:1; margin:6px 0 8px; }
+  .price small { font-family:'Barlow Condensed'; font-size:16px; color:#c9c2ad; letter-spacing:1px; }
+  ul { margin:0 0 12px; padding-left:18px; color:#ddd; font-size:17px; line-height:1.35; }
+  .btn { display:block; text-align:center; padding:14px; border-radius:12px; background:var(--gold); color:#151005; font-weight:700;
+         font-size:18px; letter-spacing:3px; text-decoration:none; }
+  .btn.off { background:#3a3a3a; color:#999; pointer-events:none; }
+  .note { font-size:14px; color:#b9b19a; text-align:center; margin-top:8px; }
+  .steps { border-radius:16px; padding:16px 18px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); color:#ddd; font-size:16px; line-height:1.4; }
+  .steps b { color:var(--gold2); }
+  .steps a { color:var(--gold2); }
+  .watch { display:block; text-align:center; padding:13px; border-radius:12px; border:1.5px solid var(--gold); color:var(--gold2);
+           font-weight:700; letter-spacing:3px; text-decoration:none; }
+  footer { margin-top:22px; color:#8a8370; font-size:13px; letter-spacing:2px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Zimska liga Dobermann">
+  <div class="sub">ZIMSKA LIGA DOBERMANN</div>
+  <h1>GLEDAJ LIVE I SNIMKE</h1>
+</header>
+<main>
+  <div class="pkg best">
+    <div class="tag">NAJBOLJA CIJENA</div>
+    <div class="name">CIJELA LIGA</div>
+    <div class="price">39,99 € <small>jednom</small></div>
+    <ul>
+      <li>Sve utakmice do kraja lige, uživo i na snimci</li>
+      <li>Sva godišta i svi tereni</li>
+      <li>Vrijedi do 23.3.2027., bez automatske obnove</li>
+    </ul>
+    <a class="btn" id="b-liga" href="#">KUPI</a>
+    <div class="note" id="n-liga">U prodaji do 31.1.2027.</div>
+  </div>
+  <div class="pkg">
+    <div class="name">VIKEND PASS</div>
+    <div class="price">8 € <small>jedan vikend</small></div>
+    <ul>
+      <li>Sve utakmice tog vikenda uživo i na snimci</li>
+      <li>Plus sve dosadašnje snimke lige</li>
+      <li>Vrijedi 4 dana od kupnje</li>
+    </ul>
+    <a class="btn" id="b-vikend" href="#">KUPI</a>
+    <div class="note" id="n-vikend">U prodaji od petka do nedjelje</div>
+  </div>
+  <div class="steps">
+    <b>Kako kupiti:</b><br>
+    1. Klikni <b>KUPI</b> i prijavi se.<br>
+    2. Nemaš račun? Na prijavi klikni <b>Sign up</b>, registriraj se, pa se vrati ovdje i opet klikni <b>KUPI</b>.<br>
+    3. Upiši karticu i potvrdi. Gotovo, sve utakmice su otključane.
+  </div>
+  <a class="watch" href="https://legacysports.watch.pixellot.tv/category/6b012f9b74538a30b6806b0c/">POGLEDAJ UTAKMICE</a>
+</main>
+<footer>LEGACY SPORTS</footer>
+<script>
+const BASE='https://legacysports.watch.pixellot.tv';
+const buy=id=>BASE+'/auth/login/?redirectUrl='+encodeURIComponent('/auth/sign-up/subscription/buy/'+id+'/');
+const P={
+  liga:{id:'6b0d96f474538a30b681cded',from:'2026-11-30T16:00:00Z',to:'2027-01-31T23:00:00Z',soon:'',over:'Prodaja cijele lige je završila. Uzmi vikend pass.'},
+  vikend:{id:'6b0d96f474538a30b681cdf2',from:'2026-12-03T23:00:00Z',to:'2026-12-06T23:00:00Z',soon:'U prodaji od petka do nedjelje',over:'U prodaji od petka do nedjelje'}
+};
+const now=Date.now();
+for(const k in P){
+  const p=P[k], b=document.getElementById('b-'+k), n=document.getElementById('n-'+k);
+  b.href=buy(p.id);
+  if(now<Date.parse(p.from)){ b.classList.add('off'); b.textContent='USKORO'; n.textContent=p.soon; }
+  else if(now>Date.parse(p.to)){ b.classList.add('off'); b.textContent='NIJE U PRODAJI'; n.textContent=p.over; }
+}
+</script>
+</body>
+</html>
