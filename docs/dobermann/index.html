@@ -74,7 +74,7 @@
   </div>
   <div class="steps">
     <b>Kako kupiti:</b><br>
-    1. Klikni <b>KUPI</b> i prijavi se.<br>
+    1. Klikni <b>KUPI</b>. Ako nisi prijavljen, prvo se prijavi.<br>
     2. Nemaš račun? Na prijavi klikni <b>Sign up</b>, registriraj se, pa se vrati ovdje i opet klikni <b>KUPI</b>.<br>
     3. Upiši karticu i potvrdi. Gotovo, sve utakmice su otključane.
   </div>
@@ -83,7 +83,7 @@
 <footer>LEGACY SPORTS</footer>
 <script>
 const BASE='https://legacysports.watch.pixellot.tv';
-const buy=id=>BASE+'/auth/login/?redirectUrl='+encodeURIComponent('/auth/sign-up/subscription/buy/'+id+'/');
+const buy=id=>BASE+'/account/subscription/buy/'+id+'/';
 const P={
   liga:{id:'6b0d96f474538a30b681cded',from:'2026-11-30T15:40:00Z',to:'2027-01-31T23:00:00Z',soon:'',over:'Prodaja cijele lige je završila. Uzmi vikend pass.'},
   vikend:{id:'6b0d96f474538a30b681cdf2',from:'2026-11-30T15:40:00Z',to:'2027-03-23T23:00:00Z',soon:'Uskoro u prodaji',over:'Liga je završila'}
