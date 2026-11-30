@@ -25,7 +25,7 @@ PKGS=[
 s,d=R.api('GET','/subscriptions?limit=100')
 have={x['attributes']['title']:x['id'] for x in d.get('data',[])}
 for p in PKGS:
-    body=dict(p,access={"sub":subs},isRenewed=False,content=CONTENT,geoBlocking=GEO)
+    body=dict(p,tenant=R.TENANT,access={"sub":subs},isRenewed=False,content=CONTENT,geoBlocking=GEO)
     print('PLAN',json.dumps(body,ensure_ascii=False))
     if p['title'] in have: print('VEC POSTOJI',have[p['title']]); continue
     if MODE!='apply': continue
