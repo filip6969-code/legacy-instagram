@@ -11,7 +11,7 @@ for c in subs:
     s,d=R.api('GET',f'/categories/{c}'); a=d.get('data',{}).get('attributes',{}) if isinstance(d,dict) else {}
     print('SUB',c,s,a.get('name'),a.get('type'),a.get('isHidden'))
 CONTENT={"clip":{"player":True,"game":True,"playerAdvanced":True},"statistics":{"game":True,"team":True},"event":True}
-GEO={"enabled":False,"type":"","countries":[],"regions":[]}
+GEO={"enabled":False}
 PKGS=[
  {"title":"ZIMSKA LIGA DOBERMANN-CIJELA LIGA","price":39.99,"currency":"EUR",
   "description":"Sve utakmice Zimske lige Dobermann uživo i na snimci, do kraja lige\nSva godišta i svi tereni, svaki vikend\nPropustio si tekmu? Snimka te čeka kad god stigneš\nJedna uplata, bez automatske obnove, vrijedi do 23.3.2027.",
