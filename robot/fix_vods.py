@@ -23,6 +23,8 @@ for e in d.get('data',[]):
     if MODE!='apply': continue
     print('OLD', e['id'], json.dumps({'name':a.get('name'),'categories':a.get('categories'),'thumbnails':a.get('thumbnails'),'gameInfo':a.get('gameInfo')},ensure_ascii=False)[:600])
     s2,d2=R.api('PATCH','/events/'+e['id'],body); print('PATCH', e['id'], s2, str(d2)[:200] if s2>=300 else '')
+    if a.get('vodCommerceType')!='members':
+        s5,d5=R.api('PATCH','/events/'+e['id'],{'vodCommerceType':'members'}); print('MEMBERS', e['id'], s5)
     if os.path.exists(th) and not ((a.get('thumbnails') or {}).get('hd') or '').count('thumbnails/'):
         s3,d3=R.http('GET',R.API+'/files/signedUrl/temporary?contentType=image/jpeg',None,{'X-Authorization':'Bearer '+R.login()})
         dd=d3.get('data',d3); dd=dd.get('attributes',dd)
