@@ -29,6 +29,8 @@
          font-size:18px; letter-spacing:3px; text-decoration:none; }
   .btn.off { background:#3a3a3a; color:#999; pointer-events:none; }
   .note { font-size:14px; color:#b9b19a; text-align:center; margin-top:8px; }
+  .free { border-radius:14px; padding:12px 16px; background:rgba(212,175,90,.14); border:1.5px dashed var(--gold); color:#f3e7c4; font-size:17px; text-align:center; line-height:1.35; }
+  .free b { color:var(--gold2); }
   .steps { border-radius:16px; padding:16px 18px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); color:#ddd; font-size:16px; line-height:1.4; }
   .steps b { color:var(--gold2); }
   .steps a { color:var(--gold2); }
@@ -44,6 +46,7 @@
   <h1>GLEDAJ LIVE I SNIMKE</h1>
 </header>
 <main>
+  <div class="free"><b>28./29.11. i 5./6.12. besplatno</b> uz registraciju.<br>Od <b>12.12.</b> utakmice se gledaju samo uz pretplatu.</div>
   <div class="pkg best">
     <div class="tag">NAJBOLJA CIJENA</div>
     <div class="name">CIJELA LIGA</div>
@@ -67,7 +70,7 @@
       <li>Vrijedi 4 dana od kupnje</li>
     </ul>
     <a class="btn" id="b-vikend" href="#">KUPI</a>
-    <div class="note" id="n-vikend">U prodaji od petka do nedjelje</div>
+    <div class="note" id="n-vikend">Najbolje kupiti u petak ili subotu</div>
   </div>
   <div class="steps">
     <b>Kako kupiti:</b><br>
@@ -83,9 +86,9 @@ const BASE='https://legacysports.watch.pixellot.tv';
 const buy=id=>BASE+'/auth/login/?redirectUrl='+encodeURIComponent('/auth/sign-up/subscription/buy/'+id+'/');
 const P={
   liga:{id:'6b0d96f474538a30b681cded',from:'2026-11-30T16:00:00Z',to:'2027-01-31T23:00:00Z',soon:'',over:'Prodaja cijele lige je završila. Uzmi vikend pass.'},
-  vikend:{id:'6b0d96f474538a30b681cdf2',from:'2026-12-03T23:00:00Z',to:'2026-12-06T23:00:00Z',soon:'U prodaji od petka do nedjelje',over:'U prodaji od petka do nedjelje'}
+  vikend:{id:'6b0d96f474538a30b681cdf2',from:'2026-11-30T15:50:00Z',to:'2027-03-23T23:00:00Z',soon:'Uskoro u prodaji',over:'Liga je završila'}
 };
-const PREVIEW=true; // privremeno: gumbi uvijek klikabilni
+const PREVIEW=false;
 const now=Date.now();
 for(const k in P){
   const p=P[k], b=document.getElementById('b-'+k), n=document.getElementById('n-'+k);

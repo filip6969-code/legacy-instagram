@@ -1,11 +1,9 @@
-"""Opisi Dobermann pretplata: dodani highlighti. Staro stanje se ispisuje."""
+"""Vikend pass: prodaja otvorena odmah do kraja lige (Toni). Staro stanje se ispisuje."""
 import os, json
 import robot as R
-NEW={
- '6b0d96f45c2687b7a3e68b9e':"Sve utakmice Zimske lige Dobermann uživo i na snimci, do kraja lige\nSva godišta i svi tereni, svaki vikend\nIzradi highlighte i sačuvaj najbolje trenutke\nJedna uplata, bez automatske obnove, vrijedi do 23.3.2027.",
- '6b0d96f4b5146de96f03e511':"Sve utakmice ovog vikenda uživo i na snimci\nUz to otključane i sve dosadašnje snimke lige\nIzradi highlighte i sačuvaj najbolje trenutke\nVrijedi 4 dana od kupnje, bez automatske obnove",
-}
-for sid,desc in NEW.items():
-    s,d=R.api('GET',f'/subscriptions/{sid}'); print('OLD',sid,json.dumps(d['data']['attributes'].get('description'),ensure_ascii=False))
-    if os.environ.get('MODE')!='apply': continue
-    s,d=R.api('PATCH',f'/subscriptions/{sid}',{'description':desc}); print('PATCH',sid,s,json.dumps(d,ensure_ascii=False)[:300])
+sid='6b0d96f4b5146de96f03e511'
+s,d=R.api('GET',f'/subscriptions/{sid}'); a=d['data']['attributes']; print('OLD',a.get('offerStartDate'),a.get('offerEndDate'))
+if os.environ.get('MODE')=='apply':
+    s,d=R.api('PATCH',f'/subscriptions/{sid}',{'offerStartDate':'2026-11-30T15:50:00.000Z','offerEndDate':'2027-03-23T23:00:00.000Z'})
+    a=d.get('data',{}).get('attributes',{}); print('PATCH',s,a.get('offerStartDate'),a.get('offerEndDate'),json.dumps(d,ensure_ascii=False)[:300] if s!=200 else '')
+s,d=R.api('GET','/subscriptions/6b0d96f45c2687b7a3e68b9e'); a=d['data']['attributes']; print('LIGA',a.get('offerStartDate'),a.get('offerEndDate'),a.get('duration'))
