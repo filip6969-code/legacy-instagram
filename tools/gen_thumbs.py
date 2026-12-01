@@ -3,8 +3,12 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ANTON='Anton-Regular.ttf'; BAR='BarlowCondensed-SemiBold.ttf'; BARB='BarlowCondensed-Bold.ttf'
 GOLD=(211,172,54); GOLD_L=(245,214,120); GOLD_D=(150,112,30)
 TZ=zoneinfo.ZoneInfo('Europe/Zagreb'); DAYS=['PONEDJELJAK','UTORAK','SRIJEDA','ČETVRTAK','PETAK','SUBOTA','NEDJELJA']
-HD='/home/claude/grbovi_hd/'
-HDMAP={'NK ZELENGAJ':'zelengaj','NK VELIKA MLAKA':'velika_mlaka','NK ZAPRUĐE':'zaprude','NK ODRA':'odra','NK DINAMO (OO)':'dinamo_oo','NK KOBRE SAMOBOR':'kobre','MŠN LAVIĆI':'lavici','NK BAN JELAČIĆ':'ban_jelacic','NK MLADOST (P)':'mladost_petrinja'}
+BASE=os.path.dirname(os.path.abspath(__file__)); os.chdir(BASE)
+_HD=[os.path.join(BASE,'..','..','grbovi_hd'),os.path.join(BASE,'..','docs','grbovi_hd')]  # D:\LEGACY raspored, pa raspored repoa
+HD=next((p for p in _HD if os.path.isdir(p)),_HD[0])+os.sep
+# Pixellot zona datuma (1920x1080): ovdje ne smije biti ime, grb ni datum
+ZONE=(0,840,640,1080)
+HDMAP={'NK ZELENGAJ':'zelengaj','NK VELIKA MLAKA':'velika_mlaka','NK ZAPRUĐE':'zaprude','NK ODRA':'odra','NK DINAMO (OO)':'dinamo_oo','NK KOBRE SAMOBOR':'kobre','MŠN LAVIĆI':'lavici','NK BAN JELAČIĆ':'ban_jelacic','NK MLADOST (P)':'mladost_petrinja','NK TRNOVČICA':'trnovcica'}
 W,H=1920,1080
 logo=Image.open('logo-ad88710bac0845f6441a1d0dec8ba8339e41787697522199.png').convert('RGBA')
 leg=Image.open('legacy.png').convert('RGBA'); leg=leg.crop(leg.getchannel('A').getbbox())
@@ -78,11 +82,11 @@ DISPLAY={'NK MLADOST (P)':'NK MLADOST PETRINJA'}
 def name_block(img,cx,y,name):
     name=DISPLAY.get(name.strip(),name.strip())
     d=ImageDraw.Draw(img); pre,core=split(name)
-    size=96; f=ImageFont.truetype(ANTON,size)
+    size=84; f=ImageFont.truetype(ANTON,size)
     while f.getlength(core)>700 and size>50: size-=4; f=ImageFont.truetype(ANTON,size)
     if pre: spaced(d,cx,y,pre,ImageFont.truetype(BARB,40),GOLD,8)
-    d.text((cx+3,y+52+4),core,font=f,fill=(0,0,0),anchor='ma')
-    d.text((cx,y+52),core,font=f,fill=(245,245,245),anchor='ma')
+    d.text((cx+3,y+44+4),core,font=f,fill=(0,0,0),anchor='ma')
+    d.text((cx,y+44),core,font=f,fill=(245,245,245),anchor='ma')
 
 def thumb(e):
     eid,start,title,t1,t2,l1,l2=e[:7]
@@ -97,25 +101,26 @@ def thumb(e):
     spaced(d,W//2,308,gen,fb,GOLD_L,6)
     # grbovi
     for cx,n,u in ((480,t1,l1),(W-480,t2,l2)):
-        C=fit(crest(n,u),420,400); glow_paste(img,C,(cx-C.size[0]//2,600-C.size[1]//2-40),45,0.5)
-        name_block(img,cx,790,n)
-    vs=gold_text('VS',190,skew=0.12); img.alpha_composite(vs,(W//2-vs.size[0]//2,500))
+        C=fit(crest(n,u),340,280); glow_paste(img,C,(cx-C.size[0]//2,535-C.size[1]//2),45,0.5)
+        name_block(img,cx,683,n)
+    vs=gold_text('VS',190,skew=0.12); img.alpha_composite(vs,(W//2-vs.size[0]//2,465))
     # dno
     h=100; d=ImageDraw.Draw(img); d.rectangle((0,H-h,W,H),fill=(6,6,6)); d.rectangle((0,H-h-5,W,H-h),fill=GOLD)
     txt=f"{DAYS[s.weekday()]} {s.day}.{s.month}.{s.year}.   •   {s:%H:%M}"
-    spaced(d,W//2,H-h/2-29,txt,ImageFont.truetype(BAR,50),(240,240,240),6)
+    spaced(d,1010,H-h/2-29,txt,ImageFont.truetype(BAR,50),(240,240,240),6)
     LS=fit(leg,62); img.alpha_composite(LS,(W-390,int(H-h/2-LS.size[1]/2)))
     spaced(ImageDraw.Draw(img),W-185,H-h/2-17,'LEGACY SPORTS',ImageFont.truetype(BAR,30),GOLD,5)
     return img.convert('RGB')
 
 if __name__=='__main__':
     import sys
-    ev=json.load(open('ev.json')); os.makedirs('out',exist_ok=True)
+    OUT=os.environ.get('OUT','out')
+    ev=json.load(open('ev.json',encoding='utf-8')); os.makedirs(OUT,exist_ok=True)
     sel=ev if 'all' in sys.argv else [ev[i] for i in (0,1,4,6,30)]
     for e in sel:
         im=thumb(e); q=90
         while True:
-            im.save(f'out/{e[0]}.jpg',quality=q,optimize=True,progressive=True)
-            if os.path.getsize(f'out/{e[0]}.jpg')<900_000 or q<60: break
+            im.save(f'{OUT}/{e[0]}.jpg',quality=q,optimize=True,progressive=True)
+            if os.path.getsize(f'{OUT}/{e[0]}.jpg')<900_000 or q<60: break
             q-=5
-        print(e[0],e[3],'-',e[4],os.path.getsize(f'out/{e[0]}.jpg')//1024,'KB')
+        print(e[0],e[3],'-',e[4],os.path.getsize(f'{OUT}/{e[0]}.jpg')//1024,'KB')
