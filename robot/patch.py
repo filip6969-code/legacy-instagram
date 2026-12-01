@@ -23,11 +23,12 @@ for p in sorted(glob.glob(IMG + '*.jpg')):
     a = d['data']['attributes']; th = a.get('thumbnails') or {}; hd = th.get('hd') or ''
     custom = '/thumbnails/' in hd and 'd36t7' in hd
     status = 'custom Dobermann' if custom else 'NIJE custom Dobermann, preskacem'
-    if th.get('user'): status = 'ima thumbnails.user, preskacem'; custom = False
+    # thumbnails.user Pixellot sam popuni kopijom hd nakon PATCH-a, zato ne znaci 'tudji' thumbnail
     if MODE == 'apply' and custom:
         oldf.write(json.dumps({'t': dt.datetime.now(dt.timezone.utc).isoformat(), 'id': eid, 'name': a.get('name'), 'old_thumbnails': th}, ensure_ascii=False) + '\n'); oldf.flush()
         key = upload(p); s2, d2 = R.api('PATCH', '/events/' + eid, {'thumbnails': {'hd': key}})
         status = f'PATCH {s2} ' + ('' if s2 < 300 else str(d2)[:200]) + f' key={key}'
     rows.append((eid, a.get('name'), status + ' | stari: ' + hd[-70:]))
 for r in rows: print(MODE, *r, flush=True)
+print(f'UKUPNO {len(rows)} evenata, za prepravak (custom hd): {sum(1 for r in rows if r[2].startswith("custom") or "PATCH 200" in r[2])}', flush=True)
 json.dump(rows, open('/tmp/out/popis.json', 'w'), ensure_ascii=False, indent=1)
