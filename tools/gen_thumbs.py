@@ -107,7 +107,8 @@ def thumb(e):
     # dno
     h=100; d=ImageDraw.Draw(img); d.rectangle((0,H-h,W,H),fill=(6,6,6)); d.rectangle((0,H-h-5,W,H-h),fill=GOLD)
     txt=f"{DAYS[s.weekday()]} {s.day}.{s.month}.{s.year}.   •   {s:%H:%M}"
-    spaced(d,1010,H-h/2-29,txt,ImageFont.truetype(BAR,50),(240,240,240),6)
+    fd=ImageFont.truetype(BAR,50); wd=sum(fd.getlength(c) for c in txt)+6*(len(txt)-1)
+    spaced(d,max(1010,680+wd/2),H-h/2-29,txt,fd,(240,240,240),6)  # lijevi rub teksta najmanje x 680 (zona je do 640)
     LS=fit(leg,62); img.alpha_composite(LS,(W-390,int(H-h/2-LS.size[1]/2)))
     spaced(ImageDraw.Draw(img),W-185,H-h/2-17,'LEGACY SPORTS',ImageFont.truetype(BAR,30),GOLD,5)
     return img.convert('RGB')
