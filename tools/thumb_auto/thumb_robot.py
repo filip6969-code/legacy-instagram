@@ -222,14 +222,23 @@ def real_team(n):
     return bool(c) and not JUNK.match(c) and len(norm(c)) >= 3
 
 
-def logo_for(name, url, club_logos):
+PREFIX = re.compile(r'^(NK|HNK|GNK|ŽNK|HŠK|HNŠK|FK|FC|MŠN)\s+')
+
+
+def logo_for(name, url, club_logos, main_name, main_logo):
     if url:
         return url
     t = team_by_name(name)
     u = find_url((t or {}).get('images') or (t or {}).get('logo')) if t else None
     if u:
         return u
-    return club_logos.get(norm(name))
+    if norm(name) in club_logos:
+        return club_logos[norm(name)]
+    # ekipa je sam klub iz kategorije ("Nk Trnje", "ADRIATIC", "NK TRNJE kadeti")
+    core = norm(PREFIX.sub('', main_name))
+    if main_logo and len(core) >= 4 and core in norm(PREFIX.sub('', G.clean(name))):
+        return main_logo
+    return None
 
 
 # ---------- upload ----------
@@ -263,23 +272,33 @@ def main():
     mains = {k: v for k, v in cats.items() if (v.get('type') or '') == 'main'}
     main_names = {norm(v.get('name')) for v in mains.values()}
     club_logos = {norm(v.get('name')): cat_logo(v) for v in mains.values() if cat_logo(v)}
-    evs = []
-    for st in CFG.get('statuses', ['upcoming', 'vod']):
-        got, how = paged(f'/events?sort=-createdAt&status={st}', SCAN)
-        note(f'eventi {st}:', len(got), 'paging:', how)
-        evs += got
+    evs, how = paged('/events?sort=-createdAt', SCAN)
+    note('eventi:', len(evs), 'paging:', how)
+    from collections import Counter
+    report['statusi'] = dict(Counter(attrs(e).get('status') for e in evs))
+    note('statusi:', report['statusi'])
+    allowed = set(CFG.get('statuses', ['upcoming', 'vod']))
     if evs:
         note('event primjer kljucevi:', sorted(attrs(evs[0]).keys()))
+    done_before = set()
+    if os.path.exists(LOGF):
+        for line in open(LOGF, encoding='utf-8'):
+            try:
+                j = json.loads(line)
+                if j.get('patch', 999) < 300:
+                    done_before.add(j['id'])
+            except Exception:
+                pass
     previews, n = [], 0
     for e in evs:
         e['attributes'] = attrs(e)
         a = e['attributes']
         try:
-            if a.get('status') == 'live':
-                skip('live, ne dira se', e); continue
+            if a.get('status') not in allowed:
+                continue
             if a.get('isTest'):
                 skip('isTest', e); continue
-            if has_custom(a):
+            if has_custom(a) or e['id'] in done_before:
                 continue
             mid, mcat, subs = pick_category(a, cats)
             if mid is None:
@@ -295,7 +314,7 @@ def main():
             label = make_label(main_name, subs, [n1, n2], main_names)
             start = dt.datetime.fromisoformat((a.get('startDateTime') or a.get('createdAt')).replace('Z', '+00:00'))
             ev = dict(main=main_name, label=label, team1=n1, team2=n2,
-                      logo1=logo_for(n1, l1, club_logos), logo2=logo_for(n2, l2, club_logos), start=start)
+                      logo1=logo_for(n1, l1, club_logos, main_name, cat_logo(mcat)), logo2=logo_for(n2, l2, club_logos, main_name, cat_logo(mcat)), start=start)
             out = os.path.join(TMP, e['id'] + '.jpg')
             G.make(ev, out)
             n += 1

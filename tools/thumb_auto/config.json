@@ -1,6 +1,6 @@
 {
-  "mode": "dry",
-  "limit": 40,
+  "mode": "apply",
+  "limit": 50,
   "scan": 0,
   "statuses": ["upcoming", "vod"]
 }

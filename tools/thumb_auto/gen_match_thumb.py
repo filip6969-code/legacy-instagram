@@ -39,6 +39,14 @@ def load_logo(src):
     return im.crop(bb) if bb else im
 
 
+def safe_logo(src):
+    try:
+        return load_logo(src)
+    except Exception as x:
+        print('grb nije dostupan, idu inicijali:', src, x)
+        return None
+
+
 def strip_bg(im):
     """Makne jednoliku pozadinu (bijeli/plavi kvadrat iza grba) flood fillom od rubova."""
     w, h = im.size
@@ -223,8 +231,8 @@ def make(ev, out):
     main = clean(ev['main'])
     label = clean(ev.get('label', ''))
     t1, t2 = clean(ev['team1']), clean(ev['team2'])
-    L1 = load_logo(ev.get('logo1')) or initials_crest(t1)
-    L2 = load_logo(ev.get('logo2')) or initials_crest(t2)
+    L1 = safe_logo(ev.get('logo1')) or initials_crest(t1)
+    L2 = safe_logo(ev.get('logo2')) or initials_crest(t2)
     c1, c2 = dominant(L1), dominant(L2)
     img = background(ev.get('ghost') or GHOST.get(main, main), c1, c2)
     d = ImageDraw.Draw(img)
