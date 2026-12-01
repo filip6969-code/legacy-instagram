@@ -1,0 +1,40 @@
+name: thumbnaili utakmica
+on:
+  schedule:
+    - cron: '17,47 * * * *'   # svakih 30 min
+  push:
+    branches: [main]
+    paths: ['tools/thumb_auto/**', '.github/workflows/thumbs.yml']
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'dry ili apply (prazno = iz config.json)', default: ''}
+permissions:
+  contents: write
+concurrency:
+  group: thumbs
+  cancel-in-progress: false
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pillow
+      - name: Thumbnaili
+        env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: python tools/thumb_auto/thumb_robot.py
+      - name: Spremi izvjestaj i log
+        if: always()
+        run: |
+          git config user.name "legacy-thumb-robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/thumbs/auto logs/thumbs.jsonl 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "thumb robot: izvjestaj $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
+          exit 1
