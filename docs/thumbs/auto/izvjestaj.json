@@ -1,17 +1,16 @@
 {
- "mode": "dry",
- "start": "2026-12-01T00:20:24.798630+00:00",
+ "mode": "apply",
+ "start": "2026-12-01T00:23:43.016176+00:00",
  "notes": [
-  "MODE dry LIMIT 40 SCAN 0",
+  "MODE apply LIMIT 50 SCAN 0",
   "kategorije: 270 paging: offset",
   "kategorija primjer kljucevi: ['color', 'createdAt', 'id', 'isArchived', 'isHidden', 'logo', 'name', 'permission', 'posters', 'socialMediasLinks', 'tenant', 'type', 'updatedAt']",
-  "eventi upcoming: 0 paging: single",
-  "eventi vod: 4762 paging: offset",
+  "eventi: 5392 paging: offset",
+  "statusi: {'vod': 4762, 'moving-to-vod': 302, 'deleted': 328}",
   "event primjer kljucevi: ['allowBettingMode', 'breakdownHighlights', 'categories', 'clubId', 'clubName', 'commerceType', 'correctAPSoccerHighlights', 'createdAt', 'createdBy', 'encoderProfile', 'endDateTime', 'extensions', 'externalStream', 'gameInfo', 'geoBlocking', 'graphics', 'highlights', 'integrations', 'isCoaching', 'isTest', 'location', 'mainBEId', 'media', 'metaData', 'mixerHighlights', 'mlPlayerHighlights', 'name', 'payment', 'permission', 'playerHighlights', 'plugins', 'ppvTickets', 'sponsorsBanners', 'startDateTime', 'status', 'streamConfig', 'streamTargets', 'streamType', 'system', 'tenant', 'thumbnails', 'updatedAt', 'urls', 'useCDN', 'vas', 'vodCommerceType']",
-  "REZULTAT {\"pregledano\": 4762, \"planirano\": 40, \"preskoceno\": {\"isTest\": 690, \"LEGACY TEST\": 2, \"nisu prepoznate dvije prave ekipe\": 33, \"bez kategorije\": 123, \"limit runa (ide idući put)\": 114}, \"greske\": 0}"
+  "REZULTAT {\"pregledano\": 5392, \"napravljeno\": 50, \"preskoceno\": {\"isTest\": 690, \"LEGACY TEST\": 2, \"nisu prepoznate dvije prave ekipe\": 33, \"bez kategorije\": 123, \"limit runa (ide idući put)\": 104}, \"greske\": 0}"
  ],
- "done": [],
- "planned": [
+ "done": [
   "6b0d22814a34ff095a64fc7b | vod | 2026-11-28 | 2. NL KADETI I JUNIORI |  | NK KARLOVAC 1919 vs ZAGOREC | grb1=da grb2=inicijali",
   "6b0c81ee8e47e35046ba9ddd | vod | 2026-11-29 | 2. NL KADETI I JUNIORI |  | NK HALUBJAN vs NK ADRIATIC | grb1=da grb2=da",
   "6b0c7dc58e47e35046ba7eab | vod | 2026-11-29 | 2. NL KADETI I JUNIORI |  | NK HALUBJAN vs NK ADRIATIC | grb1=da grb2=da",
@@ -20,7 +19,7 @@
   "6b0c68135c2687b7a3deaa31 | vod | 2026-11-29 | 2. NL KADETI I JUNIORI |  | NK PRIMORAC vs NK INKER | grb1=da grb2=da",
   "6b0c5fa26fd0e1bbdc77577a | vod | 2026-11-29 | 2. NL KADETI I JUNIORI |  | NK PRIMORAC vs NK INKER | grb1=da grb2=da",
   "6b0a97356e2161d58c5cef1a | vod | 2026-11-28 | NK PRIMORAC | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK ABECEDA vs NK PRIMORAC | grb1=da grb2=da",
-  "6b07fae2ffeca3a88cecba43 | vod | 2026-11-25 | NK ADRIATIC | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | ADRIATIC vs VILLAREAL | grb1=inicijali grb2=inicijali",
+  "6b07fae2ffeca3a88cecba43 | vod | 2026-11-25 | NK ADRIATIC | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | ADRIATIC vs VILLAREAL | grb1=da grb2=inicijali",
   "6b016f54a0008c882926eb60 | vod | 2026-11-21 | NK PRIMORAC | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK PRIMORAC vs NK ARBANASI | grb1=da grb2=da",
   "6aff68a94027b531c5858c8e | vod | 2026-11-18 | 2. NL KADETI I JUNIORI |  | NK SAMOBOR vs NK JASKA VINOGRADAR | grb1=da grb2=inicijali",
   "6aff606d6b9d6b74e632c9f1 | vod | 2026-11-18 | 2. NL KADETI I JUNIORI |  | NK SAMOBOR vs NK JASKA VINOGRADAR | grb1=da grb2=inicijali",
@@ -51,8 +50,19 @@
   "6ad0b39f7e43f8273c2ddbe4 | vod | 2026-10-15 | PRVI KORACI | GODIŠTE 2016  ·  GODIŠTE 2017 | NK SOLIN 2016 vs NK POMAK 2016 | grb1=da grb2=da",
   "6ad0b2ed4ebc16749ddc3030 | vod | 2026-10-15 | PRVI KORACI | GODIŠTE 2016  ·  GODIŠTE 2017 | NK ADRIATIC 2017 vs HNK JADRAN 2017 | grb1=da grb2=da",
   "6aac2f4302606a8ecf37cf55 | vod | 2026-09-17 | DALMATINKO CUP | U-11 (2015) | NK RUDEŠ vs RUDEŠ U9 | grb1=da grb2=da",
-  "6a97c7bc11635c7d72bb51f7 | vod | 2026-09-02 | NK TRNJE | SENIORI | NK TRNJE vs NK DUGO SELO | grb1=da grb2=da"
+  "6a97c7bc11635c7d72bb51f7 | vod | 2026-09-02 | NK TRNJE | SENIORI | NK TRNJE vs NK DUGO SELO | grb1=da grb2=da",
+  "6a8be5bac5babb60cc88f505 | vod | 2026-08-22 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs HRV DRAGOVOLJAC | grb1=da grb2=inicijali",
+  "6a8990c9c5babb60cc822bec | vod | 2026-08-22 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs HRV DRAGOVOLJAC | grb1=da grb2=inicijali",
+  "6a8866b208d4773089315488 | vod | 2026-08-21 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs HNK HAJDUK(S) | grb1=da grb2=inicijali",
+  "6a84a0c3854e2735a85def5c | vod | 2026-08-18 | NK TRNJE | SENIORI | NK TRNJE vs LOKSA | grb1=da grb2=inicijali",
+  "6a8167417dc57fe46b27ceb3 | vod | 2026-08-14 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs DUBRAVA | grb1=da grb2=inicijali",
+  "6a815278cde9ef6fe228679a | vod | 2026-08-14 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs DUBRAVA | grb1=da grb2=inicijali",
+  "6a805004f5af2e5686d34300 | vod | 2026-08-14 | NK TRNJE | SENIORI | NK DINAMO OO vs NK TRNJE | grb1=inicijali grb2=da",
+  "6a7f2c1df5af2e5686ce5d7d | vod | 2026-08-14 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs HNK SIBENIK | grb1=da grb2=inicijali",
+  "6a7f098bdf7191d2daa7486f | vod | 2026-08-14 | NK TRNJE | SENIORI | NK KARLOVAC vs NK TRNJE | grb1=da grb2=da",
+  "6a7edb1df5af2e5686cd2bf9 | vod | 2026-08-14 | NK TRNJE | SENIORI | NK TRNJE vs RIJEKA | grb1=da grb2=inicijali"
  ],
+ "planned": [],
  "skipped": {
   "isTest": [
    "6b0d4d5d4241d7591e4bcda3 | 2026-11-30 | NK Rudeš",
@@ -911,16 +921,6 @@
    "69c25aa630eaf36541f1eddc | 2026-03-21 | NK Trnje vs Lučko"
   ],
   "limit runa (ide idući put)": [
-   "6a8be5bac5babb60cc88f505 | 2026-08-22 | NK KARLOVAC 1919 vs Hrv Dragovoljac",
-   "6a8990c9c5babb60cc822bec | 2026-08-22 | NK KARLOVAC 1919 vs Hrv Dragovoljac",
-   "6a8866b208d4773089315488 | 2026-08-21 | HNK ZADAR vs HNK Hajduk(S)",
-   "6a84a0c3854e2735a85def5c | 2026-08-18 | NK Trnje vs Loksa",
-   "6a8167417dc57fe46b27ceb3 | 2026-08-14 | NK KARLOVAC 1919 vs Dubrava",
-   "6a815278cde9ef6fe228679a | 2026-08-14 | NK KARLOVAC 1919 vs Dubrava",
-   "6a805004f5af2e5686d34300 | 2026-08-14 | NK Dinamo OO vs NK Trnje",
-   "6a7f2c1df5af2e5686ce5d7d | 2026-08-14 | HNK ZADAR vs Hnk Sibenik",
-   "6a7f098bdf7191d2daa7486f | 2026-08-14 | NK Karlovac vs NK Trnje",
-   "6a7edb1df5af2e5686cd2bf9 | 2026-08-14 | NK Trnje vs Rijeka",
    "6a7ebab52c79da7271d6f09f | 2026-08-14 | NK Trnje vs Rijeka",
    "6a7e07c7b60c9d293e48ea3a | 2026-08-13 | NK Trnje vs Kusta",
    "6a7c9d97f4a867acbdd7ba18 | 2026-08-12 | NK KARLOVAC 1919 vs Pomorac",
@@ -1028,16 +1028,21 @@
   ]
  },
  "errors": [],
- "end": "2026-12-01T00:22:25.793386+00:00",
+ "statusi": {
+  "vod": 4762,
+  "moving-to-vod": 302,
+  "deleted": 328
+ },
+ "end": "2026-12-01T00:27:21.626990+00:00",
  "counts": {
-  "pregledano": 4762,
-  "planirano": 40,
+  "pregledano": 5392,
+  "napravljeno": 50,
   "preskoceno": {
    "isTest": 690,
    "LEGACY TEST": 2,
    "nisu prepoznate dvije prave ekipe": 33,
    "bez kategorije": 123,
-   "limit runa (ide idući put)": 114
+   "limit runa (ide idući put)": 104
   },
   "greske": 0
  }
