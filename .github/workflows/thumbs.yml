@@ -33,7 +33,8 @@ jobs:
         run: |
           git config user.name "legacy-thumb-robot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/thumbs/auto logs/thumbs.jsonl 2>/dev/null || true
+          git add docs/thumbs/auto 2>/dev/null || true
+          [ -f logs/thumbs.jsonl ] && git add logs/thumbs.jsonl || true
           git diff --cached --quiet && exit 0
           git commit -q -m "thumb robot: izvjestaj $(date -u +%FT%TZ)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
