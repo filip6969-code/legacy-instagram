@@ -21,7 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CFG_PATH = os.path.join(HERE, 'sakrij_testove.json')
 LOG_PATH = os.path.join(ROOT, 'logs', 'sakrij_testove.jsonl')
-JAVNI_API = 'https://legacysports.watch.pixellot.tv/api/event/list'
+IZVJESTAJ_PATH = os.path.join(ROOT, 'logs', 'sakrij_testove_zadnji.md')  # izvještaj zadnjeg runa (prepisuje se)
+JAVNI_API ='https://legacysports.watch.pixellot.tv/api/event/list'
 TZ = zoneinfo.ZoneInfo('Europe/Zagreb')
 UTC = dt.timezone.utc
 
@@ -337,6 +338,10 @@ def ispisi(linije):
     put = os.environ.get('GITHUB_STEP_SUMMARY')
     if put:
         with open(put, 'a', encoding='utf-8') as f:
+            f.write(tekst)
+        # isti tekst i u repo (summary se vidi samo prijavljenima); workflow ga commita uz log
+        os.makedirs(os.path.dirname(IZVJESTAJ_PATH), exist_ok=True)
+        with open(IZVJESTAJ_PATH, 'w', encoding='utf-8') as f:
             f.write(tekst)
 
 

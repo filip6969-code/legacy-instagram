@@ -38,13 +38,12 @@ jobs:
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || github.event_name == 'schedule' && vars.SAKRIJ_TESTOVE_MODE || 'dry' }}
           LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.limit || '' }}
         run: python robot/sakrij_testove.py
-      - name: Spremi log
+      - name: Spremi log i izvjestaj
         if: always()
         run: |
-          [ -f logs/sakrij_testove.jsonl ] || exit 0
           git config user.name "legacy-sakrij-testove"
           git config user.email "actions@users.noreply.github.com"
-          git add logs/sakrij_testove.jsonl
+          for f in logs/sakrij_testove.jsonl logs/sakrij_testove_zadnji.md; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet && exit 0
           git commit -q -m "sakrij_testove: log $(date -u +%FT%TZ)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
