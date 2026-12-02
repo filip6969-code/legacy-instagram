@@ -1,0 +1,48 @@
+name: sakrij testove
+on:
+  schedule:
+    - cron: '17 2 * * *'   # 03:17 Europe/Zagreb zimi (UTC+1). Ljeti (UTC+2) je to 04:17.
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry = samo popis, apply = sakrij (isTest true)'
+        type: choice
+        options: [dry, apply]
+        default: dry
+      limit:
+        description: 'najviše evenata u jednom applyju (ako ih je više, ne sakrije nijedan)'
+        default: '20'
+permissions:
+  contents: write   # samo zbog commita logs/sakrij_testove.jsonl
+concurrency:
+  group: sakrij-testove
+  cancel-in-progress: false
+jobs:
+  sakrij:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Unit testovi
+        run: python -m unittest discover -s robot -p "test_sakrij_testove.py"
+      - name: Sakrij testove
+        env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          # ručno: iz inputa. Cron: iz repo varijable SAKRIJ_TESTOVE_MODE (ako je nema = dry), limit iz configa.
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || vars.SAKRIJ_TESTOVE_MODE || 'dry' }}
+          LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.limit || '' }}
+        run: python robot/sakrij_testove.py
+      - name: Spremi log
+        if: always()
+        run: |
+          [ -f logs/sakrij_testove.jsonl ] || exit 0
+          git config user.name "legacy-sakrij-testove"
+          git config user.email "actions@users.noreply.github.com"
+          git add logs/sakrij_testove.jsonl
+          git diff --cached --quiet && exit 0
+          git commit -q -m "sakrij_testove: log $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
+          exit 1
