@@ -1,0 +1,17 @@
+{
+  "sati_nakon_kraja": 24,
+  "max_kratko_min": 10,
+  "limit_cron": 20,
+  "pauza_s": 0.3,
+  "legacy_test": {
+    "main": ["6b09f832efeb8f2557544744"],
+    "sub": ["6b09f845b9ee9e5c814401db", "6b09f845d082758571f5aea3"]
+  },
+  "zadrzi_kamere": [
+    {
+      "opis": "kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip ručno ne makne ovaj blok.",
+      "kamere": ["69961836d23a5a0499c55b35", "LEM76-4025-B13582"],
+      "datumi": ["2026-12-02"]
+    }
+  ]
+}

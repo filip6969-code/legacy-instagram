@@ -1,0 +1,186 @@
+"""Unit testovi za klasificiraj (bez mreže). Pokretanje: python -m unittest discover -s robot -p "test_sakrij_testove.py" -v"""
+import os, sys, copy, unittest, datetime as dt
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sakrij_testove as S
+
+SADA = dt.datetime(2026, 12, 3, 12, 0, tzinfo=dt.timezone.utc)
+LT_MAIN, LT_A, LT_B = '6b09f832efeb8f2557544744', '6b09f845b9ee9e5c814401db', '6b09f845d082758571f5aea3'
+DOBERMANN, SEZONA, SKUPINA, CIJELI = '6b012f9b6b9d6b74e643af15', '6b012f6c94c8de7d4e3a1eb5', '6b06049c6b3807bf16c0ee6d', '6b0da97ef6d34768b62f8419'
+PRAVA = [{'main': DOBERMANN, 'sub': [SEZONA, SKUPINA]}]
+LEGACY_TEST = [{'main': LT_MAIN, 'sub': [LT_A]}]
+KAMERA_82 = {'id': '69961836d23a5a0499c55b35', 'name': 'LEM76-4025-B13582'}
+KAMERA_65 = {'id': '6990000000000000000000aa', 'name': 'LEM76-0000-B00065'}
+CFG = {
+    'sati_nakon_kraja': 24, 'max_kratko_min': 10,
+    'legacy_test': {'main': [LT_MAIN], 'sub': [LT_A, LT_B]},
+    'zadrzi_kamere': [{'opis': 'kamera 82', 'kamere': ['69961836d23a5a0499c55b35', 'LEM76-4025-B13582'], 'datumi': ['2026-12-02']}],
+}
+
+
+def ev(name, cats=None, status='vod', start='2026-11-28T09:00:00.000Z', minuta=60, is_test=False, system=None):
+    s = dt.datetime.fromisoformat(start.replace('Z', '+00:00'))
+    e = s + dt.timedelta(minutes=minuta)
+    return {'id': 'x' * 24, 'attributes': {'name': name, 'status': status, 'isTest': is_test, 'categories': cats or [],
+                                           'startDateTime': s.isoformat().replace('+00:00', 'Z'),
+                                           'endDateTime': e.isoformat().replace('+00:00', 'Z'), 'system': system or KAMERA_65}}
+
+
+def k(e):
+    return S.klasificiraj(e, CFG, SADA)
+
+
+class Zadani(unittest.TestCase):
+    def test_test_rez_u_legacy_test(self):
+        self.assertEqual(k(ev('TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B', LEGACY_TEST)), 'SAKRIJ')
+
+    def test_test_vs_test_bez_kategorije(self):
+        self.assertEqual(k(ev('Test vs Test')), 'SAKRIJ')
+
+    def test_samo_test(self):
+        self.assertEqual(k(ev('test')), 'SAKRIJ')
+
+    def test_zadrzi_s_kvacicom(self):
+        self.assertEqual(k(ev('TEST ZADRŽI kamera 82 probni')), 'ZADRZI')
+
+    def test_zadrzi_bez_kvacice(self):
+        self.assertEqual(k(ev('Test Zadrzi 3')), 'ZADRZI')
+
+    def test_prava_utakmica(self):
+        self.assertIsNone(k(ev('2019 B2 · NK ZAPRUĐE vs NK ODRA B', PRAVA, minuta=24)))
+
+    def test_cijeli_prijenos(self):
+        cats = [{'main': DOBERMANN, 'sub': [SEZONA, CIJELI]}]
+        self.assertIsNone(k(ev('Nedjelja 29.11. · Cijeli prijenos 18:58–19:56', cats, start='2026-11-29T17:58:00Z', minuta=58)))
+
+    def test_protest_contest(self):
+        self.assertIsNone(k(ev('NK Protest vs NK Contest', PRAVA)))
+
+    def test_live_s_test_u_nazivu(self):
+        self.assertIsNone(k(ev('TEST live kamera', status='live')))
+
+
+class Zadrzi(unittest.TestCase):
+    def test_vise_razmaka_tocka_i_sredina_naziva(self):
+        for n in ('TEST  ZADRŽI', 'test.zadrzi', 'proba Test   Zadrži 2', 'NK A vs NK B test zadrži', 'testzadrzi', 'TEST . ZADRZI'):
+            self.assertEqual(k(ev(n)), 'ZADRZI', n)
+
+    def test_razlozena_kvacica(self):
+        self.assertEqual(k(ev('test zadrži')), 'ZADRZI')  # z + kombinirajuća kvačica
+
+    def test_zadrzi_ima_prednost_pred_legacy_test(self):
+        self.assertEqual(k(ev('TEST ZADRŽI rez', LEGACY_TEST)), 'ZADRZI')
+
+    def test_zadrzi_i_kad_je_live(self):
+        self.assertEqual(k(ev('test zadrži', status='live')), 'ZADRZI')
+
+    def test_kamera_82_na_dan_iznimke(self):
+        self.assertEqual(k(ev('Test vs Test', start='2026-12-02T10:00:00Z', system=KAMERA_82)), 'ZADRZI')
+
+    def test_kamera_82_system_kao_string(self):
+        self.assertEqual(k(ev('test', start='2026-12-02T10:00:00Z', system='69961836d23a5a0499c55b35')), 'ZADRZI')
+
+    def test_kamera_82_ponoc_po_zagrebu(self):
+        # 1.12. 23:30 UTC je 2.12. 00:30 u Zagrebu
+        self.assertEqual(k(ev('test', start='2026-12-01T23:30:00Z', system=KAMERA_82)), 'ZADRZI')
+        # 2.12. 23:30 UTC je već 3.12. u Zagrebu, a kraj je mlađi od 24 h
+        self.assertIsNone(k(ev('test', start='2026-12-02T23:30:00Z', system=KAMERA_82)))
+
+    def test_kamera_82_drugi_dan_nije_iznimka(self):
+        self.assertEqual(k(ev('test', start='2026-11-30T10:00:00Z', system=KAMERA_82)), 'SAKRIJ')
+
+    def test_druga_kamera_na_dan_iznimke(self):
+        # 2.12. 08:00 UTC + 60 min: kraj je stariji od 24 h u odnosu na SADA
+        self.assertEqual(k(ev('test', start='2026-12-02T08:00:00Z', system=KAMERA_65)), 'SAKRIJ')
+
+    def test_iznimka_se_gasi_brisanjem_iz_configa(self):
+        cfg = copy.deepcopy(CFG)
+        cfg['zadrzi_kamere'] = []
+        self.assertEqual(S.klasificiraj(ev('test', start='2026-12-02T08:00:00Z', system=KAMERA_82), cfg, SADA), 'SAKRIJ')
+
+
+class Sakrij(unittest.TestCase):
+    def test_rijec_koja_pocinje_s_test(self):
+        for n in ('NK Zagreb Test Live streama', 'testiranje', 'TEST 7', 'test2', 'Ćiro vs Test', 'Umag Trophy TEst', '(test) proba', 'NK LEGACY-test'):
+            self.assertEqual(k(ev(n)), 'SAKRIJ', n)
+
+    def test_test_usred_rijeci_nije_test(self):
+        for n in ('Protest', 'Contest', 'NK Atest vs NK Latest', 'S1test vs S1test2'):
+            self.assertIsNone(k(ev(n, PRAVA)), n)
+
+    def test_legacy_test_bez_test_u_nazivu(self):
+        self.assertEqual(k(ev('2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B', LEGACY_TEST)), 'SAKRIJ')
+
+    def test_legacy_test_samo_podkategorija(self):
+        self.assertEqual(k(ev('proba reza', [{'main': None, 'sub': [LT_B]}])), 'SAKRIJ')
+
+    def test_vec_sakriven(self):
+        self.assertIsNone(k(ev('test', is_test=True)))
+        self.assertIsNone(k(ev('rez', LEGACY_TEST, is_test=True)))
+
+
+class Pravilo4(unittest.TestCase):
+    def test_statusi_koji_se_ne_diraju(self):
+        for st in ('upcoming', 'initializing', 'live', 'moving-to-vod', 'deleted', None, ''):
+            self.assertIsNone(k(ev('TEST', status=st)), st)
+            self.assertIsNone(k(ev('rez', LEGACY_TEST, status=st)), st)
+
+    def test_zavrseni_statusi(self):
+        for st in ('vod', 'ended', 'archived'):
+            self.assertEqual(k(ev('TEST', status=st)), 'SAKRIJ', st)
+
+    def test_kraj_mladi_od_24_h(self):
+        self.assertIsNone(k(ev('test', start='2026-12-02T11:30:00Z', minuta=60)))   # kraj 23,5 h prije SADA
+        self.assertEqual(k(ev('test', start='2026-12-02T10:30:00Z', minuta=60)), 'SAKRIJ')  # kraj 24,5 h prije
+
+    def test_bez_kraja(self):
+        e = ev('test')
+        e['attributes']['endDateTime'] = None
+        self.assertIsNone(k(e))
+
+
+class Sumnjivo(unittest.TestCase):
+    def test_test_u_nazivu_ali_u_pravoj_kategoriji(self):
+        e = ev('TEST 2019 B2 · NK A vs NK B', PRAVA)
+        self.assertEqual(S.klasificiraj_razlog(e, CFG, SADA), ('SUMNJIVO', 'test u nazivu, ali u pravoj kategoriji'))
+
+    def test_legacy_test_i_prava_kategorija(self):
+        self.assertEqual(k(ev('NK A vs NK B', LEGACY_TEST + PRAVA)), 'SUMNJIVO')
+
+    def test_kratki(self):
+        self.assertEqual(k(ev('2019 B2 · NK A vs NK B', PRAVA, minuta=9)), 'SUMNJIVO')
+        self.assertIsNone(k(ev('2019 B2 · NK A vs NK B', PRAVA, minuta=10)))
+
+    def test_bez_kategorije(self):
+        self.assertEqual(k(ev('NK A vs NK B')), 'SUMNJIVO')
+
+    def test_skracena_dobermann_tekma_je_prava(self):
+        self.assertIsNone(k(ev('2018 A · NK HAŠK A vs NK TRNJE A', PRAVA, minuta=24)))
+
+    def test_dugi_cijeli_prijenos_je_pravi(self):
+        cats = [{'main': DOBERMANN, 'sub': [SEZONA, CIJELI]}]
+        self.assertIsNone(k(ev('Nedjelja 29.11. · Cijeli prijenos 08:00–13:25', cats, start='2026-11-29T07:00:00Z', minuta=325)))
+
+    def test_kratki_live_se_ne_prijavljuje(self):
+        self.assertIsNone(k(ev('NK A vs NK B', status='live', minuta=5)))
+
+
+class Cistoca(unittest.TestCase):
+    def test_ne_mijenja_event_i_prima_ravne_atribute(self):
+        e = ev('Test vs Test')
+        prije = copy.deepcopy(e)
+        k(e)
+        self.assertEqual(e, prije)
+        self.assertEqual(k(e['attributes']), 'SAKRIJ')
+
+    def test_pravi_config_se_ucita(self):
+        c = S.ucitaj_cfg()
+        self.assertEqual(c['sati_nakon_kraja'], 24)
+        self.assertEqual(c['max_kratko_min'], 10)
+        self.assertEqual(c['limit_cron'], 20)
+        self.assertIn(LT_MAIN, c['legacy_test']['main'])
+        self.assertEqual(c['zadrzi_kamere'][0]['datumi'], ['2026-12-02'])
+
+
+if __name__ == '__main__':
+    unittest.main()

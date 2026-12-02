@@ -1,0 +1,469 @@
+"""Robot koji skriva testne evente: postavlja isTest: true. NIŠTA NE BRIŠE.
+
+Jedino polje koje mijenja je isTest. Vraćanje: PATCH /events/<id> {"isTest": false}.
+Radi na GitHub Actions (.github/workflows/sakrij_testove.yml), jednom dnevno.
+
+  python robot/sakrij_testove.py            -> dry (samo popis, nijedan PATCH)
+  python robot/sakrij_testove.py apply 20   -> sakrije najviše 20; ako ih je više, ne sakrije nijedan
+
+Mod i limit mogu doći i iz okoline (MODE, LIMIT). Sve što nije točno "apply" je dry.
+Postavke: robot/sakrij_testove.json. Staro stanje prije svakog PATCH-a: logs/sakrij_testove.jsonl.
+
+Pravila (klasificiraj):
+  ZADRZI   : "test zadrži" u nazivu, ili kamera + datum iz configa (zadrzi_kamere). Ima prednost pred svime.
+  SAKRIJ   : završen (vod/ended/archived), kraj stariji od 24 h, nije već isTest, i
+             riječ koja počinje s "test" u nazivu ILI kategorija LEGACY TEST.
+  SUMNJIVO : samo popis, robot ne dira. Kratki (< 10 min), bez kategorije, ili test u nazivu a u pravoj kategoriji.
+"""
+import os, sys, re, json, time, unicodedata, collections, datetime as dt, urllib.request, zoneinfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+CFG_PATH = os.path.join(HERE, 'sakrij_testove.json')
+LOG_PATH = os.path.join(ROOT, 'logs', 'sakrij_testove.jsonl')
+JAVNI_API = 'https://legacysports.watch.pixellot.tv/api/event/list'
+TZ = zoneinfo.ZoneInfo('Europe/Zagreb')
+UTC = dt.timezone.utc
+
+ZAVRSENI = {'vod', 'ended', 'archived'}  # sve ostalo (upcoming, initializing, live, moving-to-vod, deleted) se ne dira
+RE_ZADRZI = re.compile(r'test[\s.]*zadr[zž]i', re.I)
+RE_TEST = re.compile(r'\btest', re.I)
+
+
+def ucitaj_cfg():
+    with open(CFG_PATH, encoding='utf-8') as f:
+        return json.load(f)
+
+
+CFG = ucitaj_cfg()
+
+
+# ---------- čitanje polja eventa (bez API poziva) ----------
+def atributi(e):
+    return e.get('attributes') or e
+
+
+def vrijeme(s):
+    if not s:
+        return None
+    try:
+        t = dt.datetime.fromisoformat(str(s).replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=UTC)
+
+
+def trajanje_min(a):
+    s, e = vrijeme(a.get('startDateTime')), vrijeme(a.get('endDateTime'))
+    return (e - s).total_seconds() / 60 if s and e else None
+
+
+def kategorije(a):
+    """Vrati (glavne kategorije, sve kategorije) kao skupove ID-eva."""
+    glavne, sve = set(), set()
+    for b in a.get('categories') or []:
+        if not isinstance(b, dict):
+            continue
+        if b.get('main'):
+            glavne.add(b['main'])
+            sve.add(b['main'])
+        for s in b.get('sub') or []:
+            if s:
+                sve.add(s)
+    return glavne, sve
+
+
+def kamera_stringovi(a):
+    """Kratki tekstovi iz polja system i location (ID kamere, serijski broj, ime terena). Bez URL-ova i ključeva."""
+    out = []
+
+    def hodaj(v, kljuc=''):
+        if isinstance(v, str):
+            if v and len(v) <= 80 and not re.search(r'key|token|secret|pass|url|stream', kljuc, re.I) and v not in out:
+                out.append(v)
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                hodaj(x, k)
+        elif isinstance(v, list):
+            for x in v:
+                hodaj(x, kljuc)
+
+    hodaj(a.get('system'), 'system')
+    hodaj(a.get('location'), 'location')
+    return out
+
+
+def iznimka_kamere(a, cfg):
+    """Tekst razloga ako event pada pod zadrzi_kamere (kamera + datum starta po Zagrebu), inače None."""
+    start = vrijeme(a.get('startDateTime'))
+    if not start:
+        return None
+    dan = start.astimezone(TZ).date().isoformat()
+    moje = [s.lower() for s in kamera_stringovi(a)]
+    for blok in cfg.get('zadrzi_kamere') or []:
+        if dan not in (blok.get('datumi') or []):
+            continue
+        for k in blok.get('kamere') or []:
+            if k and any(k.lower() in s for s in moje):
+                return f'iznimka iz configa: kamera {k}, start {dan}'
+    return None
+
+
+# ---------- pravila ----------
+def klasificiraj_razlog(event, cfg=None, sada=None):
+    """Vrati (oznaka, razlog). Čista funkcija: bez API poziva, ne mijenja event."""
+    cfg = cfg or CFG
+    sada = sada or dt.datetime.now(UTC)
+    a = atributi(event)
+    naziv = unicodedata.normalize('NFC', str(a.get('name') or ''))
+
+    if RE_ZADRZI.search(naziv):
+        return 'ZADRZI', '"test zadrži" u nazivu'
+    iz = iznimka_kamere(a, cfg)
+    if iz:
+        return 'ZADRZI', iz
+
+    if a.get('isTest'):
+        return None, 'već isTest: true'
+    if a.get('status') not in ZAVRSENI:
+        return None, f"status {a.get('status')} se ne dira"
+    kraj = vrijeme(a.get('endDateTime'))
+    if not kraj:
+        return None, 'nema kraja'
+    if sada - kraj < dt.timedelta(hours=cfg.get('sati_nakon_kraja', 24)):
+        return None, 'kraj je mlađi od praga'
+
+    lt = cfg.get('legacy_test') or {}
+    test_glavne, test_pod = set(lt.get('main') or []), set(lt.get('sub') or [])
+    glavne, sve = kategorije(a)
+    u_legacy_test = bool(glavne & test_glavne) or bool(sve & test_pod)
+    u_pravoj = bool(glavne - test_glavne)
+    test_u_nazivu = bool(RE_TEST.search(naziv))
+
+    if u_legacy_test and u_pravoj:
+        return 'SUMNJIVO', 'u LEGACY TEST, ali i u pravoj kategoriji'
+    if u_legacy_test:
+        return 'SAKRIJ', 'kategorija LEGACY TEST'
+    if test_u_nazivu and u_pravoj:
+        return 'SUMNJIVO', 'test u nazivu, ali u pravoj kategoriji'
+    if test_u_nazivu:
+        return 'SAKRIJ', 'test u nazivu'
+
+    razlozi = []
+    minute = trajanje_min(a)
+    if minute is not None and minute < cfg.get('max_kratko_min', 10):
+        razlozi.append(f"kraći od {cfg.get('max_kratko_min', 10)} min")
+    if not sve:
+        razlozi.append('bez kategorije')
+    if razlozi:
+        return 'SUMNJIVO', ', '.join(razlozi)
+    return None, ''
+
+
+def klasificiraj(event, cfg=None, sada=None):
+    """ "SAKRIJ" | "ZADRZI" | "SUMNJIVO" | None """
+    return klasificiraj_razlog(event, cfg, sada)[0]
+
+
+# ---------- API (login i pozivi iz robot.py) ----------
+def _R():
+    sys.path.insert(0, HERE)
+    import robot  # login(), api(), http()
+    return robot
+
+
+def redovi(d):
+    x = d.get('data') if isinstance(d, dict) else d
+    return x if isinstance(x, list) else []
+
+
+def svi_eventi(R, napomene):
+    """Svi eventi tenanta, najnoviji prvi. Straničenje offsetom, kao thumb_robot."""
+    vidjeni, evs, off = set(), [], 0
+    while off < 30000:
+        for pokusaj in range(3):
+            s, d = R.api('GET', f'/events?limit=100&offset={off}&sort=-createdAt')
+            if s < 300:
+                break
+            time.sleep(2)
+        if s >= 300:
+            if off == 0:
+                raise RuntimeError(f'GET /events -> {s} {str(d)[:200]}')
+            napomene.append(f'POPIS NEPOTPUN: GET /events offset {off} -> {s}. Pregledano samo {len(evs)} evenata.')
+            break
+        rows = redovi(d)
+        novi = [e for e in rows if e.get('id') and e['id'] not in vidjeni]
+        for e in novi:
+            vidjeni.add(e['id'])
+            evs.append(e)
+        if not novi or len(rows) < 100:
+            break
+        off += 100
+    return evs
+
+
+def imena_kategorija(R, napomene):
+    imena, off = {}, 0
+    try:
+        while off < 5000:
+            s, d = R.api('GET', f'/categories?limit=100&offset={off}')
+            rows = redovi(d) if s < 300 else []
+            novi = [c for c in rows if c.get('id') and c['id'] not in imena]
+            for c in novi:
+                imena[c['id']] = (atributi(c).get('name') or '').strip()
+            if not novi or len(rows) < 100:
+                break
+            off += 100
+    except Exception as x:  # imena su samo za prikaz
+        napomene.append(f'Imena kategorija nisu učitana ({x}), u tablicama su ID-evi.')
+    return imena
+
+
+def javni_popis():
+    """Sav tekst javnog popisa (upcoming, live, ended, archived). Admin ID se u njemu traži kao reference_id."""
+    dijelovi = []
+    for status in ('upcoming', 'live', 'ended', 'archived'):
+        page = 0
+        while page < 300:
+            body = {'page': page, 'size': 50, 'next': True, 'count': False, 'filters': {'status': status}}
+            req = urllib.request.Request(JAVNI_API, data=json.dumps(body).encode(), headers={'content-type': 'application/json'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                c = json.load(r)['content']
+            dijelovi.append(json.dumps(c.get('entries') or []))
+            if not c.get('nextExists'):
+                break
+            page += 1
+    return '\n'.join(dijelovi)
+
+
+# ---------- log ----------
+def zapisi_log(red):
+    os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
+    with open(LOG_PATH, 'a', encoding='utf-8') as f:
+        f.write(json.dumps(red, ensure_ascii=False) + '\n')
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def staro_stanje(eid, a):
+    return {'t': dt.datetime.now(UTC).isoformat(timespec='seconds'), 'tip': 'staro stanje prije PATCH isTest:true',
+            'id': eid, 'name': a.get('name'), 'isTest': a.get('isTest'), 'status': a.get('status'),
+            'start': a.get('startDateTime'), 'end': a.get('endDateTime'), 'categories': a.get('categories'),
+            'system': a.get('system') if isinstance(a.get('system'), str) else None, 'kamera': kamera_stringovi(a)}
+
+
+# ---------- prikaz ----------
+def md(s):
+    return str('' if s is None else s).replace('|', '\\|').replace('\r', ' ').replace('\n', ' ').strip()
+
+
+def zg(s, fmt='%d.%m.%Y. %H:%M'):
+    t = vrijeme(s)
+    return t.astimezone(TZ).strftime(fmt) if t else ''
+
+
+def trajanje_tekst(a):
+    m = trajanje_min(a)
+    if m is None:
+        return ''
+    m = round(m)
+    return f'{m} min' if m < 60 else f'{m // 60} h {m % 60:02d} min'
+
+
+def kategorije_tekst(a, imena):
+    out = []
+    for b in a.get('categories') or []:
+        if not isinstance(b, dict):
+            continue
+        dio = [imena.get(x) or x for x in [b.get('main')] + list(b.get('sub') or []) if x]
+        if dio:
+            out.append(' > '.join(dio))
+    return '; '.join(out)
+
+
+def tablica(naslov, stavke, imena, stupac_razlog=True, rezultati=None):
+    L = [f'### {naslov} ({len(stavke)})', '']
+    if not stavke:
+        return L + ['Nema.', '']
+    glava = ['admin ID', 'naziv', 'status', 'kraj (Zagreb)', 'kamera', 'kategorije', 'trajanje']
+    if stupac_razlog:
+        glava.append('napomena')
+    if rezultati is not None:
+        glava += ['PATCH', 'provjera']
+    L.append('| ' + ' | '.join(glava) + ' |')
+    L.append('|' + '---|' * len(glava))
+    for e, razlog in stavke:
+        a = atributi(e)
+        red = [e['id'], a.get('name'), a.get('status'), zg(a.get('endDateTime')), ' / '.join(kamera_stringovi(a)[:3]),
+               kategorije_tekst(a, imena), trajanje_tekst(a)]
+        if stupac_razlog:
+            red.append(razlog + (' (već isTest: true)' if a.get('isTest') else ''))
+        if rezultati is not None:
+            r = rezultati.get(e['id']) or {}
+            red += [r.get('patch', ''), r.get('provjera', '')]
+        L.append('| ' + ' | '.join(md(x) for x in red) + ' |')
+    return L + ['']
+
+
+def provjera_iznimke(evs, cfg):
+    """Za svaki datum iz zadrzi_kamere: svi eventi tog dana i njihove kamere, da Filip potvrdi koja je kamera 82."""
+    L = []
+    for blok in cfg.get('zadrzi_kamere') or []:
+        for dan in blok.get('datumi') or []:
+            L += [f"### Provjera iznimke: eventi sa startom {dan} (Zagreb)", '',
+                  f"Config: {md(blok.get('opis'))} Kamere u configu: {', '.join(blok.get('kamere') or [])}", '']
+            toga_dana = []
+            for e in evs:
+                a = atributi(e)
+                t = vrijeme(a.get('startDateTime'))
+                if t and t.astimezone(TZ).date().isoformat() == dan:
+                    toga_dana.append(e)
+            if not toga_dana:
+                L += ['Nema evenata tog dana.', '']
+                continue
+            L += ['| admin ID | naziv | status | start (Zagreb) | trajanje | isTest | system / location | pod iznimkom |', '|---|---|---|---|---|---|---|---|']
+            for e in sorted(toga_dana, key=lambda e: atributi(e).get('startDateTime') or ''):
+                a = atributi(e)
+                red = [e['id'], a.get('name'), a.get('status'), zg(a.get('startDateTime'), '%H:%M'), trajanje_tekst(a),
+                       'true' if a.get('isTest') else 'false', ' / '.join(kamera_stringovi(a)), 'DA' if iznimka_kamere(a, cfg) else 'ne']
+                L.append('| ' + ' | '.join(md(x) for x in red) + ' |')
+            L.append('')
+    return L
+
+
+def ispisi(linije):
+    tekst = '\n'.join(linije) + '\n'
+    print(tekst, flush=True)
+    put = os.environ.get('GITHUB_STEP_SUMMARY')
+    if put:
+        with open(put, 'a', encoding='utf-8') as f:
+            f.write(tekst)
+
+
+# ---------- glavni tok ----------
+def sakrij_jedan(R, e, cfg):
+    """Jedan event: svježi GET, ponovna provjera pravila, log starog stanja, PATCH samo isTest, provjera. Vrati rezultat."""
+    eid = e['id']
+    s, d = R.api('GET', f'/events/{eid}')
+    if s >= 300:
+        return {'patch': 'nije slan', 'provjera': f'GREŠKA: GET {s}'}
+    a = atributi(d.get('data') or {})
+    oznaka, razlog = klasificiraj_razlog({'id': eid, 'attributes': a}, cfg)
+    if oznaka != 'SAKRIJ':
+        return {'patch': 'nije slan', 'provjera': f'preskočeno, stanje se promijenilo ({oznaka}: {razlog})'}
+    try:
+        zapisi_log(staro_stanje(eid, a))
+    except Exception as x:
+        return {'patch': 'nije slan', 'provjera': f'GREŠKA: log nije zapisan ({x})'}
+    s2, d2 = R.api('PATCH', f'/events/{eid}', {'isTest': True})
+    rez = {'patch': s2, 'name': a.get('name')}
+    if s2 >= 300:
+        rez['provjera'] = f'GREŠKA: PATCH {s2} {str(d2)[:150]}'
+    else:
+        s3, d3 = R.api('GET', f'/events/{eid}')
+        sjelo = s3 < 300 and atributi(d3.get('data') or {}).get('isTest') is True
+        rez['provjera'] = 'OK' if sjelo else 'NIJE SJELO'
+        rez['ok'] = sjelo
+        rez['t'] = dt.datetime.now(UTC)
+    try:
+        zapisi_log({'t': dt.datetime.now(UTC).isoformat(timespec='seconds'), 'tip': 'rezultat', 'id': eid,
+                    'name': a.get('name'), 'patch': s2, 'provjera': rez['provjera']})
+    except Exception as x:
+        rez['provjera'] += f' (rezultat nije zapisan u log: {x})'
+    return rez
+
+
+def main():
+    arg = sys.argv[1:]
+    mode_raw = (arg[0] if arg else os.environ.get('MODE') or 'dry').strip()
+    mode = 'apply' if mode_raw == 'apply' else 'dry'
+    limit_raw = (arg[1] if len(arg) > 1 else os.environ.get('LIMIT') or '').strip()
+    limit = int(limit_raw) if limit_raw.isdigit() else int(CFG.get('limit_cron', 20))
+    cfg, sada, napomene = CFG, dt.datetime.now(UTC), []
+    if mode_raw not in ('dry', 'apply'):
+        napomene.append(f'Nepoznat mod "{mode_raw}", radim dry.')
+
+    R = _R()
+    R.login()
+    imena = imena_kategorija(R, napomene)
+    evs = svi_eventi(R, napomene)
+    statusi = collections.Counter(atributi(e).get('status') for e in evs)
+
+    grupe = {'SAKRIJ': [], 'SUMNJIVO': [], 'ZADRZI': []}
+    for e in evs:
+        oznaka, razlog = klasificiraj_razlog(e, cfg, sada)
+        if oznaka:
+            grupe[oznaka].append((e, razlog))
+    for g in grupe.values():
+        g.sort(key=lambda x: atributi(x[0]).get('endDateTime') or '', reverse=True)
+
+    rezultati, kocnica = None, False
+    if mode == 'apply':
+        rezultati = {}
+        if len(grupe['SAKRIJ']) > limit:
+            kocnica = True
+        else:
+            for e, _ in grupe['SAKRIJ']:
+                try:
+                    rezultati[e['id']] = sakrij_jedan(R, e, cfg)
+                except Exception as x:  # jedna greška ne ruši run
+                    rezultati[e['id']] = {'patch': '?', 'provjera': f'GREŠKA: {x}'}
+                time.sleep(cfg.get('pauza_s', 0.3))
+
+    L = [f'## sakrij_testove: {mode.upper()}', '',
+         f"- Vrijeme: {sada.strftime('%Y-%m-%d %H:%M')} UTC, limit {limit}",
+         f"- Pregledano evenata: {len(evs)} ({', '.join(f'{k}: {v}' for k, v in statusi.most_common())})",
+         f"- Već isTest: true: {sum(1 for e in evs if atributi(e).get('isTest'))}",
+         f"- SAKRIJ: {len(grupe['SAKRIJ'])}, SUMNJIVO: {len(grupe['SUMNJIVO'])}, ZADRZI: {len(grupe['ZADRZI'])}"]
+    L += [f'- NAPOMENA: {n}' for n in napomene]
+    if mode == 'dry':
+        L.append('- DRY: ništa nije poslano u Pixellot.')
+        if len(grupe['SAKRIJ']) > limit:
+            L.append(f"- Za apply bi trebao limit najmanje {len(grupe['SAKRIJ'])} (sad {limit}).")
+    if kocnica:
+        L.append(f"- **KOČNICA: {len(grupe['SAKRIJ'])} evenata za sakriti, limit je {limit}. Previše odjednom, pokreni ručno s većim limitom. Ništa nije sakriveno.**")
+    L.append('')
+    L += tablica('SAKRIJ', grupe['SAKRIJ'], imena, rezultati=None if kocnica else rezultati)
+    L += tablica('SUMNJIVO (robot ne dira)', grupe['SUMNJIVO'], imena)
+    L += tablica('ZADRZI (robot ne dira)', grupe['ZADRZI'], imena)
+    L += provjera_iznimke(evs, cfg)
+
+    greske = []
+    L += ['### Redovi za LOG_IZMJENA.md', '']
+    sakriveni = [(eid, r) for eid, r in (rezultati or {}).items() if r.get('ok')]
+    if sakriveni:
+        L.append('```')
+        for eid, r in sakriveni:
+            L.append(f"- {r['t'].strftime('%Y-%m-%d %H:%M')} UTC: sakriven test (isTest false -> true): {r.get('name')} ({eid}). Vraćanje: isTest false.")
+        L.append('```')
+    else:
+        L.append('Nema (ništa nije sakriveno).')
+    L.append('')
+    for eid, r in (rezultati or {}).items():
+        p = str(r.get('provjera', ''))
+        if p.startswith('GREŠKA') or p.startswith('NIJE SJELO'):
+            greske.append(f'{eid}: {p}')
+
+    if sakriveni:  # sakriveni ne smiju biti u javnom popisu
+        L += ['### Javni popis nakon skrivanja', '']
+        try:
+            time.sleep(5)
+            javno = javni_popis()
+            ostali = [eid for eid, _ in sakriveni if eid in javno]
+            if ostali:
+                L.append('JOŠ SE VIDE na javnom popisu (moguć keš, provjeriti kasnije): ' + ', '.join(ostali))
+                greske += [f'{eid}: još u javnom popisu' for eid in ostali]
+            else:
+                L.append(f'Nijedan od {len(sakriveni)} sakrivenih nije u javnom popisu (upcoming, live, ended, archived).')
+        except Exception as x:
+            L.append(f'Javni popis nije provjeren: {x}')
+        L.append('')
+    if greske:
+        L += ['### Greške', ''] + [f'- {g}' for g in greske] + ['']
+    ispisi(L)
+    if greske or kocnica:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()
