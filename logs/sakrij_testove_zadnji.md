@@ -1,20 +1,14 @@
-## sakrij_testove: APPLY
+## sakrij_testove: DRY
 
-- Vrijeme: 2026-12-03 00:51 UTC, limit 1
+- Vrijeme: 2026-12-03 00:53 UTC, limit 20
 - Pregledano evenata: 5415 (vod: 4775, deleted: 328, moving-to-vod: 312)
-- Već isTest: true: 782
+- Već isTest: true: 783
 - SAKRIJ: 0, SUMNJIVO: 278, ZADRZI: 2
-- NAPOMENA: nalog preko pusha: apply, limit 1, 1 ID-eva, bez čekanja praga, vrijedi do 2026-12-03T01:11:23Z
+- DRY: ništa nije poslano u Pixellot.
 
 ### SAKRIJ (0)
 
 Nema.
-
-### PO NALOGU: jednokratne iznimke (zaglavljeni u moving-to-vod, prava kategorija, bez praga) (1)
-
-| admin ID | naziv | status | kraj (Zagreb) | kamera | kategorije | trajanje | napomena | PATCH | provjera |
-|---|---|---|---|---|---|---|---|---|---|
-| 6b1043640f302394826bdd66 | test | vod | 02.12.2026. 17:50 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed |  | 25 min | test u nazivu (po nalogu, bez čekanja praga) | 200 | OK |
 
 ### SUMNJIVO (robot ne dira) (278)
 
@@ -321,7 +315,7 @@ Config: kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip 
 | 6b10195dd1851100757ebd0c | NK TRNJE vs NK SESVETE | vod | 14:17 | 1 h 30 min | false | 6995e999f02c0af735c6f6ae / LEM76-4025-B13574 / Daily test passed / Production / US | ne |
 | 6b103c6f0f302394826b5e07 | NK TRNJE vs NK SESVETE | vod | 15:52 | 28 min | false | 6995e999f02c0af735c6f6ae / LEM76-4025-B13574 / US | ne |
 | 6b103b730f302394826b5557 | Test Game - B13563 | moving-to-vod | 16:50 | 32 min | true | 6995e6dd19dda354734df17b / LEM76-4025-B13563 / Zagreb, Croatia / ChIJOcwCyZLWZUcRisL7KJYkRTo | ne |
-| 6b1043640f302394826bdd66 | test | vod | 17:25 | 25 min | false | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed / Production / Croatia / ChIJ7ZXdCghBNBMRfxtm4STA86A | ne |
+| 6b1043640f302394826bdd66 | test | vod | 17:25 | 25 min | true | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed / Production / Croatia / ChIJ7ZXdCghBNBMRfxtm4STA86A | ne |
 | 6b104a63464f0606afc80723 | Test vs Test | vod | 17:45 | 15 min | true | 699617e4a2939931398c0dcb / LEM76-4025-B13578 / Daily test passed / Production / US | ne |
 | 6b1046de4f4995475e6845b8 | Air Test Event - 02 - B13563 | moving-to-vod | 18:00 | 2 h 00 min | true | 6995e6dd19dda354734df17b / LEM76-4025-B13563 / Zagreb, Croatia / ChIJOcwCyZLWZUcRisL7KJYkRTo | ne |
 | 6b1050ad0f302394826c70d9 | test lan cable | moving-to-vod | 18:15 | 3 min | false | 699617e4a2939931398c0dcb / LEM76-4025-B13578 / Croatia / ChIJ7ZXdCghBNBMRfxtm4STA86A | ne |
@@ -332,15 +326,7 @@ Config: kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip 
 
 ### Redovi za LOG_IZMJENA.md
 
-```
-- 2026-12-03 00:52 UTC: sakriven test (isTest false -> true): test (6b1043640f302394826bdd66). Vraćanje: isTest false.
-```
-
-### Javni popis nakon skrivanja
-
-Prije skrivanja u javnom popisu: 1 od 1.
-Nakon skrivanja: nijedan od 1 nije u javnom popisu (upcoming, live, ended, archived).
-Poklapanje: admin ID u zapisu ili isti naslov i start. Javni popis nema admin ID kao polje.
+Nema (ništa nije sakriveno).
 
 ### Javno vidljivi s "test" u naslovu (0)
 
