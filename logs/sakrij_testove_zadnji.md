@@ -1,6 +1,6 @@
 ## sakrij_testove: DRY
 
-- Vrijeme: 2026-12-03 00:59 UTC, limit 20
+- Vrijeme: 2026-12-03 01:06 UTC, limit 20
 - Pregledano evenata: 5415 (vod: 4775, deleted: 328, moving-to-vod: 312)
 - Već isTest: true: 785
 - SAKRIJ: 0, SUMNJIVO: 278, ZADRZI: 0
@@ -305,4 +305,22 @@ Nema (ništa nije sakriveno).
 
 Iz javnog popisa (bez logina). Robot dira samo ono što je u tablici SAKRIJ; ovo je popis za ručnu odluku.
 Po javnom statusu: nema.
+
+### Javno vidljivi s test ekipom, a bez "test" u naslovu (11)
+
+OTT ih prikazuje po ekipama ("A vs test"). Robot ih ne dira, ovo je popis za ručnu odluku.
+
+| javni status | prikaz na OTT-u | naslov eventa | start (Zagreb) | javni ID | admin ID | admin status | trajanje | kategorije | isTest |
+|---|---|---|---|---|---|---|---|---|---|
+| archived | test1 vs ? | INKER ZAPRESIC vs NK ZAGREB | 25.10.2026. 13:40 | 6addf6684844f6065cb64cfb | 6addf667e2531f3577e50588 | vod | 4 h 12 min | 2. NL KADETI I JUNIORI > NK  INKER > NK  ZAGREB | false |
+| ended | NK Legacy Sports vs test | NK LEGACY SPORTS | 18.09.2026. 19:00 | 6aad6c70fe03ba9b9ab20f71 | 6aad6c6f825aacd7f19fd929 | moving-to-vod | 1 h 15 min |  | false |
+| ended | test vs ? | "PREKO TRNJA DO ZVIJEZDA" vs Other | 21.08.2026. 18:18 | 6a88715f0d452bb42a324a57 | 6a88715f9516babf2285186b | moving-to-vod | 20 min |  | false |
+| ended | NK Legacy Sports vs test | "PREKO TRNJA DO ZVIJEZDA" | 21.05.2026. 17:05 | 6a0f1edbd56e477daa853d13 | 6a0f1eda9753d9eb9517c4dd | moving-to-vod | 1 min | "PREKO TRNJA DO ZVIJEZDA" > 2016.GODIŠTE | false |
+| ended | NK Legacy Sports vs test | "PREKO TRNJA DO ZVIJEZDA" | 21.05.2026. 16:59 | 6a0f1d8ca42927f936e9f67e | 6a0f1d8b9753d9eb9517bf91 | moving-to-vod | 1 min | "PREKO TRNJA DO ZVIJEZDA" > 2015.GODIŠTE | false |
+| ended | test vs NK slovenia Test | NK TRNJE | 08.04.2026. 12:55 | 69d633dd89d57e0c4a64531a | 69d633dd7731b31a9dc5bd4f | moving-to-vod | 1 min | NK TRNJE > NK TRNJE SENIORI | false |
+| ended | test vs NK slovenia Test | LIMAČI 2 | 08.04.2026. 12:51 | 69d6322689d57e0c4a6452fd | 69d63225f750c499098008bc | moving-to-vod | 2 min | NK TRNJE > NK TRNJE LIMAČI 2 | false |
+| ended | test vs NK slovenia Test | LIMAČI 1 | 08.04.2026. 12:50 | 69d631fa89d57e0c4a6452cf | 69d631fa0bf7a20efe9853bf | moving-to-vod | 1 min | NK TRNJE > NK TRNJE LIMAČI 1 | false |
+| ended | test vs NK slovenia Test | ZAGIĆI 1 | 08.04.2026. 12:45 | 69d6318a84d860f5f61eef59 | 69d6318a0bf7a20efe98525d | moving-to-vod | 1 min | NK TRNJE > NK TRNJE ZAGIĆI 1 | false |
+| ended | NK Zagreb juniori vs NK slovenia Test | NK Legacy VS NK Legacy 2 | 26.02.2026. 20:00 | 699dacb7da3fb8ab732fc781 | 699dacb74cf745455112d1cc | moving-to-vod | 1 h 45 min |  | false |
+| archived | NK Zagreb juniori vs NK slovenia Test | NK TRNJE | 17.02.2026. 23:20 | 6994e71732830961c499054c | 6994e717a1d213c9cbfb0c6c | deleted | 11 min |  | false |
 
