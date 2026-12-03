@@ -1,0 +1,233 @@
+{
+ "mode": "redo-dry",
+ "vrijeme": "2026-12-03T01:12:40.587552+00:00",
+ "za_prepravak": [
+  {
+   "id": "6b1033ab4f4995475e675e6c",
+   "name": "NK KARLOVAC 1919 vs Kustošija",
+   "start": "2026-12-01",
+   "main": "2. NL KADETI I JUNIORI",
+   "ekipe": "NK KARLOVAC 1919 vs KUSTOŠIJA",
+   "nadjeno": [
+    "KUSTOŠIJA -> NK KUSTOŠIJA"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6b1033ab4f4995475e675e6c/thumbnails/9928089b6974cc2c1fd73727a0257308f521d8ab228ea41a.jpeg"
+  },
+  {
+   "id": "6b0fc48fd30cd43c63dcf713",
+   "name": "NK KARLOVAC 1919 vs Kustošija",
+   "start": "2026-12-01",
+   "main": "2. NL KADETI I JUNIORI",
+   "ekipe": "NK KARLOVAC 1919 vs KUSTOŠIJA",
+   "nadjeno": [
+    "KUSTOŠIJA -> NK KUSTOŠIJA"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6b0fc48fd30cd43c63dcf713/thumbnails/ac2f8d0d3b5d736ec9a9b43a9cf865b130e919a25108ae78.jpeg"
+  },
+  {
+   "id": "6a8167417dc57fe46b27ceb3",
+   "name": "NK KARLOVAC 1919 vs Dubrava",
+   "start": "2026-08-14",
+   "main": "NK KARLOVAC 1919",
+   "ekipe": "NK KARLOVAC 1919 vs DUBRAVA",
+   "nadjeno": [
+    "DUBRAVA -> NK DUBRAVA"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a8167417dc57fe46b27ceb3/thumbnails/5b7722389c8495a6d7e2a18e2b040f4a6877b8bacedbd6f0.jpeg"
+  },
+  {
+   "id": "6a815278cde9ef6fe228679a",
+   "name": "NK KARLOVAC 1919 vs Dubrava",
+   "start": "2026-08-14",
+   "main": "NK KARLOVAC 1919",
+   "ekipe": "NK KARLOVAC 1919 vs DUBRAVA",
+   "nadjeno": [
+    "DUBRAVA -> NK DUBRAVA"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a815278cde9ef6fe228679a/thumbnails/edb314a081af553a5f50ad75d1fac77b80e84097e79eb2df.jpeg"
+  },
+  {
+   "id": "6a805004f5af2e5686d34300",
+   "name": "NK Dinamo OO vs NK Trnje",
+   "start": "2026-08-14",
+   "main": "NK TRNJE",
+   "ekipe": "NK DINAMO OO vs NK TRNJE",
+   "nadjeno": [
+    "NK DINAMO OO -> NK DINAMO (OO)"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a805004f5af2e5686d34300/thumbnails/0ad7e02ea9e917147b66bcc0efb27c8339f74afa629e22f0.jpeg"
+  },
+  {
+   "id": "6a7c9d97f4a867acbdd7ba18",
+   "name": "NK KARLOVAC 1919 vs Pomorac",
+   "start": "2026-08-12",
+   "main": "NK KARLOVAC 1919",
+   "ekipe": "NK KARLOVAC 1919 vs POMORAC",
+   "nadjeno": [
+    "POMORAC -> NK POMORAC"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a7c9d97f4a867acbdd7ba18/thumbnails/14aefe05ab5b6e68720aa70bbb480a75d9f0de2aa014d92f.jpeg"
+  },
+  {
+   "id": "6a6e13d8fb994abb61a3a489",
+   "name": "NK KARLOVAC 1919 vs SLAVEN BELUPO",
+   "start": "2026-07-31",
+   "main": "NK KARLOVAC 1919",
+   "ekipe": "NK KARLOVAC 1919 vs SLAVEN BELUPO",
+   "nadjeno": [
+    "SLAVEN BELUPO -> NK SLAVEN BELUPO"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a6e13d8fb994abb61a3a489/thumbnails/89c62cef47b181794e3b1a493a5ca83868116d214c424e26.jpeg"
+  },
+  {
+   "id": "6a6dc6025cc1726b6dc51a0d",
+   "name": "NK KARLOVAC 1919 vs LOKOMOTIVA",
+   "start": "2026-08-01",
+   "main": "NK KARLOVAC 1919",
+   "ekipe": "NK KARLOVAC 1919 vs LOKOMOTIVA",
+   "nadjeno": [
+    "LOKOMOTIVA -> NK LOKOMOTIVA"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a6dc6025cc1726b6dc51a0d/thumbnails/075585e604d39b59276137d0ba725d9a777c31ba1a6b34a0.jpeg"
+  },
+  {
+   "id": "6a6c3eaf8a0cbff004548be0",
+   "name": "NK KARLOVAC 1919 vs DINAMO",
+   "start": "2026-07-30",
+   "main": "NK KARLOVAC 1919",
+   "ekipe": "NK KARLOVAC 1919 vs DINAMO",
+   "nadjeno": [
+    "DINAMO -> ŽNK DINAMO"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a6c3eaf8a0cbff004548be0/thumbnails/d350f7746e2ce463077cb6a26ba484fb0d5afdb1245045a7.jpeg"
+  },
+  {
+   "id": "6a610230bb1c5ccee1949e87",
+   "name": "NK TRNJE JUNIORI 1 vs Rudeš",
+   "start": "2026-07-22",
+   "main": "NK TRNJE",
+   "ekipe": "NK TRNJE JUNIORI 1 vs RUDEŠ",
+   "nadjeno": [
+    "RUDEŠ -> NK RUDEŠ"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a610230bb1c5ccee1949e87/thumbnails/0d67f5888064bede67585b043fadcf36999fc54f4692984c.jpeg"
+  },
+  {
+   "id": "6a0caa8060bbcb50c9cfa16e",
+   "name": "NK Kustosija vs NK Trnje",
+   "start": "2026-05-19",
+   "main": "NK TRNJE",
+   "ekipe": "NK KUSTOSIJA vs NK TRNJE",
+   "nadjeno": [
+    "NK KUSTOSIJA -> NK KUSTOŠIJA"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a0caa8060bbcb50c9cfa16e/thumbnails/dcff29c50ba0e514f455769a3473c2b0b1b4d33fd33d2952.jpeg"
+  },
+  {
+   "id": "6a0ca8e91ce5740cfa791c52",
+   "name": "NK Kustosija vs NK Trnje",
+   "start": "2026-05-19",
+   "main": "NK TRNJE",
+   "ekipe": "NK KUSTOSIJA vs NK TRNJE",
+   "nadjeno": [
+    "NK KUSTOSIJA -> NK KUSTOŠIJA"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a0ca8e91ce5740cfa791c52/thumbnails/6e1fba049d4a522a155a0ae3e3a051fdde5f2bd0adfbaf5a.jpeg"
+  },
+  {
+   "id": "6a0c792a1ce5740cfa77fb43",
+   "name": "NK Kustosija vs NK Trnje",
+   "start": "2026-05-19",
+   "main": "NK TRNJE",
+   "ekipe": "NK KUSTOSIJA vs NK TRNJE",
+   "nadjeno": [
+    "NK KUSTOSIJA -> NK KUSTOŠIJA"
+   ],
+   "jos_inicijali": [],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a0c792a1ce5740cfa77fb43/thumbnails/c8de4d5b4af5d8680b87f959ee2ff1a9162c6e15e121108e.jpeg"
+  },
+  {
+   "id": "6a0753885937fdd06db46973",
+   "name": "Ravnice vs Arzignano",
+   "start": "2026-05-15",
+   "main": "DALMATINKO CUP",
+   "ekipe": "RAVNICE vs ARZIGNANO",
+   "nadjeno": [
+    "RAVNICE -> NK RAVNICE"
+   ],
+   "jos_inicijali": [
+    "ARZIGNANO"
+   ],
+   "stari_thumbnail": "https://d36t7dxy4sauub.cloudfront.net/events/6a0753885937fdd06db46973/thumbnails/6484e253e48dde86c6e9be3524bd342242ee23e13af5765f.jpeg"
+  }
+ ],
+ "ostaju_inicijali": {
+  "NK CIBALIJA (nema ekipe s grbom)": 4,
+  "NK SESVETSKI KRALJEVAC (nema ekipe s grbom)": 4,
+  "NK TRIGLAV KRANJ / ŠD PREDDVOR (nema ekipe s grbom)": 4,
+  "NK GRANIČAR (Đ) (nema ekipe s grbom)": 3,
+  "NK JASKA VINOGRADAR (nema ekipe s grbom)": 2,
+  "HRV DRAGOVOLJAC (nema ekipe s grbom)": 2,
+  "RIJEKA (nema ekipe s grbom)": 2,
+  "HNK HAJDUK (nema ekipe s grbom)": 2,
+  "TSV HARTBERG WEISS (nema ekipe s grbom)": 2,
+  "ZAGOREC (nema ekipe s grbom)": 1,
+  "VILLAREAL (nema ekipe s grbom)": 1,
+  "NK SOLIN 2018 (nema ekipe s grbom)": 1,
+  "NK RAVNE NJIVE (nema ekipe s grbom)": 1,
+  "DU TALENT (nema ekipe s grbom)": 1,
+  "HNK HAJDUK(S) (nema ekipe s grbom)": 1,
+  "LOKSA (nema ekipe s grbom)": 1,
+  "HNK SIBENIK (drugi prefiks: GNK ŠIBENIK)": 1,
+  "KUSTA (nema ekipe s grbom)": 1,
+  "HAJDUK (nema ekipe s grbom)": 1,
+  "NK HD (prekratko ime)": 1,
+  "DUBRAVA TIM KABEL (nema ekipe s grbom)": 1,
+  "NK ORIJENT (drugi prefiks: HNK ORIJENT)": 1,
+  "SVILAJA (nema ekipe s grbom)": 1,
+  "MRSIKA (nema ekipe s grbom)": 1,
+  "TEAM A (nema ekipe s grbom)": 1,
+  "TEAM B (nema ekipe s grbom)": 1,
+  "NK MLADOST Z. (nema ekipe s grbom)": 1,
+  "NK MEĐIMURJE KADETI (nema ekipe s grbom)": 1,
+  "NK MEĐIMURJE JUNIORI (nema ekipe s grbom)": 1,
+  "NK MEĐIMURJE (nema ekipe s grbom)": 1,
+  "PRO JUNIOR KAMP (nema ekipe s grbom)": 1,
+  "KOPER (nema ekipe s grbom)": 1,
+  "ARZIGNANO (nema ekipe s grbom)": 1,
+  "NK USKOK (nema ekipe s grbom)": 1,
+  "NK DINAMO (drugi prefiks: ŽNK DINAMO)": 1,
+  "NK STUDENSKI GRAD (nema ekipe s grbom)": 1,
+  "SOROKSÁR SC (nema ekipe s grbom)": 1,
+  "NK IVANČNA GORICA (nema ekipe s grbom)": 1,
+  "U13_MONORI SE (nema ekipe s grbom)": 1,
+  "U14_NK IVANČNA GORICA (nema ekipe s grbom)": 1,
+  "U13_NK VRHNIKA ZLATI (nema ekipe s grbom)": 1,
+  "U14_SOROKSÁR SC (nema ekipe s grbom)": 1,
+  "CSF CARMAGNOLA (nema ekipe s grbom)": 1,
+  "NK JESENICE (nema ekipe s grbom)": 1
+ },
+ "greske": [],
+ "notes": [
+  "MODE redo-dry LIMIT 50 SCAN 0",
+  "kategorije: 270 paging: offset",
+  "kategorija primjer kljucevi: ['color', 'createdAt', 'id', 'isArchived', 'isHidden', 'logo', 'name', 'permission', 'posters', 'socialMediasLinks', 'tenant', 'type', 'updatedAt']",
+  "eventi: 5415 paging: offset",
+  "statusi: {'vod': 4775, 'moving-to-vod': 312, 'deleted': 328}",
+  "event primjer kljucevi: ['allowBettingMode', 'breakdownHighlights', 'categories', 'clubId', 'clubName', 'commerceType', 'correctAPSoccerHighlights', 'createdAt', 'createdBy', 'encoderProfile', 'endDateTime', 'extensions', 'externalStream', 'gameInfo', 'geoBlocking', 'graphics', 'highlights', 'integrations', 'isCoaching', 'isTest', 'kickOffTime', 'location', 'logo', 'mainBEId', 'media', 'metaData', 'mixerHighlights', 'mlPlayerHighlights', 'name', 'payment', 'permission', 'playerHighlights', 'plugins', 'ppvTickets', 'scoreboardLink', 'sponsorsBanners', 'startDateTime', 'status', 'streamConfig', 'streamTargets', 'streamType', 'system', 'tenant', 'thumbnails', 'updatedAt', 'urls', 'useCDN', 'vas', 'vodCommerceType']",
+  "PREPRAVAK redo-dry odobrenih id-eva: 0",
+  "ekipe za traženje grba: 759 paging: offset"
+ ]
+}
