@@ -1,0 +1,83 @@
+name: automatizacija v2
+# Samo ručno pokretanje. Dry uvijek uzima kod s grane automatizacija-v2 i ništa ne piše.
+# Apply je pod odobrenjem (okolina pixellot-admin) i radi samo za robote iz legacy_auto/postavke.json "apply_dozvoljen".
+on:
+  workflow_dispatch:
+    inputs:
+      robot: {type: string, default: sve, description: 'sve, popis ili ime robota (sakrij_testove, thumbs, stories, unos, cijeli_prijenosi, fix_vods, ekipe_live, cuvar)'}
+      mode: {type: string, default: dry, description: 'dry ili apply (apply traži odobrenje)'}
+      args: {type: string, default: '', description: 'dodatni argumenti robota, npr. --id a,b'}
+permissions: {contents: read}
+concurrency:
+  group: v2-${{ github.event.inputs.robot }}
+  cancel-in-progress: false
+jobs:
+  dry:
+    if: ${{ github.event.inputs.mode != 'apply' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: automatizacija-v2}   # nakon mergea i prebacivanja: main
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pillow
+      - name: Testovi
+        run: python -X utf8 -m unittest discover -s legacy_auto/tests -t . -q
+      - name: Dry
+        env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          LEGACY_OUT: /tmp/out
+          ROBOT_IN: ${{ github.event.inputs.robot }}
+          MODE_IN: ${{ github.event.inputs.mode }}
+          ARGS_IN: ${{ github.event.inputs.args }}
+        run: |
+          # ulaz nikad izravno u shell
+          [ "$MODE_IN" = dry ] || { echo "mode mora biti dry ili apply"; exit 1; }
+          case "$ROBOT_IN" in
+            sve|popis|sakrij_testove|thumbs|stories|unos|cijeli_prijenosi|fix_vods|ekipe_live|cuvar) ;;
+            *) echo "nepoznat robot"; exit 1 ;;
+          esac
+          printf '%s' "$ARGS_IN" | grep -Eq '^[A-Za-z0-9 _.,:=/+-]*$' || { echo "args: nedozvoljeni znakovi"; exit 1; }
+          python -X utf8 -m legacy_auto "$ROBOT_IN" --mode dry $ARGS_IN
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: out, path: /tmp/out, if-no-files-found: ignore}
+  apply:
+    if: ${{ github.event.inputs.mode == 'apply' }}
+    environment: pixellot-admin   # obavezno odobrenje (Settings, Environments)
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pillow
+      - name: Apply
+        env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          CUVAR_NTFY_URL: ${{ secrets.CUVAR_NTFY_URL }}
+          ROBOT_IN: ${{ github.event.inputs.robot }}
+          ARGS_IN: ${{ github.event.inputs.args }}
+        run: |
+          case "$ROBOT_IN" in
+            sakrij_testove|thumbs|unos|cijeli_prijenosi|fix_vods|ekipe_live|cuvar) ;;
+            *) echo "apply ne postoji za: $ROBOT_IN"; exit 1 ;;   # stories: objava je zasebna odluka, ovdje nema IG_TOKEN
+          esac
+          printf '%s' "$ARGS_IN" | grep -Eq '^[A-Za-z0-9 _.,:=/+-]*$' || { echo "args: nedozvoljeni znakovi"; exit 1; }
+          python -X utf8 -m legacy_auto "$ROBOT_IN" --mode apply $ARGS_IN
+      - name: Spremi staro stanje i izvještaj
+        if: always()
+        run: |
+          git config user.name "legacy-auto"
+          git config user.email "actions@users.noreply.github.com"
+          git add logs/v2 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "legacy_auto $ROBOT_IN: log $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
+          exit 1
+        env:
+          ROBOT_IN: ${{ github.event.inputs.robot }}
