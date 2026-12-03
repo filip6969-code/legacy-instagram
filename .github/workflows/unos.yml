@@ -1,0 +1,131 @@
+name: unos rasporeda (Dobermann)
+# Raspored (.docx, .csv ili .txt) ubačen u mapu rasporedi/ na mainu:
+#   1. provjera (dry): ekipe, skupine, vremena, preklapanje i duplikati na kameri. Ništa se ne šalje.
+#   2. ako nema grešaka: unos čeka odobrenje (okolina pixellot-admin), pa stvori duge evente u Pixellotu
+#      i upiše robot/raspored.json i robot/robot.json, da robot za ekipe ima sve.
+# Ništa se ne briše. Event koji već postoji s istim startom i krajem se ne stvara ponovno, pa je ponovljeni run bezopasan.
+# Kod robota je na grani automatizacija-v2 dok pull request nije mergean (korak "Kod robota").
+on:
+  push:
+    branches: [main]
+    paths: ['rasporedi/**']
+  workflow_dispatch:
+    inputs:
+      datoteka: {type: string, required: true, description: 'fajl u mapi rasporedi/, npr. zld-5-6-12.docx'}
+      mode: {type: string, default: dry, description: 'dry = samo provjera, apply = unos (traži odobrenje)'}
+      najvise: {type: string, default: '', description: 'apply: stvori najviše N evenata u ovom runu (prva proba: 1)'}
+      kamera: {type: string, default: '', description: 'broj kamere; prazno = iz postavki (legacy_auto/postavke.json)'}
+permissions: {contents: read}
+concurrency:
+  group: unos
+  cancel-in-progress: false
+jobs:
+  provjera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      datoteka: ${{ steps.fajl.outputs.datoteka }}
+    steps:
+      - uses: actions/checkout@v4   # main: raspored i živi fajlovi robota
+      - uses: actions/checkout@v4
+        with: {ref: automatizacija-v2, path: _kod}
+      - name: Kod robota
+        run: '[ -d legacy_auto ] || cp -r _kod/legacy_auto legacy_auto   # nakon mergea je paket već na mainu'
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Koji raspored
+        id: fajl
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOGADJAJ: ${{ github.event_name }}
+          PRIJE: ${{ github.event.before }}
+          DATOTEKA_IN: ${{ github.event.inputs.datoteka }}
+        run: |
+          # ime fajla nikad izravno u shell
+          if [ "$DOGADJAJ" = push ]; then
+            mapfile -t F < <(gh api "repos/$GITHUB_REPOSITORY/compare/$PRIJE...$GITHUB_SHA" --jq '.files[] | select(.status != "removed") | .filename' | grep -Ei '^rasporedi/.+\.(docx|csv|txt)$' || true)
+            if [ "${#F[@]}" -eq 0 ]; then echo "U ovom pushu nema novog rasporeda (.docx, .csv, .txt). Ništa za raditi."; exit 0; fi
+            [ "${#F[@]}" -eq 1 ] || { echo "Jedan raspored po uploadu, a nađeno ih je ${#F[@]}:"; printf '  %s\n' "${F[@]}"; exit 1; }
+            D="${F[0]}"
+          else
+            D="$DATOTEKA_IN"
+            case "$D" in rasporedi/*) ;; *) D="rasporedi/$D" ;; esac
+          fi
+          case "$D" in *..*) echo "nedozvoljeno ime fajla"; exit 1 ;; esac
+          [ -f "$D" ] || { echo "nema fajla: $D"; exit 1; }
+          echo "Raspored: $D"
+          printf 'datoteka=%s\n' "$D" >> "$GITHUB_OUTPUT"
+      - name: Provjera (dry)
+        if: ${{ steps.fajl.outputs.datoteka != '' }}
+        env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          LEGACY_OUT: /tmp/out
+          LEGACY_SAMO_DRY: '1'   # brava u kodu: ovaj job ne može u apply
+          DATOTEKA: ${{ steps.fajl.outputs.datoteka }}
+          KAMERA_IN: ${{ github.event.inputs.kamera }}
+        run: |
+          args=(--raspored "$DATOTEKA")
+          if [ -n "$KAMERA_IN" ]; then
+            [[ "$KAMERA_IN" =~ ^[0-9]{1,3}$ ]] || { echo "kamera mora biti broj"; exit 1; }
+            args+=(--kamera "$KAMERA_IN")
+          fi
+          python -X utf8 -m unittest legacy_auto.tests.test_unos -q
+          python -X utf8 -m legacy_auto unos --mode dry "${args[@]}"
+      - name: Izvještaj
+        if: ${{ always() && steps.fajl.outputs.datoteka != '' }}
+        run: '[ -f /tmp/out/unos_zadnji.md ] && cat /tmp/out/unos_zadnji.md >> "$GITHUB_STEP_SUMMARY" || true'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: provjera, path: /tmp/out, if-no-files-found: ignore}
+  unos:
+    needs: provjera   # ako provjera nađe grešku, do unosa ne dolazi
+    if: ${{ needs.provjera.outputs.datoteka != '' && (github.event_name == 'push' || github.event.inputs.mode == 'apply') }}
+    environment: pixellot-admin   # obavezno odobrenje (Settings, Environments)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}   # stanje u trenutku odobrenja, ne u trenutku uploada
+      - uses: actions/checkout@v4
+        with: {ref: automatizacija-v2, path: _kod}
+      - name: Kod robota
+        run: '[ -d legacy_auto ] || cp -r _kod/legacy_auto legacy_auto'
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Unos (apply)
+        env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          DATOTEKA: ${{ needs.provjera.outputs.datoteka }}
+          NAJVISE_IN: ${{ github.event.inputs.najvise }}
+          KAMERA_IN: ${{ github.event.inputs.kamera }}
+        run: |
+          [ -f "$DATOTEKA" ] || { echo "nema fajla: $DATOTEKA"; exit 1; }
+          args=(--raspored "$DATOTEKA" --upisi)
+          if [ -n "$NAJVISE_IN" ]; then
+            [[ "$NAJVISE_IN" =~ ^[1-9][0-9]?$ ]] || { echo "najvise mora biti broj od 1 do 99"; exit 1; }
+            args+=(--najvise "$NAJVISE_IN")
+          fi
+          if [ -n "$KAMERA_IN" ]; then
+            [[ "$KAMERA_IN" =~ ^[0-9]{1,3}$ ]] || { echo "kamera mora biti broj"; exit 1; }
+            args+=(--kamera "$KAMERA_IN")
+          fi
+          python -X utf8 -m legacy_auto unos --mode apply "${args[@]}"
+      - name: Izvještaj
+        if: always()
+        run: '[ -f logs/v2/unos_zadnji.md ] && cat logs/v2/unos_zadnji.md >> "$GITHUB_STEP_SUMMARY" || true'
+      - name: Spremi raspored robota, staro stanje i izvještaj
+        if: always()   # i kad unos stane na pola: ID-evi stvorenih evenata moraju ostati zapisani
+        env:
+          DATOTEKA: ${{ needs.provjera.outputs.datoteka }}
+        run: |
+          git config user.name "legacy-auto"
+          git config user.email "actions@users.noreply.github.com"
+          git add robot/robot.json robot/raspored.json
+          [ -d logs/v2 ] && git add logs/v2
+          git diff --cached --quiet && { echo "nema izmjena za spremiti"; exit 0; }
+          git commit -q -m "unos rasporeda: $(basename "$DATOTEKA") $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
+          exit 1
