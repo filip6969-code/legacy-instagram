@@ -1,0 +1,21 @@
+{
+ "opis": "Nalog 9: 8 kratkih evenata s test ekipom (test, NK slovenia Test), bez 'test' u nazivu. Filip vidio popis i rekao 'Da, sakrij 8' (3.12.2026.). Tri duga (26.2., 18.9., 25.10.) nisu na popisu.",
+ "mode": "apply",
+ "limit": 8,
+ "vrijedi_do": "2026-12-03T01:30:11Z",
+ "i_statusi": [
+  "moving-to-vod",
+  "deleted"
+ ],
+ "i_sumnjivo": true,
+ "id": [
+  "69d633dd7731b31a9dc5bd4f",
+  "69d63225f750c499098008bc",
+  "69d631fa0bf7a20efe9853bf",
+  "69d6318a0bf7a20efe98525d",
+  "6a0f1eda9753d9eb9517c4dd",
+  "6a0f1d8b9753d9eb9517bf91",
+  "6a88715f9516babf2285186b",
+  "6994e717a1d213c9cbfb0c6c"
+ ]
+}
