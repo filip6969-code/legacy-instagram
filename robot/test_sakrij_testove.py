@@ -190,8 +190,14 @@ class Nalog(unittest.TestCase):
         return S.procitaj_nalog(nalog, SADA)
 
     def test_dobar_nalog(self):
-        mode, limit, ids, i_statusi, _ = self.n()
-        self.assertEqual((mode, limit, ids, i_statusi), ('apply', 10, {'a' * 24, 'b' * 24}, ()))
+        mode, limit, ids, i_statusi, i_prava, _ = self.n()
+        self.assertEqual((mode, limit, ids, i_statusi, i_prava), ('apply', 10, {'a' * 24, 'b' * 24}, (), False))
+
+    def test_i_prava_kategorija_samo_bool(self):
+        self.assertEqual(self.n(i_prava_kategorija=True)[:5], ('apply', 10, {'a' * 24, 'b' * 24}, (), True))
+        self.assertIs(self.n(i_prava_kategorija=False)[4], False)
+        for krivo in ('true', 1, 'da', None, ['x']):
+            self.assertEqual(self.n(i_prava_kategorija=krivo)[:5], ('dry', None, None, (), False), krivo)
 
     def test_i_statusi_samo_moving_to_vod(self):
         self.assertEqual(self.n(i_statusi=['moving-to-vod'])[:4], ('apply', 10, {'a' * 24, 'b' * 24}, ('moving-to-vod',)))
@@ -247,6 +253,23 @@ class Ocijeni(unittest.TestCase):
         self.assertIsNone(self.o(ev('NK A vs NK B', PRAVA, status='moving-to-vod')))
         self.assertIsNone(self.o(ev('NK A vs NK B', status='moving-to-vod')))            # bez kategorije: nije test
         self.assertIsNone(self.o(ev('TEST u pravoj', PRAVA, status='moving-to-vod')))     # sumnjivo se ne skriva ni po nalogu
+
+    def test_i_prava_test_u_pravoj_kategoriji(self):
+        p = lambda e, st=self.MTV: S.ocijeni(e, CFG, SADA, st, True)
+        self.assertEqual(p(ev('TEST u pravoj', PRAVA, status='moving-to-vod'))[0], 'SAKRIJ')
+        self.assertIn('po nalogu', p(ev('TEST u pravoj', PRAVA, status='moving-to-vod'))[1])
+        self.assertEqual(p(ev('NK TRNJE vs TEST', PRAVA), ())[0], 'SAKRIJ')                 # vod, prava kategorija
+        self.assertIsNone(p(ev('TEST u pravoj', PRAVA, status='moving-to-vod'), ())[0])     # bez i_statusi status ostaje pravilo 4
+        self.assertIsNone(p(ev('NK A vs NK B', PRAVA, status='moving-to-vod'))[0])          # prava utakmica nikad
+        self.assertIsNone(p(ev('NK A vs NK B', status='moving-to-vod'))[0])                 # bez kategorije i bez testa
+        self.assertNotEqual(p(ev('NK A vs NK B', PRAVA, minuta=5), ())[0], 'SAKRIJ')        # kratki ostaje sumnjiv
+        self.assertNotEqual(p(ev('Trening', LEGACY_TEST + PRAVA), ())[0], 'SAKRIJ')         # LEGACY TEST uz pravu ostaje sumnjiv
+        self.assertEqual(p(ev('test zadrži', PRAVA, status='moving-to-vod'))[0], 'ZADRZI')
+        self.assertIsNone(p(ev('TEST', PRAVA, status='moving-to-vod', is_test=True))[0])
+        self.assertIsNone(p(ev('TEST', PRAVA, status='moving-to-vod', start='2026-12-02T12:05:00Z'))[0])   # mlađi od 24 h
+        for st in ('live', 'upcoming', 'initializing', 'deleted'):
+            self.assertIsNone(p(ev('TEST', PRAVA, status=st), (st,))[0], st)
+        self.assertEqual(k(ev('TEST u pravoj', PRAVA)), 'SUMNJIVO')                         # klasificiraj se ne mijenja
 
     def test_vod_radi_kao_i_prije(self):
         self.assertEqual(self.o(ev('test')), 'SAKRIJ')
