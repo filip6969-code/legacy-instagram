@@ -36,6 +36,7 @@ jobs:
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
           GITHUB_TOKEN: ${{ github.token }}
           LEGACY_OUT: /tmp/out
+          LEGACY_SAMO_DRY: '1'   # brava u kodu: ovaj workflow ne može u apply
           ROBOT_IN: ${{ github.event.inputs.robot }}
           MINUTA_IN: ${{ github.event.inputs.minuta }}
         run: |

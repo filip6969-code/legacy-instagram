@@ -39,6 +39,7 @@ jobs:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
           LEGACY_OUT: /tmp/out
+          LEGACY_SAMO_DRY: '1'   # brava u kodu: ovaj job ne može u apply ni preko args
           ROBOT_IN: ${{ github.event.inputs.robot }}
           MODE_IN: ${{ github.event.inputs.mode }}
           ARGS_IN: ${{ github.event.inputs.args }}
@@ -49,7 +50,8 @@ jobs:
             sve|popis|sakrij_testove|thumbs|stories|unos|cijeli_prijenosi|fix_vods|ekipe_live|cuvar) ;;
             *) echo "nepoznat robot"; exit 1 ;;
           esac
-          printf '%s' "$ARGS_IN" | grep -Eq '^[A-Za-z0-9 _.,:=/+-]*$' || { echo "args: nedozvoljeni znakovi"; exit 1; }
+          dozvoljeno='^[A-Za-z0-9 _.,:=/+-]*$'
+          [[ "$ARGS_IN" =~ $dozvoljeno ]] || { echo "args: nedozvoljeni znakovi"; exit 1; }
           python -X utf8 -m legacy_auto "$ROBOT_IN" --mode dry $ARGS_IN
       - uses: actions/upload-artifact@v4
         if: always()
@@ -77,7 +79,8 @@ jobs:
             sakrij_testove|thumbs|unos|cijeli_prijenosi|fix_vods|ekipe_live|cuvar) ;;
             *) echo "apply ne postoji za: $ROBOT_IN"; exit 1 ;;   # stories: objava je zasebna odluka, ovdje nema IG_TOKEN
           esac
-          printf '%s' "$ARGS_IN" | grep -Eq '^[A-Za-z0-9 _.,:=/+-]*$' || { echo "args: nedozvoljeni znakovi"; exit 1; }
+          dozvoljeno='^[A-Za-z0-9 _.,:=/+-]*$'
+          [[ "$ARGS_IN" =~ $dozvoljeno ]] || { echo "args: nedozvoljeni znakovi"; exit 1; }
           python -X utf8 -m legacy_auto "$ROBOT_IN" --mode apply $ARGS_IN
       - name: Spremi staro stanje i izvještaj
         if: always()
