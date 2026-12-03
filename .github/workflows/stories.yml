@@ -33,9 +33,11 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           DRY_RUN: ${{ vars.DRY_RUN }}
+          MODE_IN: ${{ github.event.inputs.mode || 'run' }}
         run: |
-          if [ "${{ github.event.inputs.mode }}" = "check" ]; then
-            python publish.py check
-          else
-            python publish.py
-          fi
+          # ulaz nikad izravno u shell: samo run ili check
+          case "$MODE_IN" in
+            check) python publish.py check ;;
+            run) python publish.py ;;
+            *) echo "mode mora biti run ili check"; exit 1 ;;
+          esac

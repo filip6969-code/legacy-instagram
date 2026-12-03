@@ -15,6 +15,7 @@ permissions: {contents: read}
 concurrency: {group: cut}
 jobs:
   cut:
+    environment: pixellot-admin   # obavezno odobrenje (Settings, Environments)
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -25,4 +26,20 @@ jobs:
       - env:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
-        run: python cut/cut.py "${{ github.event.inputs.hls }}" "${{ github.event.inputs.ss }}" "${{ github.event.inputs.dur }}" "${{ github.event.inputs.name }}" "${{ github.event.inputs.start }}" "${{ github.event.inputs.t1 }}" "${{ github.event.inputs.t2 }}" "${{ github.event.inputs.main }}" "${{ github.event.inputs.subs }}"
+          HLS_IN: ${{ github.event.inputs.hls }}
+          SS_IN: ${{ github.event.inputs.ss }}
+          DUR_IN: ${{ github.event.inputs.dur }}
+          NAME_IN: ${{ github.event.inputs.name }}
+          START_IN: ${{ github.event.inputs.start }}
+          T1_IN: ${{ github.event.inputs.t1 }}
+          T2_IN: ${{ github.event.inputs.t2 }}
+          MAIN_IN: ${{ github.event.inputs.main }}
+          SUBS_IN: ${{ github.event.inputs.subs }}
+        run: |
+          # ulaz nikad izravno u shell; hls samo https, ss i dur brojevi (ffmpeg), id-evi hex
+          [[ "$HLS_IN" =~ ^https://[^[:space:]]+$ ]] || { echo "hls mora biti https adresa"; exit 1; }
+          [[ "$SS_IN" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "ss mora biti broj sekundi"; exit 1; }
+          [[ "$DUR_IN" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "dur mora biti broj sekundi"; exit 1; }
+          [[ "$MAIN_IN" =~ ^[0-9a-f]{24}$ ]] || { echo "main mora biti 24 hex znaka"; exit 1; }
+          [[ "$SUBS_IN" =~ ^[0-9a-f,]*$ ]] || { echo "subs su hex id-evi odvojeni zarezom"; exit 1; }
+          python cut/cut.py "$HLS_IN" "$SS_IN" "$DUR_IN" "$NAME_IN" "$START_IN" "$T1_IN" "$T2_IN" "$MAIN_IN" "$SUBS_IN"

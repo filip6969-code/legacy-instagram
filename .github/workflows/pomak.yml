@@ -8,6 +8,7 @@ permissions: {contents: read}
 concurrency: {group: pomak}
 jobs:
   pomak:
+    environment: pixellot-admin   # obavezno odobrenje (Settings, Environments)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,4 +17,10 @@ jobs:
       - env:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
-        run: cd robot && python pomak.py "${{ github.event.inputs.event }}" "${{ github.event.inputs.start }}"
+          EVENT_IN: ${{ github.event.inputs.event }}
+          START_IN: ${{ github.event.inputs.start }}
+        run: |
+          # ulaz nikad izravno u shell: id je 24 hex znaka, start ISO datum
+          [[ "$EVENT_IN" =~ ^[0-9a-f]{24}$ ]] || { echo "event mora biti 24 hex znaka"; exit 1; }
+          [[ "$START_IN" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$ ]] || { echo "start mora biti ISO UTC, npr. 2026-11-28T07:05:00.000Z"; exit 1; }
+          cd robot && python pomak.py "$EVENT_IN" "$START_IN"

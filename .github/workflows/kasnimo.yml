@@ -12,11 +12,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          python - <<PY
-          import json
-          p='robot/robot.json'; c=json.load(open(p)); c['delay_min']=int('${{ github.event.inputs.minute }}'); json.dump(c,open(p,'w'),indent=1)
+      - env:
+          MINUTE: ${{ github.event.inputs.minute }}
+        run: |
+          # ulaz nikad izravno u shell: cijeli broj minuta, -60 do 180
+          [[ "$MINUTE" =~ ^-?[0-9]{1,3}$ ]] || { echo "minute mora biti cijeli broj"; exit 1; }
+          [ "$MINUTE" -ge -60 ] && [ "$MINUTE" -le 180 ] || { echo "minute izvan raspona -60 do 180"; exit 1; }
+          python - <<'PY'
+          import json, os
+          p='robot/robot.json'; c=json.load(open(p)); c['delay_min']=int(os.environ['MINUTE']); json.dump(c,open(p,'w'),indent=1)
           print(c)
           PY
           git config user.name "legacy-bot"; git config user.email "bot@users.noreply.github.com"
-          git commit -am "kasnimo ${{ github.event.inputs.minute }} min" && git push
+          git commit -am "kasnimo $MINUTE min" && git push

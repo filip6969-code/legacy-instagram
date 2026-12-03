@@ -2,11 +2,12 @@ name: patch eventa
 on:
   workflow_dispatch:
     inputs:
-      mode: {type: string, default: dry}
+      mode: {type: string, default: dry, description: 'list, dry ili apply (apply traži odobrenje)'}
 permissions: {contents: read}
 concurrency: {group: patch}
 jobs:
-  pomak:
+  lista:
+    if: ${{ github.event.inputs.mode != 'apply' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,7 +16,29 @@ jobs:
       - env:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
-        run: pip install -q requests && cd robot && MODE=${{ inputs.mode || 'list' }} python patch.py
+          MODE_IN: ${{ github.event.inputs.mode || 'list' }}
+        run: |
+          # ulaz nikad izravno u shell
+          case "$MODE_IN" in
+            list|dry) ;;
+            *) echo "mode mora biti list, dry ili apply"; exit 1 ;;
+          esac
+          pip install -q requests && cd robot && MODE="$MODE_IN" python patch.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: out, path: /tmp/out, if-no-files-found: ignore}
+  primjena:
+    if: ${{ github.event.inputs.mode == 'apply' }}
+    environment: pixellot-admin   # obavezno odobrenje (Settings, Environments)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+        run: pip install -q requests && cd robot && MODE=apply python patch.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: out, path: /tmp/out, if-no-files-found: ignore}

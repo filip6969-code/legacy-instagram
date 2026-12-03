@@ -26,4 +26,11 @@ jobs:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python robot/robot.py ${{ github.event.inputs.mode || 'run' }}
+          MODE_IN: ${{ github.event.inputs.mode || 'run' }}
+        run: |
+          # ulaz nikad izravno u shell: samo check ili run
+          case "$MODE_IN" in
+            check|run) ;;
+            *) echo "mode mora biti check ili run"; exit 1 ;;
+          esac
+          python robot/robot.py "$MODE_IN"
