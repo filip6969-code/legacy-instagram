@@ -1,21 +1,14 @@
-## sakrij_testove: APPLY
+## sakrij_testove: DRY
 
-- Vrijeme: 2026-12-03 00:57 UTC, limit 2
+- Vrijeme: 2026-12-03 00:59 UTC, limit 20
 - Pregledano evenata: 5415 (vod: 4775, deleted: 328, moving-to-vod: 312)
-- Već isTest: true: 783
+- Već isTest: true: 785
 - SAKRIJ: 0, SUMNJIVO: 278, ZADRZI: 0
-- NAPOMENA: nalog preko pusha: apply, limit 2, 2 ID-eva, bez čekanja praga, vrijedi do 2026-12-03T01:17:25Z
+- DRY: ništa nije poslano u Pixellot.
 
 ### SAKRIJ (0)
 
 Nema.
-
-### PO NALOGU: jednokratne iznimke (zaglavljeni u moving-to-vod, prava kategorija, bez praga) (2)
-
-| admin ID | naziv | status | kraj (Zagreb) | kamera | kategorije | trajanje | napomena | PATCH | provjera |
-|---|---|---|---|---|---|---|---|---|---|
-| 6b1061ce0f302394826d363f | test 2 82 | vod | 02.12.2026. 19:52 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed |  | 20 min | test u nazivu (po nalogu, bez čekanja praga) | 200 | OK |
-| 6b105cc9464f0606afc8cc83 | test 82 lan | vod | 02.12.2026. 19:20 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed |  | 10 min | test u nazivu (po nalogu, bez čekanja praga) | 200 | OK |
 
 ### SUMNJIVO (robot ne dira) (278)
 
@@ -306,16 +299,7 @@ Nema.
 
 ### Redovi za LOG_IZMJENA.md
 
-```
-- 2026-12-03 00:58 UTC: sakriven test (isTest false -> true): test 2 82 (6b1061ce0f302394826d363f). Vraćanje: isTest false.
-- 2026-12-03 00:58 UTC: sakriven test (isTest false -> true): test 82 lan (6b105cc9464f0606afc8cc83). Vraćanje: isTest false.
-```
-
-### Javni popis nakon skrivanja
-
-Prije skrivanja u javnom popisu: 0 od 2.
-Nakon skrivanja: nijedan od 2 nije u javnom popisu (upcoming, live, ended, archived).
-Poklapanje: admin ID u zapisu ili isti naslov i start. Javni popis nema admin ID kao polje.
+Nema (ništa nije sakriveno).
 
 ### Javno vidljivi s "test" u naslovu (0)
 
