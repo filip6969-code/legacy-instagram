@@ -34,10 +34,10 @@ jobs:
         env:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
-          # ručno: iz inputa. Cron: iz repo varijable SAKRIJ_TESTOVE_MODE (ako je nema = dry), limit iz configa.
+          # ručno: iz inputa. Cron: apply (Filip odobrio 3.12.2026.), limit iz configa. Gašenje: repo varijabla SAKRIJ_TESTOVE_MODE=dry.
           # Push: dry, osim uz važeći robot/sakrij_testove_nalog.json (čita ga skripta, MODE i LIMIT se tada ne gledaju).
           OKIDAC: ${{ github.event_name }}
-          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || github.event_name == 'schedule' && vars.SAKRIJ_TESTOVE_MODE || 'dry' }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || github.event_name == 'schedule' && (vars.SAKRIJ_TESTOVE_MODE || 'apply') || 'dry' }}
           LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.limit || '' }}
         run: python robot/sakrij_testove.py
       - name: Spremi log i izvjestaj
