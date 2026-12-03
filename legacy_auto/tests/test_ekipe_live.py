@@ -477,7 +477,7 @@ class Simulacija(Osnova):
         px, dn = klijent('dry', LazniApi(), self.out, 'ekipe_live')
         with mock.patch.object(el, 'http', side_effect=AssertionError('simulacija ne smije na mrežu')):
             self.assertEqual(el.pokreni(px, dn, self.cfg, ['--simuliraj', *argv]), 0)
-        self.assertEqual(os.listdir(self.out), ['raspored.json', 'robot.json'])   # ništa u dnevnik pravog robota
+        self.assertEqual(sorted(os.listdir(self.out)), ['raspored.json', 'robot.json'])   # ništa u dnevnik pravog robota
         return [l for l in self.izlaz.getvalue().splitlines() if ' event ' in l]
 
     def test_subota(self):

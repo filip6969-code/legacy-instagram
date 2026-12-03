@@ -162,7 +162,7 @@ class Prolaz(unittest.TestCase):
         with mock.patch.dict(os.environ, okolina), \
                 mock.patch('subprocess.run', side_effect=AssertionError('git')) as run, \
                 mock.patch('urllib.request.urlopen', side_effect=AssertionError('mreža')) as urlopen:
-            for k in ('IG_TOKEN', 'DRY_RUN', 'GITHUB_ACTIONS'):
+            for k in ('IG_TOKEN', 'DRY_RUN', 'GITHUB_ACTIONS', 'GITHUB_REPOSITORY'):   # test ne smije ovisiti o okolini Actions
                 if k not in okolina:
                     os.environ.pop(k, None)
             rez = stories.pokreni(px, dn, self.cfg, list(argv))
