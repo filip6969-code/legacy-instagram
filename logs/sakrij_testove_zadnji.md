@@ -1,14 +1,20 @@
-## sakrij_testove: DRY
+## sakrij_testove: APPLY
 
-- Vrijeme: 2026-12-03 00:45 UTC, limit 20
+- Vrijeme: 2026-12-03 00:51 UTC, limit 1
 - Pregledano evenata: 5415 (vod: 4775, deleted: 328, moving-to-vod: 312)
 - Već isTest: true: 782
-- SAKRIJ: 0, SUMNJIVO: 278, ZADRZI: 3
-- DRY: ništa nije poslano u Pixellot.
+- SAKRIJ: 0, SUMNJIVO: 278, ZADRZI: 2
+- NAPOMENA: nalog preko pusha: apply, limit 1, 1 ID-eva, bez čekanja praga, vrijedi do 2026-12-03T01:11:23Z
 
 ### SAKRIJ (0)
 
 Nema.
+
+### PO NALOGU: jednokratne iznimke (zaglavljeni u moving-to-vod, prava kategorija, bez praga) (1)
+
+| admin ID | naziv | status | kraj (Zagreb) | kamera | kategorije | trajanje | napomena | PATCH | provjera |
+|---|---|---|---|---|---|---|---|---|---|
+| 6b1043640f302394826bdd66 | test | vod | 02.12.2026. 17:50 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed |  | 25 min | test u nazivu (po nalogu, bez čekanja praga) | 200 | OK |
 
 ### SUMNJIVO (robot ne dira) (278)
 
@@ -293,17 +299,16 @@ Nema.
 | 69b1eaac5284cd813104b964 | Ac Milan vs Maribor | vod | 08.03.2026. 13:20 | 69961880a2939931398c0dd0 / LEM76-4025-B13584 / US |  | 24 min | bez kategorije |
 | 69ae6616cedd437664a6df7e | Umag Trophy | vod | 07.03.2026. 19:35 | 6995e999f02c0af735c6f6ae / LEM76-4025-B13574 / US |  | 22 min | bez kategorije |
 
-### ZADRZI (robot ne dira) (3)
+### ZADRZI (robot ne dira) (2)
 
 | admin ID | naziv | status | kraj (Zagreb) | kamera | kategorije | trajanje | napomena |
 |---|---|---|---|---|---|---|---|
 | 6b1061ce0f302394826d363f | test 2 82 | vod | 02.12.2026. 19:52 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed |  | 20 min | iznimka iz configa: kamera 69961836d23a5a0499c55b35, start 2026-12-02 |
 | 6b105cc9464f0606afc8cc83 | test 82 lan | vod | 02.12.2026. 19:20 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed |  | 10 min | iznimka iz configa: kamera 69961836d23a5a0499c55b35, start 2026-12-02 |
-| 6b1043640f302394826bdd66 | test | vod | 02.12.2026. 17:50 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed |  | 25 min | iznimka iz configa: kamera 69961836d23a5a0499c55b35, start 2026-12-02 |
 
 ### Provjera iznimke: eventi sa startom 2026-12-02 (Zagreb)
 
-Config: kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip ručno ne makne ovaj blok. Kamere u configu: 69961836d23a5a0499c55b35, LEM76-4025-B13582
+Config: kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip ručno ne makne ovaj blok. osim_id: test koji se javno vidio, Filip 3.12. rekao da se sakrije. Kamere u configu: 69961836d23a5a0499c55b35, LEM76-4025-B13582
 
 | admin ID | naziv | status | start (Zagreb) | trajanje | isTest | system / location | pod iznimkom |
 |---|---|---|---|---|---|---|---|
@@ -316,7 +321,7 @@ Config: kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip 
 | 6b10195dd1851100757ebd0c | NK TRNJE vs NK SESVETE | vod | 14:17 | 1 h 30 min | false | 6995e999f02c0af735c6f6ae / LEM76-4025-B13574 / Daily test passed / Production / US | ne |
 | 6b103c6f0f302394826b5e07 | NK TRNJE vs NK SESVETE | vod | 15:52 | 28 min | false | 6995e999f02c0af735c6f6ae / LEM76-4025-B13574 / US | ne |
 | 6b103b730f302394826b5557 | Test Game - B13563 | moving-to-vod | 16:50 | 32 min | true | 6995e6dd19dda354734df17b / LEM76-4025-B13563 / Zagreb, Croatia / ChIJOcwCyZLWZUcRisL7KJYkRTo | ne |
-| 6b1043640f302394826bdd66 | test | vod | 17:25 | 25 min | false | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed / Production / Croatia / ChIJ7ZXdCghBNBMRfxtm4STA86A | DA |
+| 6b1043640f302394826bdd66 | test | vod | 17:25 | 25 min | false | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed / Production / Croatia / ChIJ7ZXdCghBNBMRfxtm4STA86A | ne |
 | 6b104a63464f0606afc80723 | Test vs Test | vod | 17:45 | 15 min | true | 699617e4a2939931398c0dcb / LEM76-4025-B13578 / Daily test passed / Production / US | ne |
 | 6b1046de4f4995475e6845b8 | Air Test Event - 02 - B13563 | moving-to-vod | 18:00 | 2 h 00 min | true | 6995e6dd19dda354734df17b / LEM76-4025-B13563 / Zagreb, Croatia / ChIJOcwCyZLWZUcRisL7KJYkRTo | ne |
 | 6b1050ad0f302394826c70d9 | test lan cable | moving-to-vod | 18:15 | 3 min | false | 699617e4a2939931398c0dcb / LEM76-4025-B13578 / Croatia / ChIJ7ZXdCghBNBMRfxtm4STA86A | ne |
@@ -327,14 +332,18 @@ Config: kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip 
 
 ### Redovi za LOG_IZMJENA.md
 
-Nema (ništa nije sakriveno).
+```
+- 2026-12-03 00:52 UTC: sakriven test (isTest false -> true): test (6b1043640f302394826bdd66). Vraćanje: isTest false.
+```
 
-### Javno vidljivi s "test" u naslovu (1)
+### Javni popis nakon skrivanja
+
+Prije skrivanja u javnom popisu: 1 od 1.
+Nakon skrivanja: nijedan od 1 nije u javnom popisu (upcoming, live, ended, archived).
+Poklapanje: admin ID u zapisu ili isti naslov i start. Javni popis nema admin ID kao polje.
+
+### Javno vidljivi s "test" u naslovu (0)
 
 Iz javnog popisa (bez logina). Robot dira samo ono što je u tablici SAKRIJ; ovo je popis za ručnu odluku.
-Po javnom statusu: archived: 1.
-
-| javni status | naslov | start (Zagreb) | javni ID | admin ID | admin status | isTest | robot |
-|---|---|---|---|---|---|---|---|
-| archived | test | 02.12.2026. 17:25 | 6b10436474538a30b6820fd4 | 6b1043640f302394826bdd66 | vod | false | ZADRZI: iznimka iz configa: kamera 69961836d23a5a0499c55b35, start 2026-12-02 |
+Po javnom statusu: nema.
 
