@@ -87,7 +87,8 @@
     "rezerva_kraja_min": 20,
     "referenca_json": "robot/raspored.json",
     "primjer": "legacy_auto/podaci/raspored-dobermann-28-29-11.csv",
-    "kamera": "82"
+    "kamera": "82",
+    "zamjene_imena": {"GORICA": "GORICA A", "ŽGNK DINAMO": "ŽNK DINAMO"}
   },
 
   "cijeli_prijenosi": {

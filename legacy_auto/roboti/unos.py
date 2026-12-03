@@ -194,8 +194,10 @@ def status(x):
 def sredi(redovi, ekipe, skupine, ref, u, sada=None):
     """Sirovi redovi -> tekme: start i end u UTC, skupina, službena imena i ID-evi ekipa, greske i upozorenja po retku."""
     tekme = []
+    # točno ime kako ga piše Toni -> ime s popisa; samo ono što je Filip potvrdio (postavke unos.zamjene_imena)
+    zamjene = {_norm(k): v for k, v in (u.get('zamjene_imena') or {}).items()}
     for r in redovi:
-        t = dict(izvor=r['izvor'], start=None, end=None, skupina=None, god=r.get('skupina') or '', po_ref=False,
+        t = dict(izvor=r['izvor'], start=None, end=None, skupina=None, god=r.get('skupina') or '', po_ref=False, zamjene=[],
                  domaci=r.get('domaci') or '', gosti=r.get('gosti') or '', homeId=None, awayId=None,
                  stari_id=r.get('stari_id') or None, greske=list(r.get('greske') or []), upozorenja=[])
         tekme.append(t)
@@ -213,6 +215,9 @@ def sredi(redovi, ekipe, skupine, ref, u, sada=None):
         else:
             t['greske'].append('datum ili vrijeme nije prepoznato')
         for strana, kid, i in (('domaci', 'homeId', 0), ('gosti', 'awayId', 1)):
+            if _norm(t[strana]) in zamjene:
+                t['zamjene'].append(f'"{t[strana]}" čitano kao "{zamjene[_norm(t[strana])]}"')
+                t[strana] = zamjene[_norm(t[strana])]
             e, g = nadji_ekipu(t[strana], ekipe)
             if g:
                 t['greske'].append(g)
@@ -493,7 +498,7 @@ def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
     L += _tablica(['red', 'dan', 'početak', 'kraj', 'skupina', 'domaći', 'gosti', 'status', 'napomena'],
                   [[t['izvor'], f"{DANI[_dan(t['start']).weekday()]} {_dan(t['start']):%d.%m.}" if t['start'] else '?', _hm(t['start']), _hm(t['end']),
                     (t['skupina'] or f"?{t['god']}") + ('*' if t['po_ref'] else ''), t['domaci'], t['gosti'], status(t),
-                    '; '.join(t['greske'] + t['upozorenja'])] for t in tekme])
+                    '; '.join(t['greske'] + t['upozorenja'] + t['zamjene'])] for t in tekme])
     if any(t['po_ref'] for t in tekme):
         L += ['', '\\* u rasporedu piše samo godište, skupina je određena po ekipama iz prošlog kola (robot/raspored.json).']
     L += ['', f'## Dugi eventi: {len(eventi)}', '']

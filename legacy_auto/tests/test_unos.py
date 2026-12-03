@@ -119,6 +119,17 @@ class EkipeISkupine(unittest.TestCase):
             e, g = U.nadji_ekipu(pise, EKIPE)
             self.assertEqual((e and e['ime'], g), (ekipa, None), pise)
 
+    def test_zamjene_imena_iz_postavki(self):
+        # Filip 4.12.2026.: "GORICA" bez slova je GORICA A, "ŽGNK DINAMO" je ŽNK DINAMO
+        t = sredi([red('08:15', domaci='ŽGNK DINAMO', gosti='gorica', skupina='19B1')])[0]
+        self.assertEqual((t['greske'], t['domaci'], t['gosti']), ([], 'ŽNK DINAMO', 'NK GORICA A'))
+        self.assertEqual((t['homeId'], t['awayId']), (ID['ŽNK DINAMO'], ID['NK GORICA A']))
+        self.assertEqual(t['zamjene'], ['"ŽGNK DINAMO" čitano kao "ŽNK DINAMO"', '"gorica" čitano kao "GORICA A"'])
+        self.assertEqual(U.status(t), 'OK')
+        bez = sredi([red('08:15', gosti='GORICA')], u=dict(CFG['unos'], zamjene_imena={}))[0]
+        self.assertEqual(bez['greske'], ['dvoznačna ekipa "GORICA", kandidati: NK GORICA A, NK GORICA B'])
+        self.assertEqual(sredi([red('08:15', gosti='GORICA B')])[0]['gosti'], 'NK GORICA B')  # puno ime se ne dira
+
     def test_nepoznata_i_dvoznacna(self):
         e, g = U.nadji_ekipu('BARCELONA', EKIPE)
         self.assertEqual((e, g), (None, 'nepoznata ekipa "BARCELONA"'))
