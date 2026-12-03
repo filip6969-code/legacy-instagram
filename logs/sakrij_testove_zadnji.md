@@ -1,22 +1,22 @@
-## sakrij_testove: DRY
+## sakrij_testove: APPLY
 
-- Vrijeme: 2026-12-02 23:51 UTC, limit 20
+- Vrijeme: 2026-12-03 00:01 UTC, limit 10
 - Pregledano evenata: 5415 (vod: 4775, deleted: 328, moving-to-vod: 312)
 - Već isTest: true: 727
 - SAKRIJ: 7, SUMNJIVO: 278, ZADRZI: 3
-- DRY: ništa nije poslano u Pixellot.
+- NAPOMENA: nalog preko pusha: apply, limit 10, 1 ID-eva, vrijedi do 2026-12-03T00:21:35Z
 
 ### SAKRIJ (7)
 
-| admin ID | naziv | status | kraj (Zagreb) | kamera | kategorije | trajanje | napomena |
-|---|---|---|---|---|---|---|---|
-| 6b0b42b65c2687b7a3d636db | TEST REZ 2 · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B | vod | 28.11.2026. 08:53 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 | LEGACY TEST > TEST SKUPINA A | 35 min | kategorija LEGACY TEST |
-| 6b0b3e8b49219efd133442cf | TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B | vod | 28.11.2026. 08:53 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 | LEGACY TEST > TEST SKUPINA A | 35 min | kategorija LEGACY TEST |
-| 6b09fd9dd082758571f5c993 | TEST 5 (razmak 5 min) | vod | 27.11.2026. 23:46 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed | LEGACY TEST > TEST SKUPINA B | 5 min | kategorija LEGACY TEST |
-| 6b09fd9cefeb8f255754668f | TEST 4 (mijenja ekipe) | vod | 27.11.2026. 23:36 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed | LEGACY TEST > TEST SKUPINA A | 25 min | kategorija LEGACY TEST |
-| 6b09f6eeefeb8f25575442cc | TEST 1 | vod | 27.11.2026. 22:45 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed | LEGACY TEST > TEST SKUPINA A | 3 min | kategorija LEGACY TEST |
-| 6b0070aca8af031b4b512ec4 | Test vs Test | vod | 20.11.2026. 18:18 | 699618f5355ad2f4d4128fd7 / LEM76-4025-B13590 / Daily test passed |  | 1 h 06 min | test u nazivu |
-| 6adb6e23194cb6e49a702a9c | test z3 | vod | 23.10.2026. 22:15 | 681c6f12b39e615a345dab7c / Legacy_POC_PXLS3_36356 / N/A |  | 5 h 35 min | test u nazivu |
+| admin ID | naziv | status | kraj (Zagreb) | kamera | kategorije | trajanje | napomena | PATCH | provjera |
+|---|---|---|---|---|---|---|---|---|---|
+| 6b0b42b65c2687b7a3d636db | TEST REZ 2 · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B | vod | 28.11.2026. 08:53 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 | LEGACY TEST > TEST SKUPINA A | 35 min | kategorija LEGACY TEST | nije slan | nije u nalogu |
+| 6b0b3e8b49219efd133442cf | TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B | vod | 28.11.2026. 08:53 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 | LEGACY TEST > TEST SKUPINA A | 35 min | kategorija LEGACY TEST | 200 | OK |
+| 6b09fd9dd082758571f5c993 | TEST 5 (razmak 5 min) | vod | 27.11.2026. 23:46 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed | LEGACY TEST > TEST SKUPINA B | 5 min | kategorija LEGACY TEST | nije slan | nije u nalogu |
+| 6b09fd9cefeb8f255754668f | TEST 4 (mijenja ekipe) | vod | 27.11.2026. 23:36 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed | LEGACY TEST > TEST SKUPINA A | 25 min | kategorija LEGACY TEST | nije slan | nije u nalogu |
+| 6b09f6eeefeb8f25575442cc | TEST 1 | vod | 27.11.2026. 22:45 | 69961836d23a5a0499c55b35 / LEM76-4025-B13582 / Daily test passed | LEGACY TEST > TEST SKUPINA A | 3 min | kategorija LEGACY TEST | nije slan | nije u nalogu |
+| 6b0070aca8af031b4b512ec4 | Test vs Test | vod | 20.11.2026. 18:18 | 699618f5355ad2f4d4128fd7 / LEM76-4025-B13590 / Daily test passed |  | 1 h 06 min | test u nazivu | nije slan | nije u nalogu |
+| 6adb6e23194cb6e49a702a9c | test z3 | vod | 23.10.2026. 22:15 | 681c6f12b39e615a345dab7c / Legacy_POC_PXLS3_36356 / N/A |  | 5 h 35 min | test u nazivu | nije slan | nije u nalogu |
 
 ### SUMNJIVO (robot ne dira) (278)
 
@@ -335,5 +335,11 @@ Config: kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip 
 
 ### Redovi za LOG_IZMJENA.md
 
-Nema (ništa nije sakriveno).
+```
+- 2026-12-03 00:02 UTC: sakriven test (isTest false -> true): TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B (6b0b3e8b49219efd133442cf). Vraćanje: isTest false.
+```
+
+### Javni popis nakon skrivanja
+
+Nijedan od 1 sakrivenih nije u javnom popisu (upcoming, live, ended, archived).
 
