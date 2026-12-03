@@ -1,0 +1,35 @@
+{
+ "opis": "Nalog 5: 23 zaglavljena testa (moving-to-vod) koja stoje u pravim kategorijama. Filip vidio popis s kategorijama i rekao 'Da, sakrij 23' (3.12.2026.).",
+ "mode": "apply",
+ "limit": 23,
+ "vrijedi_do": "2026-12-03T00:52:11Z",
+ "i_statusi": [
+  "moving-to-vod"
+ ],
+ "i_prava_kategorija": true,
+ "id": [
+  "6afad2a0e4b22370e010c2d8",
+  "6acdf93f0705d067046bf955",
+  "6acdf0f054456ad8a569ca09",
+  "6a9bdd82af5b4a536099c63b",
+  "6a7ccdbe86ce8866014de4f0",
+  "6a7ccce086ce8866014de1bd",
+  "6a7ccc7946b1567be00fd8ba",
+  "6a7cca71254fed040a0ca02d",
+  "6a7cc92c254fed040a0c9c9e",
+  "6a7cb684f4a867acbdd81397",
+  "6a0f5a8fd140ed2a288ce9d1",
+  "69f25e53a321b3d28f561f27",
+  "69f25dfcd59e04742ebbe465",
+  "69f25795593f9ceaf5727e72",
+  "69dfbd699300a54fb36d32cf",
+  "69dfbd2a9300a54fb36d315e",
+  "69dfbc480c01ddaa2e2252dd",
+  "69ded1879300a54fb3680722",
+  "69d7b3cff750c499098574b7",
+  "69d7b39ae3d831f95b2541d7",
+  "69b11a2d5284cd813100a214",
+  "69b114ab22ba3f12e96202be",
+  "69b0de676a2903bdc228596c"
+ ]
+}
