@@ -1,27 +1,14 @@
-## sakrij_testove: APPLY
+## sakrij_testove: DRY
 
-- Vrijeme: 2026-12-03 01:10 UTC, limit 8
+- Vrijeme: 2026-12-03 01:12 UTC, limit 20
 - Pregledano evenata: 5415 (vod: 4775, deleted: 328, moving-to-vod: 312)
-- Već isTest: true: 785
+- Već isTest: true: 792
 - SAKRIJ: 0, SUMNJIVO: 278, ZADRZI: 0
-- NAPOMENA: nalog preko pusha: apply, limit 8, 8 ID-eva, i statusi: moving-to-vod, deleted, i sumnjivi s popisa, vrijedi do 2026-12-03T01:30:11Z
+- DRY: ništa nije poslano u Pixellot.
 
 ### SAKRIJ (0)
 
 Nema.
-
-### PO NALOGU: jednokratne iznimke (status, prava kategorija, bez praga, sumnjivi s popisa) (8)
-
-| admin ID | naziv | status | kraj (Zagreb) | kamera | kategorije | trajanje | napomena | PATCH | provjera |
-|---|---|---|---|---|---|---|---|---|---|
-| 6a88715f9516babf2285186b | "PREKO TRNJA DO ZVIJEZDA" vs Other | moving-to-vod | 21.08.2026. 18:38 | 699618cb355ad2f4d4128fd6 / LEM76-4025-B13587 / US |  | 20 min | bez kategorije, zaglavljen u moving-to-vod (po nalogu, Filip potvrdio da je test) | 200 | OK |
-| 6a0f1eda9753d9eb9517c4dd | "PREKO TRNJA DO ZVIJEZDA" | moving-to-vod | 21.05.2026. 17:06 | 6995e81cac3a683d27b815f4 / LEM76-4025-B13570 / Zagreb | "PREKO TRNJA DO ZVIJEZDA" > 2016.GODIŠTE | 1 min | kraći od 10 min, zaglavljen u moving-to-vod (po nalogu, Filip potvrdio da je test) | 200 | OK |
-| 6a0f1d8b9753d9eb9517bf91 | "PREKO TRNJA DO ZVIJEZDA" | moving-to-vod | 21.05.2026. 17:00 | 699617bba2939931398c0dc8 / LEM76-4025-B13576 / Zagreb | "PREKO TRNJA DO ZVIJEZDA" > 2015.GODIŠTE | 1 min | kraći od 10 min, zaglavljen u moving-to-vod (po nalogu, Filip potvrdio da je test) | 200 | OK |
-| 69d633dd7731b31a9dc5bd4f | NK TRNJE | moving-to-vod | 08.04.2026. 12:56 | 6994aa7e703ad0ec508871d4 / LEM76-4025-B13572 / 10000, Trnje, Zagreb, Croatia | NK TRNJE > NK TRNJE SENIORI | 1 min | kraći od 10 min, zaglavljen u moving-to-vod (po nalogu, Filip potvrdio da je test) | 200 | OK |
-| 69d63225f750c499098008bc | LIMAČI 2 | moving-to-vod | 08.04.2026. 12:53 | 69908b850b67f48bb2f3c16b / LEM76-4025-B13565 / Zagreb | NK TRNJE > NK TRNJE LIMAČI 2 | 2 min | kraći od 10 min, zaglavljen u moving-to-vod (po nalogu, Filip potvrdio da je test) | 200 | OK |
-| 69d631fa0bf7a20efe9853bf | LIMAČI 1 | moving-to-vod | 08.04.2026. 12:51 | 69908b850b67f48bb2f3c16b / LEM76-4025-B13565 / Zagreb, Croatia | NK TRNJE > NK TRNJE LIMAČI 1 | 1 min | kraći od 10 min, zaglavljen u moving-to-vod (po nalogu, Filip potvrdio da je test) | 200 | OK |
-| 69d6318a0bf7a20efe98525d | ZAGIĆI 1 | moving-to-vod | 08.04.2026. 12:46 | 69908b850b67f48bb2f3c16b / LEM76-4025-B13565 / Zagreb | NK TRNJE > NK TRNJE ZAGIĆI 1 | 1 min | kraći od 10 min, zaglavljen u moving-to-vod (po nalogu, Filip potvrdio da je test) | 200 | OK |
-| 6994e717a1d213c9cbfb0c6c | NK TRNJE | deleted | 17.02.2026. 23:31 | 6994ab5e894463c5c3b4eab2 / LEM76-4025-B13564 / Daily test passed |  | 11 min | bez kategorije, admin status deleted (po nalogu, Filip potvrdio da je test) | 404 | GREŠKA: PATCH 404 {'errors': [{'status': '404', 'title': 'NotFoundError', 'details': 'Event 6994e717a1d213c9cbfb0c6c not found'}]} |
 
 ### SUMNJIVO (robot ne dira) (278)
 
@@ -312,21 +299,7 @@ Nema.
 
 ### Redovi za LOG_IZMJENA.md
 
-```
-- 2026-12-03 01:10 UTC: sakriven test (isTest false -> true): "PREKO TRNJA DO ZVIJEZDA" vs Other (6a88715f9516babf2285186b). Vraćanje: isTest false.
-- 2026-12-03 01:10 UTC: sakriven test (isTest false -> true): "PREKO TRNJA DO ZVIJEZDA" (6a0f1eda9753d9eb9517c4dd). Vraćanje: isTest false.
-- 2026-12-03 01:10 UTC: sakriven test (isTest false -> true): "PREKO TRNJA DO ZVIJEZDA" (6a0f1d8b9753d9eb9517bf91). Vraćanje: isTest false.
-- 2026-12-03 01:10 UTC: sakriven test (isTest false -> true): NK TRNJE (69d633dd7731b31a9dc5bd4f). Vraćanje: isTest false.
-- 2026-12-03 01:10 UTC: sakriven test (isTest false -> true): LIMAČI 2 (69d63225f750c499098008bc). Vraćanje: isTest false.
-- 2026-12-03 01:10 UTC: sakriven test (isTest false -> true): LIMAČI 1 (69d631fa0bf7a20efe9853bf). Vraćanje: isTest false.
-- 2026-12-03 01:10 UTC: sakriven test (isTest false -> true): ZAGIĆI 1 (69d6318a0bf7a20efe98525d). Vraćanje: isTest false.
-```
-
-### Javni popis nakon skrivanja
-
-Prije skrivanja u javnom popisu: 7 od 7.
-Nakon skrivanja: nijedan od 7 nije u javnom popisu (upcoming, live, ended, archived).
-Poklapanje: admin ID u zapisu ili isti naslov i start. Javni popis nema admin ID kao polje.
+Nema (ništa nije sakriveno).
 
 ### Javno vidljivi s "test" u naslovu (0)
 
@@ -343,8 +316,4 @@ OTT ih prikazuje po ekipama ("A vs test"). Robot ih ne dira, ovo je popis za ru�
 | ended | NK Legacy Sports vs test | NK LEGACY SPORTS | 18.09.2026. 19:00 | 6aad6c70fe03ba9b9ab20f71 | 6aad6c6f825aacd7f19fd929 | moving-to-vod | 1 h 15 min |  | false |
 | ended | NK Zagreb juniori vs NK slovenia Test | NK Legacy VS NK Legacy 2 | 26.02.2026. 20:00 | 699dacb7da3fb8ab732fc781 | 699dacb74cf745455112d1cc | moving-to-vod | 1 h 45 min |  | false |
 | archived | NK Zagreb juniori vs NK slovenia Test | NK TRNJE | 17.02.2026. 23:20 | 6994e71732830961c499054c | 6994e717a1d213c9cbfb0c6c | deleted | 11 min |  | false |
-
-### Greške
-
-- 6994e717a1d213c9cbfb0c6c: GREŠKA: PATCH 404 {'errors': [{'status': '404', 'title': 'NotFoundError', 'details': 'Event 6994e717a1d213c9cbfb0c6c not found'}]}
 
