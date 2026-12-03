@@ -73,6 +73,7 @@
     "petlja_s": 20,
     "max_run_s": 20400,
     "max_neuspjeha": 5,
+    "razmak_upozorenje_min": [20, 120],
     "statusi": ["upcoming", "initializing", "live"]
   },
 
@@ -83,6 +84,9 @@
     "prije_prve_min": 20,
     "razmak_evenata_min": 5,
     "razmak_upozorenje_min": [20, 120],
+    "rezerva_kraja_min": 20,
+    "referenca_json": "robot/raspored.json",
+    "primjer": "legacy_auto/podaci/raspored-dobermann-28-29-11.csv",
     "kamera": "82"
   },
 
@@ -102,6 +106,13 @@
   "cuvar": {
     "kasni_min": 5,
     "petlja_s": 180,
+    "bez_kraja_min": 120,
+    "pregledaj": 300,
+    "slika_tamno_ispod": 18,
+    "slika_srednja_ispod": 14,
+    "slika_dev_ispod": 8,
+    "slika_dev_min": 4,
+    "slika_udio_tamnih": 0.94,
     "stanje": "cuvar_stanje.json",
     "dnevnik": "kvarovi.jsonl"
   }
