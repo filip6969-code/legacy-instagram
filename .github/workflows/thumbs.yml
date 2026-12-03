@@ -7,7 +7,7 @@ on:
     paths: ['tools/thumb_auto/**', '.github/workflows/thumbs.yml']
   workflow_dispatch:
     inputs:
-      mode: {description: 'dry ili apply (prazno = iz config.json)', default: ''}
+      mode: {description: 'dry, apply, redo-dry ili redo-apply (prazno = iz config.json)', default: ''}
 permissions:
   contents: write
 concurrency:

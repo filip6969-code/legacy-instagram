@@ -7,13 +7,18 @@ Postavke u tools/thumb_auto/config.json:
   limit  : najvise koliko thumbnaila po jednom runu
   scan   : koliko najnovijih evenata po statusu pregledati (0 = sve, za stare tekme)
 
+Prepravak grbova (samo ručno, workflow_dispatch mode):
+  redo-dry   = popis thumbnaila koje je robot već postavio s grbom od inicijala, a grb se sada može naći
+               (docs/thumbs/auto/prepravak.json i prepravak_pregled.jpg), ništa ne šalje
+  redo-apply = prepravi SAMO evente čiji je id u tools/thumb_auto/prepravak.json ("ids"), staro stanje u logs/thumbs.jsonl
+
 Pravila:
   - Postojeci vlastiti thumbnail se NIKAD ne prepisuje.
   - Ne dira: live evente, isTest, ZIMSKA LIGA DOBERMANN (ima svoj stil), LEGACY TEST, evente bez kategorije.
   - Ako se ne prepoznaju dvije prave ekipe (npr. "Centar vs Centar", "NK Trnje vs B"), event ide u izvjestaj, ne dira se.
   - Vracanje: PATCH /events/<id> {"thumbnails": {"hd": null}} (stara slika je u logs/thumbs.jsonl).
 """
-import os, sys, re, json, time, datetime as dt, urllib.request, urllib.parse, traceback
+import os, sys, re, json, time, datetime as dt, urllib.request, urllib.parse, traceback, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -222,10 +227,70 @@ def real_team(n):
     return bool(c) and not JUNK.match(c) and len(norm(c)) >= 3
 
 
-PREFIX = re.compile(r'^(NK|HNK|GNK|ŽNK|HŠK|HNŠK|FK|FC|MŠN)\s+')
+PREFIX = re.compile(r'^(NK|HNK|GNK|ŽNK|HŠK|HNŠK|FK|FC|MŠN|NŠ|ŠNK|RNK|SNK)\s+')
 
 
-def logo_for(name, url, club_logos, main_name, main_logo):
+def _ascii(s):
+    s = unicodedata.normalize('NFKD', s.replace('Đ', 'D').replace('đ', 'd'))
+    return ''.join(ch for ch in s if not unicodedata.combining(ch))
+
+
+def fullkey(name):
+    """Ime bez kvačica i razmaka, s prefiksom: 'NK Kustosija' i 'NK KUSTOŠIJA' -> 'NKKUSTOSIJA'."""
+    return re.sub(r'[^A-Z0-9]', '', _ascii(G.clean(name)))
+
+
+def core(name):
+    """Isto, ali bez prefiksa kluba: 'Kustošija', 'NK KUSTOSIJA', 'NK KUSTOŠIJA' -> 'KUSTOSIJA'."""
+    return re.sub(r'[^A-Z0-9]', '', _ascii(PREFIX.sub('', G.clean(name))))
+
+
+_idx = None
+CLUB_IDX = {}   # core -> [(fullkey, ime, logo)] iz glavnih kategorija (klubova) s logom
+
+
+def team_index():
+    """core -> [(fullkey, ime, logo)] za sve ekipe iz Teams koje imaju grb. Učita se jednom po runu."""
+    global _idx
+    if _idx is None:
+        _idx = {}
+        try:
+            teams, how = paged('/teams', 5000)
+            note('ekipe za traženje grba:', len(teams), 'paging:', how)
+        except Exception as x:
+            note('popis ekipa nije dohvaćen, traženje bez prefiksa ne radi:', x)
+            teams = []
+        for t in teams:
+            a = attrs(t)
+            u = find_url(a.get('images') or a.get('logo'))
+            if a.get('name') and u:
+                _idx.setdefault(core(a['name']), []).append((fullkey(a['name']), G.clean(a['name']), u))
+    return _idx
+
+
+def fuzzy_logo(name):
+    """Grb po imenu bez prefiksa i kvačica. Vrati (url, ime nađene ekipe) ili (None, razlog).
+    Ime s prefiksom mora se poklopiti s istim prefiksom ('NK KUSTOSIJA' = 'NK KUSTOŠIJA').
+    Ime bez prefiksa ('KUSTOŠIJA', 'DINAMO') prolazi samo ako postoji točno jedan takav klub;
+    kad ih je više (NK DINAMO, ŽNK DINAMO), ostaje grb od inicijala."""
+    k = core(name)
+    if len(k) < 4:
+        return None, 'prekratko ime'
+    cands = list(team_index().get(k, [])) + list(CLUB_IDX.get(k, []))
+    if not cands:
+        return None, 'nema ekipe s grbom'
+    fk = fullkey(name)
+    same = [c for c in cands if c[0] == fk]
+    if same:
+        return same[0][2], same[0][1]
+    if fk != k:
+        return None, 'drugi prefiks: ' + ', '.join(sorted({c[1] for c in cands})[:4])
+    if len({c[0] for c in cands}) == 1:
+        return cands[0][2], cands[0][1]
+    return None, 'više klubova: ' + ', '.join(sorted({c[1] for c in cands})[:4])
+
+
+def logo_exact(name, url, club_logos, main_name, main_logo):
     if url:
         return url
     t = team_by_name(name)
@@ -235,10 +300,14 @@ def logo_for(name, url, club_logos, main_name, main_logo):
     if norm(name) in club_logos:
         return club_logos[norm(name)]
     # ekipa je sam klub iz kategorije ("Nk Trnje", "ADRIATIC", "NK TRNJE kadeti")
-    core = norm(PREFIX.sub('', main_name))
-    if main_logo and len(core) >= 4 and core in norm(PREFIX.sub('', G.clean(name))):
+    core_main = norm(PREFIX.sub('', main_name))
+    if main_logo and len(core_main) >= 4 and core_main in norm(PREFIX.sub('', G.clean(name))):
         return main_logo
     return None
+
+
+def logo_for(name, url, club_logos, main_name, main_logo):
+    return logo_exact(name, url, club_logos, main_name, main_logo) or fuzzy_logo(name)[0]
 
 
 # ---------- upload ----------
@@ -265,6 +334,74 @@ def contact_sheet(paths, out):
     sheet.save(out, quality=82, optimize=True)
 
 
+def redo(evs, cats, main_names, club_logos, done_before):
+    """Thumbnaili koje je robot već postavio s grbom od inicijala, a grb se sada može naći."""
+    apply = MODE == 'redo-apply'
+    ids_ok = set()
+    nalog = os.path.join(HERE, 'prepravak.json')
+    if apply and os.path.exists(nalog):
+        ids_ok = set(json.load(open(nalog, encoding='utf-8')).get('ids', []))
+    note('PREPRAVAK', MODE, 'odobrenih id-eva:', len(ids_ok))
+    out_rows, previews, bez, errors = [], [], {}, []
+    for e in evs:
+        a = attrs(e)
+        e['attributes'] = a
+        try:
+            if e['id'] not in done_before or not has_custom(a) or a.get('isTest'):
+                continue
+            mid, mcat, subs = pick_category(a, cats)
+            if mid in (None, 'SKIP'):
+                continue
+            n1, n2, l1, l2 = teams_of(a)
+            if not (n1 and n2 and real_team(n1) and real_team(n2)):
+                continue
+            main_name = G.clean(mcat.get('name'))
+            ml = cat_logo(mcat)
+            old = [logo_exact(n1, l1, club_logos, main_name, ml), logo_exact(n2, l2, club_logos, main_name, ml)]
+            new, why = list(old), []
+            for i, n in enumerate((n1, n2)):
+                if old[i]:
+                    continue
+                u, m = fuzzy_logo(n)
+                if u:
+                    new[i] = u
+                    why.append(f'{G.clean(n)} -> {m}')
+                else:
+                    bez.setdefault(f'{G.clean(n)} ({m})', []).append(e['id'])
+            if new == old:
+                continue
+            label = make_label(main_name, subs, [n1, n2], main_names)
+            start = dt.datetime.fromisoformat((a.get('startDateTime') or a.get('createdAt')).replace('Z', '+00:00'))
+            out = os.path.join(TMP, e['id'] + '.jpg')
+            G.make(dict(main=main_name, label=label, team1=n1, team2=n2, logo1=new[0], logo2=new[1], start=start), out)
+            row = {'id': e['id'], 'name': a.get('name'), 'start': str(start.date()), 'main': main_name,
+                   'ekipe': f'{G.clean(n1)} vs {G.clean(n2)}', 'nadjeno': why,
+                   'jos_inicijali': [G.clean(n) for i, n in enumerate((n1, n2)) if not new[i]],
+                   'stari_thumbnail': (a.get('thumbnails') or {}).get('hd')}
+            if len(previews) < 24:
+                previews.append(out)
+            if apply and e['id'] in ids_ok:
+                key = upload_jpg(out)
+                s, d = R.api('PATCH', f"/events/{e['id']}", {'thumbnails': {'hd': key}})
+                with open(LOGF, 'a', encoding='utf-8') as f:
+                    f.write(json.dumps({'t': dt.datetime.now(dt.timezone.utc).isoformat(), 'id': e['id'], 'name': a.get('name'), 'redo': True,
+                                        'old_thumbnails': a.get('thumbnails'), 'new_fileKey': key, 'patch': s}, ensure_ascii=False) + '\n')
+                row['patch'] = s
+                if s >= 300:
+                    errors.append(f"PATCH {e['id']} {s} {str(d)[:200]}")
+                time.sleep(0.5)
+            out_rows.append(row)
+        except Exception as x:
+            errors.append(f"{e.get('id')} {a.get('name')}: {x}")
+            traceback.print_exc()
+    contact_sheet(previews, os.path.join(OUT, 'prepravak_pregled.jpg'))
+    rep = {'mode': MODE, 'vrijeme': dt.datetime.now(dt.timezone.utc).isoformat(), 'za_prepravak': out_rows,
+           'ostaju_inicijali': {k: len(v) for k, v in sorted(bez.items(), key=lambda kv: -len(kv[1]))}, 'greske': errors, 'notes': report['notes']}
+    json.dump(rep, open(os.path.join(OUT, 'prepravak.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    note('PREPRAVAK REZULTAT: za prepravak', len(out_rows), '| prepravljeno', sum(1 for r in out_rows if r.get('patch', 999) < 300),
+         '| ostaju inicijali (imena)', len(bez), '| greške', len(errors))
+
+
 def main():
     note('MODE', MODE, 'LIMIT', LIMIT, 'SCAN', SCAN)
     R.login()
@@ -272,6 +409,9 @@ def main():
     mains = {k: v for k, v in cats.items() if (v.get('type') or '') == 'main'}
     main_names = {norm(v.get('name')) for v in mains.values()}
     club_logos = {norm(v.get('name')): cat_logo(v) for v in mains.values() if cat_logo(v)}
+    for v in mains.values():
+        if v.get('name') and cat_logo(v):
+            CLUB_IDX.setdefault(core(v['name']), []).append((fullkey(v['name']), G.clean(v['name']), cat_logo(v)))
     evs, how = paged('/events?sort=-createdAt', SCAN)
     note('eventi:', len(evs), 'paging:', how)
     from collections import Counter
@@ -289,6 +429,8 @@ def main():
                     done_before.add(j['id'])
             except Exception:
                 pass
+    if MODE in ('redo-dry', 'redo-apply'):
+        return redo(evs, cats, main_names, club_logos, done_before)
     previews, n = [], 0
     for e in evs:
         e['attributes'] = attrs(e)
