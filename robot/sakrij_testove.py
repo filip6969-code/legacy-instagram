@@ -24,7 +24,8 @@ LOG_PATH = os.path.join(ROOT, 'logs', 'sakrij_testove.jsonl')
 IZVJESTAJ_PATH = os.path.join(ROOT, 'logs', 'sakrij_testove_zadnji.md')  # izvještaj zadnjeg runa (prepisuje se)
 NALOG_PATH = os.path.join(HERE, 'sakrij_testove_nalog.json')  # jednokratni nalog za apply preko pusha, vidi procitaj_nalog
 NALOG_MAX_SATI = 2
-NALOG_STATUSI = {'moving-to-vod', 'deleted'}  # statusi koje nalog smije dodati uz vod (deleted: u adminu obrisan, a javno se vidi). Nikad upcoming, initializing, live.
+NALOG_STATUSI = {'moving-to-vod'}  # jedini status koji nalog smije dodati uz vod. Nikad upcoming, initializing, live, deleted.
+# deleted je probano 3.12.2026. (run #20): GET radi, PATCH vraća 404 "Event not found", pa nema smisla.
 JAVNI_API = 'https://legacysports.watch.pixellot.tv/api/event/list'
 TZ = zoneinfo.ZoneInfo('Europe/Zagreb')
 UTC = dt.timezone.utc
