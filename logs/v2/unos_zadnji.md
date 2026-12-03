@@ -51,17 +51,16 @@ Kamera: 82 (69961836d23a5a0499c55b35)
 
 | dan | start | kraj | min | tekmi | naziv (prva tekma) | naplata | id | status | napomena |
 |---|---|---|---|---|---|---|---|---|---|
-| SUB 05.12. | 07:55 | 13:25 | 330 | 9 | 2017 B2 · NK JARUN BIJELI vs NK TRNJE C | members | 6b11fd50283268ef68478cc5 | OK |  |
-| SUB 05.12. | 13:30 | 18:40 | 310 | 9 | 2019 B2 · NK ZELENGAJ B vs NK ZAPRUĐE | members |  | OK |  |
-| SUB 05.12. | 18:45 | 20:15 | 90 | 2 | 2020 B · NK ZAGOREC B vs NK GORICA B | members |  | OK |  |
-| NED 06.12. | 07:55 | 13:25 | 330 | 9 | 2017 B1 · NK MLADOST (B) B vs NK JARUN PLAVI | members |  | OK |  |
-| NED 06.12. | 13:30 | 18:40 | 310 | 9 | 2017 B1 · NK KOBRE SAMOBOR A vs NK ODRA A | members |  | OK |  |
-| NED 06.12. | 18:45 | 19:40 | 55 | 1 | 2019 B2 · NK TRNOVČICA vs NK ZAPRUĐE | members |  | OK |  |
+| SUB 05.12. | 07:55 | 13:25 | 330 | 9 | 2017 B2 · NK JARUN BIJELI vs NK TRNJE C | members | 6b11fd50283268ef68478cc5 | OK | već unesen, ne stvara se ponovno |
+| SUB 05.12. | 13:30 | 18:40 | 310 | 9 | 2019 B2 · NK ZELENGAJ B vs NK ZAPRUĐE | members | 6b11fe00283268ef684790ed | OK |  |
+| SUB 05.12. | 18:45 | 20:15 | 90 | 2 | 2020 B · NK ZAGOREC B vs NK GORICA B | members | 6b11fe010e039afb785bf927 | OK |  |
+| NED 06.12. | 07:55 | 13:25 | 330 | 9 | 2017 B1 · NK MLADOST (B) B vs NK JARUN PLAVI | members | 6b11fe01283268ef68479106 | OK |  |
+| NED 06.12. | 13:30 | 18:40 | 310 | 9 | 2017 B1 · NK KOBRE SAMOBOR A vs NK ODRA A | members | 6b11fe01283268ef6847911e | OK |  |
+| NED 06.12. | 18:45 | 19:40 | 55 | 1 | 2019 B2 · NK TRNOVČICA vs NK ZAPRUĐE | members | 6b11fe0108901fcd3d3c19fe | OK |  |
 
 Online provjera (ekipe postoje, preklapanje i duplikati na kameri): napravljena.
 
-APPLY: stvoreno 1 evenata. ID-evi su u unos_robot.json, a URL javne stranice u unos_live.json treba dopisati ručno (javni API ih još ne vidi).
-Zbog --najvise još 5 evenata čeka idući run (isti raspored, bez --najvise).
+APPLY: stvoreno 5 evenata. Već uneseno ranije (isti start i kraj na kameri): 1. ID-evi su u unos_robot.json, a URL javne stranice u unos_live.json treba dopisati ručno (javni API ih još ne vidi).
 
 Izlaz u /home/runner/work/legacy-instagram/legacy-instagram/logs/v2: unos_raspored.json, unos_robot.json, unos_live.json, unos_plan.json.
-NIJE UPISANO u robot/raspored.json ni robot/robot.json: nemaju svi planirani eventi ID.
+UPISANO: robot/raspored.json i robot/robot.json (dani iz ovog rasporeda zamijenjeni, ostali ostali). docs/raspored/live.json nije diran.

@@ -1,1 +1,7 @@
 - 2026-12-03 23:37 UTC (unos): novi event 2017 B2 · NK JARUN BIJELI vs NK TRNJE C (6b11fd50283268ef68478cc5), start 2026-12-05T06:55:00.000Z
+- 2026-12-03 23:40 UTC (unos): novi event 2019 B2 · NK ZELENGAJ B vs NK ZAPRUĐE (6b11fe00283268ef684790ed), start 2026-12-05T12:30:00.000Z
+- 2026-12-03 23:40 UTC (unos): novi event 2020 B · NK ZAGOREC B vs NK GORICA B (6b11fe010e039afb785bf927), start 2026-12-05T17:45:00.000Z
+- 2026-12-03 23:40 UTC (unos): novi event 2017 B1 · NK MLADOST (B) B vs NK JARUN PLAVI (6b11fe01283268ef68479106), start 2026-12-06T06:55:00.000Z
+- 2026-12-03 23:40 UTC (unos): novi event 2017 B1 · NK KOBRE SAMOBOR A vs NK ODRA A (6b11fe01283268ef6847911e), start 2026-12-06T12:30:00.000Z
+- 2026-12-03 23:40 UTC (unos): novi event 2019 B2 · NK TRNOVČICA vs NK ZAPRUĐE (6b11fe0108901fcd3d3c19fe), start 2026-12-06T17:45:00.000Z
+- 2026-12-03 23:40 UTC (unos): unos: robot/raspored.json (39 tekmi) i robot/robot.json (6 evenata) upisani iz ZLD 26-27 raspored 05-06.12..docx
