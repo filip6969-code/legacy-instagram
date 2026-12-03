@@ -190,8 +190,13 @@ class Nalog(unittest.TestCase):
         return S.procitaj_nalog(nalog, SADA)
 
     def test_dobar_nalog(self):
-        mode, limit, ids, i_statusi, i_prava, _ = self.n()
-        self.assertEqual((mode, limit, ids, i_statusi, i_prava), ('apply', 10, {'a' * 24, 'b' * 24}, (), False))
+        mode, limit, ids, i_statusi, i_prava, bez_praga, _ = self.n()
+        self.assertEqual((mode, limit, ids, i_statusi, i_prava, bez_praga), ('apply', 10, {'a' * 24, 'b' * 24}, (), False, False))
+
+    def test_bez_praga_samo_bool(self):
+        self.assertIs(self.n(bez_praga=True)[5], True)
+        for krivo in ('true', 1, 0, None, ['x']):
+            self.assertEqual(self.n(bez_praga=krivo)[:6], ('dry', None, None, (), False, False), krivo)
 
     def test_i_prava_kategorija_samo_bool(self):
         self.assertEqual(self.n(i_prava_kategorija=True)[:5], ('apply', 10, {'a' * 24, 'b' * 24}, (), True))
@@ -270,6 +275,17 @@ class Ocijeni(unittest.TestCase):
         for st in ('live', 'upcoming', 'initializing', 'deleted'):
             self.assertIsNone(p(ev('TEST', PRAVA, status=st), (st,))[0], st)
         self.assertEqual(k(ev('TEST u pravoj', PRAVA)), 'SUMNJIVO')                         # klasificiraj se ne mijenja
+
+    def test_bez_praga_po_nalogu(self):
+        cfg0 = dict(CFG, sati_nakon_kraja=0)
+        svjez = dict(start='2026-12-02T12:05:00Z', minuta=18)
+        self.assertEqual(S.ocijeni(ev('TEST 2', status='moving-to-vod', **svjez), cfg0, SADA, self.MTV)[0], 'SAKRIJ')
+        self.assertEqual(S.ocijeni(ev('Test vs Test', **svjez), cfg0, SADA)[0], 'SAKRIJ')
+        self.assertIsNone(S.ocijeni(ev('Test vs Test', **svjez), CFG, SADA)[0])                       # bez naloga čeka 24 h
+        self.assertIsNone(S.ocijeni(ev('TEST', start='2026-12-03T11:30:00Z', minuta=60), cfg0, SADA)[0])   # kraj još nije prošao
+        self.assertEqual(S.ocijeni(ev('test', system=KAMERA_82, **svjez), cfg0, SADA)[0], 'ZADRZI')   # kamera 82 ostaje
+        self.assertIsNone(S.ocijeni(ev('TEST', status='live', **svjez), cfg0, SADA, ('live',))[0])
+        self.assertIsNone(S.ocijeni(ev('NK A vs NK B', PRAVA, **svjez), cfg0, SADA)[0])
 
     def test_vod_radi_kao_i_prije(self):
         self.assertEqual(self.o(ev('test')), 'SAKRIJ')
