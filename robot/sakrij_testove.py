@@ -338,9 +338,22 @@ def _id_sek(x):
         return None
 
 
-def javni_testovi(javni, evs):
+def test_ekipe(j):
+    """Imena ekipa javnog zapisa koja izgledaju kao test (ime s riječi koja počinje s "test" ili "test" u kratici)."""
+    out = []
+    t = j.get('eventTeams') if isinstance(j.get('eventTeams'), dict) else {}
+    for k in ('homeTeam', 'awayTeam'):
+        x = t.get(k) if isinstance(t.get(k), dict) else {}
+        ime, kratica = str(x.get('name') or ''), str(x.get('shortName') or '')
+        if RE_TEST.search(unicodedata.normalize('NFC', ime)) or 'test' in kratica.lower():
+            out.append(ime or kratica)
+    return out
+
+
+def javni_testovi(javni, evs, po_ekipi=False):
     """Javno vidljivi eventi s riječi koja počinje s "test" u naslovu, svaki sa svojim admin parom (ako ga ima).
-    Vrati listu (javni zapis, [admin eventi]), najnoviji prvi. Par: admin ID u zapisu ili isti naslov i start."""
+    Vrati listu (javni zapis, [admin eventi]), najnoviji prvi. Par: admin ID u zapisu ili isti naslov i start.
+    po_ekipi=True: umjesto toga eventi kojima naslov NEMA test, ali im je ekipa test (OTT ih prikazuje kao "A vs test")."""
     po_id = {e['id']: e for e in evs if e.get('id')}
     po_nazivu = collections.defaultdict(list)
     for e in evs:
@@ -348,7 +361,8 @@ def javni_testovi(javni, evs):
     out = []
     for j in javni:
         naslov = (j.get('title') or '').strip()
-        if not RE_TEST.search(unicodedata.normalize('NFC', naslov)):
+        u_naslovu = bool(RE_TEST.search(unicodedata.normalize('NFC', naslov)))
+        if (u_naslovu or not test_ekipe(j)) if po_ekipi else not u_naslovu:
             continue
         parovi = {}
         for hexid in set(re.findall(r'[0-9a-f]{24}', j.get('_tekst') or '')):
@@ -389,6 +403,29 @@ def tablica_javnih_testova(javni, evs, cfg, sada):
             oznaka, razlog = klasificiraj_razlog(e, cfg, sada)
             L.append('| ' + ' | '.join(md(x) for x in [j.get('status'), j.get('title'), start, j.get('_id'), e['id'], a.get('status'),
                                                        'true' if a.get('isTest') else 'false', f"{oznaka or 'ne dira'}: {razlog}"]) + ' |')
+    return L + ['']
+
+
+def tablica_javnih_test_ekipa(javni, evs, imena):
+    """Samo popis: javni eventi kojima naslov nije test, ali igra test ekipa. Robot ih ne dira (nisu po pravilu test)."""
+    stavke = javni_testovi(javni, evs, po_ekipi=True)
+    L = [f'### Javno vidljivi s test ekipom, a bez "test" u naslovu ({len(stavke)})', '',
+         'OTT ih prikazuje po ekipama ("A vs test"). Robot ih ne dira, ovo je popis za ručnu odluku.', '']
+    if not stavke:
+        return L
+    L += ['| javni status | prikaz na OTT-u | naslov eventa | start (Zagreb) | javni ID | admin ID | admin status | trajanje | kategorije | isTest |',
+          '|---|---|---|---|---|---|---|---|---|---|']
+    for j, parovi in stavke:
+        v = j.get('event_date') or j.get('gameStartDate')
+        start = dt.datetime.fromtimestamp(v / 1000, TZ).strftime('%d.%m.%Y. %H:%M') if isinstance(v, (int, float)) else ''
+        t = j.get('eventTeams') if isinstance(j.get('eventTeams'), dict) else {}
+        prikaz = ' vs '.join(str((t.get(k) or {}).get('name') or '?') for k in ('homeTeam', 'awayTeam'))
+        if not parovi:
+            L.append('| ' + ' | '.join(md(x) for x in [j.get('status'), prikaz, j.get('title'), start, j.get('_id'), 'nema para u adminu', '', '', '', '']) + ' |')
+        for e in parovi:
+            a = atributi(e)
+            L.append('| ' + ' | '.join(md(x) for x in [j.get('status'), prikaz, j.get('title'), start, j.get('_id'), e['id'], a.get('status'),
+                                                       trajanje_tekst(a), kategorije_tekst(a, imena), 'true' if a.get('isTest') else 'false']) + ' |')
     return L + ['']
 
 
@@ -675,6 +712,7 @@ def main():
         if javni_kraj is None:
             javni_kraj = javni_popis()
         L += tablica_javnih_testova(javni_kraj, evs, cfg, sada)
+        L += tablica_javnih_test_ekipa(javni_kraj, evs, imena)
     except Exception as x:
         L += [f'Popis javno vidljivih testova nije napravljen: {x}', '']
     if greske:

@@ -370,6 +370,30 @@ class JavniTestovi(unittest.TestCase):
         self.assertIn('status moving-to-vod se ne dira', tekst)
         self.assertIn('nema para u adminu', tekst)
 
+    def test_test_ekipa_bez_testa_u_naslovu(self):
+        import json
+        ek = lambda h, a, ks='': {'homeTeam': {'name': h}, 'awayTeam': {'name': a, 'shortName': ks}}
+        admin = [ev('NK TRNJE', PRAVA, start='2026-02-17T22:20:00Z')]
+        admin[0]['id'] = 'a' * 24
+        javni = [
+            {'_id': '1' * 24, 'title': 'NK TRNJE', 'event_date': 1771366800000, 'status': 'archived', 'eventTeams': ek('NK Zagreb juniori', 'NK slovenia Test', 'LS_TEST')},
+            {'_id': '2' * 24, 'title': 'NK A vs NK B', 'event_date': 1790000000000, 'status': 'archived', 'eventTeams': ek('NK A', 'NK B')},
+            {'_id': '3' * 24, 'title': 'TEST', 'event_date': 1790000000000, 'status': 'ended', 'eventTeams': ek('test', 'NK B')},       # ide u tablicu naslova
+            {'_id': '4' * 24, 'title': 'LIMAČI 1', 'event_date': 1780000000000, 'status': 'ended', 'eventTeams': ek('NK X', 'Ekipa', 'LS_TEST')},
+            {'_id': '5' * 24, 'title': 'NK Protest', 'event_date': 1780000000000, 'status': 'ended', 'eventTeams': ek('NK Protest', 'NK B')},
+            {'_id': '6' * 24, 'title': 'bez ekipa', 'event_date': 1780000000000, 'status': 'ended'},
+        ]
+        for j in javni:
+            j['_tekst'] = json.dumps(j)
+        r = S.javni_testovi(javni, admin, po_ekipi=True)
+        self.assertEqual(sorted(j['_id'][0] for j, _ in r), ['1', '4'])
+        self.assertEqual([[e['id'][0] for e in p] for j, p in r if j['_id'][0] == '1'], [['a']])
+        self.assertEqual([j['_id'][0] for j, _ in S.javni_testovi(javni, admin)], ['3'])      # stara tablica ista
+        tekst = '\n'.join(S.tablica_javnih_test_ekipa(javni, admin, {}))
+        self.assertIn('(2)', tekst)
+        self.assertIn('NK Zagreb juniori vs NK slovenia Test', tekst)
+        self.assertIn('nema para u adminu', tekst)
+
     def test_blizanci_se_razdvajaju_po_vremenu_id_a(self):
         # stvarni slučaj 26.11.: tri "test" eventa u dvije minute, javni ID nastaje do 1 s nakon admin ID-a
         admin = [{'id': i, 'attributes': {'name': 'test', 'status': 'moving-to-vod', 'startDateTime': s}} for i, s in (
