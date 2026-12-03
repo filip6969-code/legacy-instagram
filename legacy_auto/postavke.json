@@ -1,0 +1,108 @@
+{
+  "apply_dozvoljen": [],
+  "sve_dry": ["sakrij_testove", "thumbs", "cijeli_prijenosi", "fix_vods", "ekipe_live", "unos", "cuvar", "stories"],
+
+  "javni_api": "https://legacysports.watch.pixellot.tv/api/event/list",
+  "zona_datuma": [0, 840, 640, 1080],
+
+  "dobermann": {
+    "klub": "6b012effa0008c882924d9cd",
+    "main": "6b012f9b6b9d6b74e643af15",
+    "sezona": "6b012f6c94c8de7d4e3a1eb5",
+    "skupine": {
+      "2017 B1": "6b0604922143c4abda346c63", "2017 B2": "6b0604936b3807bf16c0ee3b", "2018 A": "6b0604945c2687b7a3b14e89",
+      "2018 B1": "6b0604960c8e9b9501ebe62e", "2018 B2": "6b0604975c2687b7a3b14e92", "2018 B3": "6b0604982143c4abda346cb5",
+      "2019 A": "6b0604992143c4abda346cbe", "2019 B1": "6b06049b5c2687b7a3b14ed4", "2019 B2": "6b06049c6b3807bf16c0ee6d",
+      "2020 A": "6b06049d5c2687b7a3b14ee6", "2020 B": "6b06049e6b3807bf16c0ee83"
+    },
+    "cijeli_sub": "6b0da97ef6d34768b62f8419",
+    "cijeli_ekipe": ["6b0dab19f6d34768b62f9911", "6b0dab1c5c2687b7a3e7c996"],
+    "premium_od": "2026-12-12"
+  },
+
+  "legacy_test": {
+    "main": ["6b09f832efeb8f2557544744"],
+    "sub": ["6b09f845b9ee9e5c814401db", "6b09f845d082758571f5aea3"]
+  },
+
+  "kamere": {
+    "63": {"serijski": "LEM76-4025-B13563", "firmware": "2.12.3 (stanje 2.12.2026.)"},
+    "65": {"serijski": "LEM76-4025-B13565", "system_id": "69908b850b67f48bb2f3c16b", "firmware": "2.12.3 (stanje 2.12.2026.)", "napomena": "RMA, na servisu od 2.12.2026."},
+    "78": {"serijski": "LEM76-4025-B13578", "firmware": "2.13.8+beta (stanje 2.12.2026.)"},
+    "82": {"serijski": "LEM76-4025-B13582", "system_id": "69961836d23a5a0499c55b35", "firmware": "2.14.0+prerelease (stanje 2.12.2026.)"}
+  },
+
+  "sakrij_testove": {
+    "sati_nakon_kraja": 24,
+    "max_kratko_min": 10,
+    "limit": 20,
+    "pauza_s": 0.3,
+    "zadrzi_kamere": []
+  },
+
+  "thumbs": {
+    "limit": 50,
+    "limit_dry_slika": 12,
+    "scan": 0,
+    "statuses": ["upcoming", "vod"],
+    "preskoci_main": {"6b012f9b6b9d6b74e643af15": "Dobermann (svoj stil)", "6b09f832efeb8f2557544744": "LEGACY TEST"},
+    "prednost_main": ["2. NL"],
+    "logo_kategorije": {"ukljucen": true, "velicina": 300, "prozirnost": 0.22},
+    "zenski_prefiksi": ["ŽNK"],
+    "assets": "tools/thumb_auto/assets",
+    "stari_log": "logs/thumbs.jsonl"
+  },
+
+  "stories": {
+    "ig_user_id": "17841480690973198",
+    "api_host": "https://graph.facebook.com",
+    "api_version": "v26.0",
+    "overview_hour": 7,
+    "story_hours_before": 3,
+    "league_groups": {"^DOBERMANN": "ZIMSKA LIGA DOBERMANN"},
+    "no_match_stories": ["ZIMSKA LIGA DOBERMANN"],
+    "skip_leagues": [],
+    "max_posts_per_run": 15
+  },
+
+  "ekipe_live": {
+    "robot_json": "robot/robot.json",
+    "raspored_json": "robot/raspored.json",
+    "offset_min": 5,
+    "prije_starta_min": 20,
+    "petlja_s": 20,
+    "max_run_s": 20400,
+    "max_neuspjeha": 5,
+    "statusi": ["upcoming", "initializing", "live"]
+  },
+
+  "unos": {
+    "ekipe_csv": "legacy_auto/podaci/dmc-kodovi-dobermann.csv",
+    "trajanje_tekme_min": 35,
+    "max_event_min": 330,
+    "prije_prve_min": 20,
+    "razmak_evenata_min": 5,
+    "razmak_upozorenje_min": [20, 120],
+    "kamera": "82"
+  },
+
+  "cijeli_prijenosi": {
+    "min_trajanje_min": 50,
+    "statusi": ["vod", "moving-to-vod"],
+    "thumb_mapa": "docs/thumbs/cijeli"
+  },
+
+  "fix_vods": {
+    "max_trajanje_min": 50,
+    "tolerancija_prije_min": 10,
+    "pomak_starta_s": 300,
+    "thumb_mape": ["docs/thumbs/dobermann-vod", "docs/thumbs/dobermann-28-29-11"]
+  },
+
+  "cuvar": {
+    "kasni_min": 5,
+    "petlja_s": 180,
+    "stanje": "cuvar_stanje.json",
+    "dnevnik": "kvarovi.jsonl"
+  }
+}
