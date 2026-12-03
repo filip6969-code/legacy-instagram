@@ -7,12 +7,5 @@
     "main": ["6b09f832efeb8f2557544744"],
     "sub": ["6b09f845b9ee9e5c814401db", "6b09f845d082758571f5aea3"]
   },
-  "zadrzi_kamere": [
-    {
-      "opis": "kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip ručno ne makne ovaj blok. osim_id: test koji se javno vidio, Filip 3.12. rekao da se sakrije.",
-      "kamere": ["69961836d23a5a0499c55b35", "LEM76-4025-B13582"],
-      "datumi": ["2026-12-02"],
-      "osim_id": ["6b1043640f302394826bdd66"]
-    }
-  ]
+  "zadrzi_kamere": []
 }

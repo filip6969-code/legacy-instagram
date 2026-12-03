@@ -201,7 +201,9 @@ class Cistoca(unittest.TestCase):
         self.assertEqual(c['max_kratko_min'], 10)
         self.assertEqual(c['limit_cron'], 20)
         self.assertIn(LT_MAIN, c['legacy_test']['main'])
-        self.assertEqual(c['zadrzi_kamere'][0]['datumi'], ['2026-12-02'])
+        self.assertIsInstance(c['zadrzi_kamere'], list)   # iznimka kamere 82 od 2.12. maknuta 3.12.2026. (Filip)
+        for blok in c['zadrzi_kamere']:
+            self.assertTrue(blok.get('kamere') and blok.get('datumi'), blok)
 
 
 class Nalog(unittest.TestCase):
