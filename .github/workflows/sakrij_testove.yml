@@ -2,9 +2,9 @@ name: sakrij testove
 on:
   schedule:
     - cron: '17 2 * * *'   # 03:17 Europe/Zagreb zimi (UTC+1). Ljeti (UTC+2) je to 04:17.
-  push:                    # izmjena robota ili configa = jedan run, UVIJEK dry (kao thumbs.yml)
+  push:                    # izmjena robota ili configa = jedan run, dry. Apply samo uz važeći nalog (rok + popis ID-eva).
     branches: [main]
-    paths: ['robot/sakrij_testove.py', 'robot/sakrij_testove.json', 'robot/test_sakrij_testove.py', '.github/workflows/sakrij_testove.yml']
+    paths: ['robot/sakrij_testove.py', 'robot/sakrij_testove.json', 'robot/sakrij_testove_nalog.json', 'robot/test_sakrij_testove.py', '.github/workflows/sakrij_testove.yml']
   workflow_dispatch:
     inputs:
       mode:
@@ -34,7 +34,9 @@ jobs:
         env:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
-          # ručno: iz inputa. Cron: iz repo varijable SAKRIJ_TESTOVE_MODE (ako je nema = dry), limit iz configa. Push: uvijek dry.
+          # ručno: iz inputa. Cron: iz repo varijable SAKRIJ_TESTOVE_MODE (ako je nema = dry), limit iz configa.
+          # Push: dry, osim uz važeći robot/sakrij_testove_nalog.json (čita ga skripta, MODE i LIMIT se tada ne gledaju).
+          OKIDAC: ${{ github.event_name }}
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || github.event_name == 'schedule' && vars.SAKRIJ_TESTOVE_MODE || 'dry' }}
           LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.limit || '' }}
         run: python robot/sakrij_testove.py

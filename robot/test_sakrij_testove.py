@@ -182,5 +182,32 @@ class Cistoca(unittest.TestCase):
         self.assertEqual(c['zadrzi_kamere'][0]['datumi'], ['2026-12-02'])
 
 
+class Nalog(unittest.TestCase):
+    DOBAR = {'mode': 'apply', 'limit': 10, 'vrijedi_do': '2026-12-03T12:30:00Z', 'id': ['a' * 24, 'b' * 24]}
+
+    def n(self, **izmjene):
+        nalog = dict(self.DOBAR, **izmjene)
+        return S.procitaj_nalog(nalog, SADA)
+
+    def test_dobar_nalog(self):
+        mode, limit, ids, _ = self.n()
+        self.assertEqual((mode, limit, ids), ('apply', 10, {'a' * 24, 'b' * 24}))
+
+    def test_istekao(self):
+        self.assertEqual(self.n(vrijedi_do='2026-12-03T12:00:00Z')[0], 'dry')   # točno SADA
+        self.assertEqual(self.n(vrijedi_do='2026-12-03T11:59:00Z')[0], 'dry')
+
+    def test_predaleko_u_buducnosti(self):
+        self.assertEqual(self.n(vrijedi_do='2026-12-03T14:01:00Z')[0], 'dry')
+        self.assertEqual(self.n(vrijedi_do='2026-12-03T14:00:00Z')[0], 'apply')
+
+    def test_nepotpun_ili_krivi_nalog_je_dry(self):
+        for izmjena in ({'mode': 'dry'}, {'mode': 'APPLY'}, {'vrijedi_do': None}, {'vrijedi_do': 'sutra'}, {'id': []}, {'id': None},
+                        {'id': 'a' * 24}, {'id': ['a' * 24, 5]}, {'limit': 0}, {'limit': '10'}, {'limit': True}, {'limit': None}):
+            self.assertEqual(self.n(**izmjena)[:3], ('dry', None, None), izmjena)
+        for nalog in (None, [], 'apply', 5):
+            self.assertEqual(S.procitaj_nalog(nalog, SADA)[:3], ('dry', None, None), nalog)
+
+
 if __name__ == '__main__':
     unittest.main()

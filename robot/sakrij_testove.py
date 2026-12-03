@@ -22,7 +22,9 @@ ROOT = os.path.dirname(HERE)
 CFG_PATH = os.path.join(HERE, 'sakrij_testove.json')
 LOG_PATH = os.path.join(ROOT, 'logs', 'sakrij_testove.jsonl')
 IZVJESTAJ_PATH = os.path.join(ROOT, 'logs', 'sakrij_testove_zadnji.md')  # izvještaj zadnjeg runa (prepisuje se)
-JAVNI_API ='https://legacysports.watch.pixellot.tv/api/event/list'
+NALOG_PATH = os.path.join(HERE, 'sakrij_testove_nalog.json')  # jednokratni nalog za apply preko pusha, vidi procitaj_nalog
+NALOG_MAX_SATI = 2
+JAVNI_API = 'https://legacysports.watch.pixellot.tv/api/event/list'
 TZ = zoneinfo.ZoneInfo('Europe/Zagreb')
 UTC = dt.timezone.utc
 
@@ -164,6 +166,31 @@ def klasificiraj_razlog(event, cfg=None, sada=None):
 def klasificiraj(event, cfg=None, sada=None):
     """ "SAKRIJ" | "ZADRZI" | "SUMNJIVO" | None """
     return klasificiraj_razlog(event, cfg, sada)[0]
+
+
+def procitaj_nalog(nalog, sada):
+    """Nalog za apply preko pusha (robot/sakrij_testove_nalog.json). Vrati (mode, limit, skup ID-eva, napomena).
+
+    Push je inače uvijek dry. Apply ide samo ako je nalog potpun: mode "apply", limit, popis ID-eva i rok
+    vrijedi_do koji nije prošao i nije dalje od NALOG_MAX_SATI. Sakrivaju se samo eventi s popisa koji su i SAKRIJ.
+    Sve ostalo = dry. Istekli nalog ne radi ništa, pa stari commit ili ponovljeni run ne mogu ponovno sakrivati."""
+    if not isinstance(nalog, dict):
+        return 'dry', None, None, 'nalog nije ispravan, radim dry'
+    if nalog.get('mode') != 'apply':
+        return 'dry', None, None, 'nalog nije apply, radim dry'
+    do = vrijeme(nalog.get('vrijedi_do'))
+    if not do:
+        return 'dry', None, None, 'nalog nema ispravan vrijedi_do, radim dry'
+    if sada >= do:
+        return 'dry', None, None, f"nalog je istekao ({nalog.get('vrijedi_do')}), radim dry"
+    if do - sada > dt.timedelta(hours=NALOG_MAX_SATI):
+        return 'dry', None, None, f'nalog vrijedi predugo (najviše {NALOG_MAX_SATI} h unaprijed), radim dry'
+    ids, limit = nalog.get('id'), nalog.get('limit')
+    if not isinstance(ids, list) or not ids or not all(isinstance(x, str) and x for x in ids):
+        return 'dry', None, None, 'nalog nema popis ID-eva, radim dry'
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+        return 'dry', None, None, 'nalog nema ispravan limit, radim dry'
+    return 'apply', limit, set(ids), f"nalog preko pusha: apply, limit {limit}, {len(set(ids))} ID-eva, vrijedi do {nalog.get('vrijedi_do')}"
 
 
 # ---------- API (login i pozivi iz robot.py) ----------
@@ -387,6 +414,19 @@ def main():
     cfg, sada, napomene = CFG, dt.datetime.now(UTC), []
     if mode_raw not in ('dry', 'apply'):
         napomene.append(f'Nepoznat mod "{mode_raw}", radim dry.')
+    samo_id = None
+    if os.environ.get('OKIDAC') == 'push':  # push: dry, osim ako postoji važeći nalog
+        mode, limit = 'dry', int(CFG.get('limit_cron', 20))
+        if os.path.exists(NALOG_PATH):
+            try:
+                with open(NALOG_PATH, encoding='utf-8') as f:
+                    nalog = json.load(f)
+            except Exception:
+                nalog = None
+            m, l, ids, nap = procitaj_nalog(nalog, sada)
+            napomene.append(nap)
+            if m == 'apply':
+                mode, limit, samo_id = 'apply', l, ids
 
     R = _R()
     R.login()
@@ -405,10 +445,14 @@ def main():
     rezultati, kocnica = None, False
     if mode == 'apply':
         rezultati = {}
-        if len(grupe['SAKRIJ']) > limit:
+        za_sakriti = [x for x in grupe['SAKRIJ'] if samo_id is None or x[0]['id'] in samo_id]
+        for e, _ in grupe['SAKRIJ']:
+            if samo_id is not None and e['id'] not in samo_id:
+                rezultati[e['id']] = {'patch': 'nije slan', 'provjera': 'nije u nalogu'}
+        if len(za_sakriti) > limit:
             kocnica = True
         else:
-            for e, _ in grupe['SAKRIJ']:
+            for e, _ in za_sakriti:
                 try:
                     rezultati[e['id']] = sakrij_jedan(R, e, cfg)
                 except Exception as x:  # jedna greška ne ruši run
@@ -426,7 +470,7 @@ def main():
         if len(grupe['SAKRIJ']) > limit:
             L.append(f"- Za apply bi trebao limit najmanje {len(grupe['SAKRIJ'])} (sad {limit}).")
     if kocnica:
-        L.append(f"- **KOČNICA: {len(grupe['SAKRIJ'])} evenata za sakriti, limit je {limit}. Previše odjednom, pokreni ručno s većim limitom. Ništa nije sakriveno.**")
+        L.append(f"- **KOČNICA: {len(za_sakriti)} evenata za sakriti, limit je {limit}. Previše odjednom, pokreni ručno s većim limitom. Ništa nije sakriveno.**")
     L.append('')
     L += tablica('SAKRIJ', grupe['SAKRIJ'], imena, rezultati=None if kocnica else rezultati)
     L += tablica('SUMNJIVO (robot ne dira)', grupe['SUMNJIVO'], imena)
