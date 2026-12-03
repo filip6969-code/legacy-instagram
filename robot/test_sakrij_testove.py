@@ -190,8 +190,13 @@ class Nalog(unittest.TestCase):
         return S.procitaj_nalog(nalog, SADA)
 
     def test_dobar_nalog(self):
-        mode, limit, ids, _ = self.n()
-        self.assertEqual((mode, limit, ids), ('apply', 10, {'a' * 24, 'b' * 24}))
+        mode, limit, ids, i_statusi, _ = self.n()
+        self.assertEqual((mode, limit, ids, i_statusi), ('apply', 10, {'a' * 24, 'b' * 24}, ()))
+
+    def test_i_statusi_samo_moving_to_vod(self):
+        self.assertEqual(self.n(i_statusi=['moving-to-vod'])[:4], ('apply', 10, {'a' * 24, 'b' * 24}, ('moving-to-vod',)))
+        for krivo in (['live'], ['upcoming'], ['initializing'], ['deleted'], ['moving-to-vod', 'live'], 'moving-to-vod', [None], {'a': 1}):
+            self.assertEqual(self.n(i_statusi=krivo)[:4], ('dry', None, None, ()), krivo)
 
     def test_istekao(self):
         self.assertEqual(self.n(vrijedi_do='2026-12-03T12:00:00Z')[0], 'dry')   # točno SADA
@@ -207,6 +212,45 @@ class Nalog(unittest.TestCase):
             self.assertEqual(self.n(**izmjena)[:3], ('dry', None, None), izmjena)
         for nalog in (None, [], 'apply', 5):
             self.assertEqual(S.procitaj_nalog(nalog, SADA)[:3], ('dry', None, None), nalog)
+
+
+class Ocijeni(unittest.TestCase):
+    """Jednokratna iznimka po nalogu: moving-to-vod se gleda kao vod, sva ostala pravila vrijede."""
+    MTV = ('moving-to-vod',)
+
+    def o(self, e, i_statusi=MTV):
+        return S.ocijeni(e, CFG, SADA, i_statusi)[0]
+
+    def test_zaglavljeni_test_po_nalogu(self):
+        self.assertEqual(self.o(ev('TEST Live', status='moving-to-vod')), 'SAKRIJ')
+        self.assertIn('po nalogu', S.ocijeni(ev('TEST Live', status='moving-to-vod'), CFG, SADA, self.MTV)[1])
+
+    def test_bez_naloga_se_ne_dira(self):
+        self.assertIsNone(self.o(ev('TEST Live', status='moving-to-vod'), ()))
+        self.assertIsNone(k(ev('TEST Live', status='moving-to-vod')))   # klasificiraj se ne mijenja
+
+    def test_ostali_statusi_nikad(self):
+        for st in ('live', 'upcoming', 'initializing', 'deleted'):
+            self.assertIsNone(self.o(ev('TEST', status=st)), st)
+            self.assertIsNone(self.o(ev('TEST', status=st), (st,)), st)   # i kad bi netko to upisao u nalog
+
+    def test_zadrzi_i_dalje_ima_prednost(self):
+        self.assertEqual(self.o(ev('test zadrži', status='moving-to-vod')), 'ZADRZI')
+        self.assertEqual(self.o(ev('test', status='moving-to-vod', start='2026-12-02T10:00:00Z', system=KAMERA_82)), 'ZADRZI')
+
+    def test_mladi_od_24_h_ostaje(self):
+        r = S.ocijeni(ev('TEST 2', status='moving-to-vod', start='2026-12-02T12:05:00Z', minuta=18), CFG, SADA, self.MTV)
+        self.assertEqual(r, (None, 'kraj je mlađi od praga'))
+
+    def test_vec_sakriven_i_prava_utakmica(self):
+        self.assertIsNone(self.o(ev('TEST', status='moving-to-vod', is_test=True)))
+        self.assertIsNone(self.o(ev('NK A vs NK B', PRAVA, status='moving-to-vod')))
+        self.assertIsNone(self.o(ev('NK A vs NK B', status='moving-to-vod')))            # bez kategorije: nije test
+        self.assertIsNone(self.o(ev('TEST u pravoj', PRAVA, status='moving-to-vod')))     # sumnjivo se ne skriva ni po nalogu
+
+    def test_vod_radi_kao_i_prije(self):
+        self.assertEqual(self.o(ev('test')), 'SAKRIJ')
+        self.assertNotIn('po nalogu', S.ocijeni(ev('test'), CFG, SADA, self.MTV)[1])
 
 
 class Javno(unittest.TestCase):
