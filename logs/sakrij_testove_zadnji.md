@@ -1,6 +1,6 @@
 ## sakrij_testove: DRY
 
-- Vrijeme: 2026-12-03 00:09 UTC, limit 20
+- Vrijeme: 2026-12-03 00:12 UTC, limit 20
 - Pregledano evenata: 5415 (vod: 4775, deleted: 328, moving-to-vod: 312)
 - Već isTest: true: 734
 - SAKRIJ: 0, SUMNJIVO: 278, ZADRZI: 3
@@ -328,4 +328,71 @@ Config: kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip 
 ### Redovi za LOG_IZMJENA.md
 
 Nema (ništa nije sakriveno).
+
+### Javno vidljivi s "test" u naslovu (49)
+
+Iz javnog popisa (bez logina). Robot dira samo ono što je u tablici SAKRIJ; ovo je popis za ručnu odluku.
+Po javnom statusu: ended: 47, archived: 2.
+
+| javni status | naslov | start (Zagreb) | javni ID | admin ID | admin status | isTest | robot |
+|---|---|---|---|---|---|---|---|
+| archived | Test vs Test | 02.12.2026. 17:45 | 6b104a63c52413d4f2ebab37 | 6b104a63464f0606afc80723 | vod | false | ne dira: kraj je mlađi od praga |
+| archived | test | 02.12.2026. 17:25 | 6b10436474538a30b6820fd4 | 6b1043640f302394826bdd66 | vod | false | ZADRZI: iznimka iz configa: kamera 69961836d23a5a0499c55b35, start 2026-12-02 |
+| ended | TEST 2 | 02.12.2026. 13:10 | 6b0fff82c52413d4f2eb9ac9 | 6b0fff82d1851100757db647 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST 2 | 02.12.2026. 13:05 | 6b0fff3774538a30b6820243 | 6b0fff360f3023948268e554 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST | 02.12.2026. 12:30 | 6b0ffefac52413d4f2eb9a2e | 6b0ffefa0f3023948268e21f | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST | 02.12.2026. 12:30 | 6b0ffefac52413d4f2eb9a2e | 6b0ffe820f3023948268debd | moving-to-vod | true | ne dira: već isTest: true |
+| ended | TEST 3 | 27.11.2026. 22:50 | 6b09f6f089e13a252bf1242e | 6b09f6f0d082758571f5aa26 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST 2 | 27.11.2026. 22:45 | 6b09f6ef89e13a252bf123f2 | 6b09f6eeefeb8f25575442ef | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 19:00 | 6b08737189e13a252bf117b3 | 6b087370850c1540829a1246 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 19:00 | 6b08737189e13a252bf117b3 | 6b0872cfd74831ce2210893f | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 19:00 | 6b08737189e13a252bf117b3 | 6b0872285c2687b7a3c325d5 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 18:58 | 6b0872d074538a30b6811829 | 6b087370850c1540829a1246 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 18:58 | 6b0872d074538a30b6811829 | 6b0872cfd74831ce2210893f | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 18:58 | 6b0872d074538a30b6811829 | 6b0872285c2687b7a3c325d5 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 18:58 | 6b08722874538a30b681181f | 6b087370850c1540829a1246 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 18:58 | 6b08722874538a30b681181f | 6b0872cfd74831ce2210893f | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 18:58 | 6b08722874538a30b681181f | 6b0872285c2687b7a3c325d5 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 16:07 | 6b084a9774538a30b6811562 | 6b084a97d74831ce220f75f0 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 15:30 | 6b0841db74538a30b68113ec | 6b0841dbd74831ce220f3c06 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 26.11.2026. 15:30 | 6b0841db74538a30b68113ec | 6b08407ae08786935033ecd1 | deleted | false | ne dira: status deleted se ne dira |
+| ended | TEST | 24.11.2026. 12:10 | 6b05701a74538a30b680f315 | 6b05701a6c42e594d2579bb7 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST | 24.11.2026. 11:25 | 6b0562b174538a30b680f233 | 6b0562b16c42e594d2575853 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | Test vs Test | 20.11.2026. 17:00 | 6b006c1874538a30b6806661 | 6b006c18a0008c88291db040 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | NK TRNJE vs TEST | 16.11.2026. 11:03 | 6afad2a189e13a252bf00d7a | 6afad2a0e4b22370e010c2d8 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | Test vs Test | 16.10.2026. 00:52 | 6ad1586d8d99d231ea301341 | 6ad1586c0192ac85c03aa286 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | Test | 13.10.2026. 11:27 | 6acdf94086ff352ea591f781 | 6acdf93f0705d067046bf955 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 13.10.2026. 10:55 | 6acdf0f098534cf297724ea2 | 6acdf0f054456ad8a569ca09 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | Test vs Test | 17.09.2026. 18:04 | 6aac0d0f8e75c9ef1eb41fcf | 6aac0d0fd89bd5026819e1e8 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | Test | 05.09.2026. 11:17 | 6a9bdd83950cb660f192dc2c | 6a9bdd82af5b4a536099c63b | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | Test1 vs Test2 | 30.08.2026. 12:25 | 6a9404eaf497d69e868c746b | 6a9404ea9f30c837dc487b9d | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | Test vs Test | 25.08.2026. 12:21 | 6a8d6bf90e9fd487c71260e5 | 6a8d6bf96615f4dbdde53678 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | Test vs Test | 21.08.2026. 18:57 | 6a888300c385dafa2b0043e2 | 6a88830019acc770dabdc4e6 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test1vs test! | 12.08.2026. 21:48 | 6a7ccdbf310948b6d16c73d7 | 6a7ccdbe86ce8866014de4f0 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test1vs test! | 12.08.2026. 21:45 | 6a7ccce1310948b6d16c73bc | 6a7ccce086ce8866014de1bd | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST | 12.08.2026. 21:43 | 6a7ccc79310948b6d16c737a | 6a7ccc7946b1567be00fd8ba | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST | 12.08.2026. 21:34 | 6a7cca72310948b6d16c731d | 6a7cca71254fed040a0ca02d | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 12.08.2026. 21:28 | 6a7cc92c310948b6d16c72ff | 6a7cc92c254fed040a0c9c9e | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST | 12.08.2026. 20:11 | 6a7cb685294b5b1de4aaae6e | 6a7cb684f4a867acbdd81397 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test | 21.05.2026. 21:20 | 6a0f5a8f814f9f2555452fe9 | 6a0f5a8fd140ed2a288ce9d1 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test vs test | 29.04.2026. 21:40 | 69f25e530148e911195fb572 | 69f25e53a321b3d28f561f27 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST | 29.04.2026. 21:38 | 69f25dfdfae0533e2971edbd | 69f25dfcd59e04742ebbe465 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test1vs test! | 29.04.2026. 21:12 | 69f25795fae0533e2971ecb5 | 69f25795593f9ceaf5727e72 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test1vs test! | 15.04.2026. 18:32 | 69dfbd6a81031f38890d7e4c | 69dfbd699300a54fb36d32cf | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test1vs test! | 15.04.2026. 18:32 | 69dfbd6a81031f38890d7e4c | 69dfbd2a9300a54fb36d315e | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test1vs test! | 15.04.2026. 18:31 | 69dfbd2b81031f38890d7e1f | 69dfbd2a9300a54fb36d315e | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test1vs test! | 15.04.2026. 18:31 | 69dfbd2b81031f38890d7e1f | 69dfbd699300a54fb36d32cf | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test1vs test! | 15.04.2026. 18:27 | 69dfbc4881031f38890d7dec | 69dfbc480c01ddaa2e2252dd | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | mario test | 15.04.2026. 01:46 | 69ded18706e4f25d651cd511 | 69ded1879300a54fb3680722 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test1vs test! | 09.04.2026. 16:15 | 69d7b3cf70c9f0195cc3f43d | 69d7b3cff750c499098574b7 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test1vs test! | 09.04.2026. 16:12 | 69d7b39b70c9f0195cc3f429 | 69d7b39ae3d831f95b2541d7 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test1vs test! | 18.03.2026. 21:50 | 69bb0e24bd632c19c4f83415 | 69bb0e23b0148c6a6d46ca84 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test vs test | 18.03.2026. 21:40 | 69bb0d8e5cdfc28693fcda8c | 69bb0d8df913e7340222074d | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | NK MAKSIMIR TEST | 11.03.2026. 08:33 | 69b11a2d6f0a3202e922b000 | 69b11a2d5284cd813100a214 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST_REPLAY | 11.03.2026. 08:10 | 69b114ac8d30ba5293f06ce9 | 69b114ab22ba3f12e96202be | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST | 11.03.2026. 04:16 | 69b0de676f0a3202e922ae4d | 69b0de676a2903bdc228596c | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | Legacy vs Test | 28.02.2026. 18:10 | 69a32110b8fd7858a33c7d9e | 69a32110f02959f4244e3b85 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | test vs test | 24.02.2026. 20:00 | 699df2e737cf6e18e06bb4ab | 699df2e602f626e9f992ac8e | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | NK Zagreb Test Live streama | 14.02.2026. 09:00 | 698fa3355a81c5bfc31fc117 | 698fa334df945edff6359ab2 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
+| ended | TEST Live | 13.02.2026. 23:29 | 698fa50d5a81c5bfc31fc11f | 698fa50da2435c48658f259f | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
 
