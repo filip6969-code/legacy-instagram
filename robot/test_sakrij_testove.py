@@ -237,5 +237,32 @@ class Javno(unittest.TestCase):
         self.assertFalse(S.javno_vidljiv([], 'a' * 24, 'test', '2026-11-28T07:18:00Z'))
 
 
+class JavniTestovi(unittest.TestCase):
+    def test_parovi_i_redoslijed(self):
+        import json
+        admin = [
+            {'id': 'a' * 24, 'attributes': {'name': 'TEST 2', 'status': 'moving-to-vod', 'startDateTime': '2026-12-02T12:05:00Z'}},
+            {'id': 'b' * 24, 'attributes': {'name': 'TEST 2', 'status': 'vod', 'startDateTime': '2026-11-27T21:00:00Z'}},   # isti naslov, drugi termin
+            {'id': 'c' * 24, 'attributes': {'name': 'krivo ime', 'status': 'vod', 'startDateTime': '2026-10-01T10:00:00Z'}},
+            {'id': 'd' * 24, 'attributes': {'name': 'NK A vs NK B', 'status': 'vod', 'startDateTime': '2026-10-01T10:00:00Z'}},
+        ]
+        javni = [
+            {'_id': '1' * 24, 'title': 'NK A vs NK B', 'event_date': 1790848800000, 'status': 'archived'},              # nije test
+            {'_id': '2' * 24, 'title': 'test stari', 'event_date': 1780000000000, 'status': 'ended'},                    # nema para
+            {'_id': '3' * 24, 'title': 'TEST 2 ', 'event_date': 1796213100000, 'status': 'ended'},                       # 2.12. 12:05Z -> a
+            {'_id': '4' * 24, 'title': 'Test slika', 'event_date': 1790000000000, 'status': 'archived', 'content': 'https://x/events/' + 'c' * 24 + '/t.jpg'},
+            {'_id': '5' * 24, 'title': 'NK Protest', 'event_date': 1790000000000, 'status': 'archived'},                 # nije test
+        ]
+        for j in javni:
+            j['_tekst'] = json.dumps(j)
+        r = S.javni_testovi(javni, admin)
+        self.assertEqual([j['_id'][0] for j, _ in r], ['3', '4', '2'])
+        self.assertEqual([[e['id'][0] for e in p] for _, p in r], [['a'], ['c'], []])
+        tekst = '\n'.join(S.tablica_javnih_testova(javni, admin, CFG, SADA))
+        self.assertIn('(3)', tekst)
+        self.assertIn('status moving-to-vod se ne dira', tekst)
+        self.assertIn('nema para u adminu', tekst)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -281,6 +281,55 @@ def javno_vidljiv(javni, eid, naziv, start):
     return False
 
 
+def javni_testovi(javni, evs):
+    """Javno vidljivi eventi s riječi koja počinje s "test" u naslovu, svaki sa svojim admin parom (ako ga ima).
+    Vrati listu (javni zapis, [admin eventi]), najnoviji prvi. Par: admin ID u zapisu ili isti naslov i start."""
+    po_id = {e['id']: e for e in evs if e.get('id')}
+    po_nazivu = collections.defaultdict(list)
+    for e in evs:
+        po_nazivu[(atributi(e).get('name') or '').strip()].append(e)
+    out = []
+    for j in javni:
+        naslov = (j.get('title') or '').strip()
+        if not RE_TEST.search(unicodedata.normalize('NFC', naslov)):
+            continue
+        parovi = {}
+        for hexid in set(re.findall(r'[0-9a-f]{24}', j.get('_tekst') or '')):
+            if hexid in po_id:
+                parovi[hexid] = po_id[hexid]
+        for e in po_nazivu.get(naslov, []):
+            t = vrijeme(atributi(e).get('startDateTime'))
+            for k in ('event_date', 'gameStartDate'):
+                v = j.get(k)
+                if t and isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v / 1000 - t.timestamp()) <= 120:
+                    parovi[e['id']] = e
+        out.append((j, list(parovi.values())))
+    out.sort(key=lambda x: x[0].get('event_date') or x[0].get('gameStartDate') or 0, reverse=True)
+    return out
+
+
+def tablica_javnih_testova(javni, evs, cfg, sada):
+    stavke = javni_testovi(javni, evs)
+    po_statusu = collections.Counter(j.get('status') for j, _ in stavke)
+    L = [f'### Javno vidljivi s "test" u naslovu ({len(stavke)})', '',
+         'Iz javnog popisa (bez logina). Robot dira samo ono što je u tablici SAKRIJ; ovo je popis za ručnu odluku.',
+         'Po javnom statusu: ' + (', '.join(f'{k}: {v}' for k, v in po_statusu.most_common()) or 'nema') + '.', '']
+    if not stavke:
+        return L
+    L += ['| javni status | naslov | start (Zagreb) | javni ID | admin ID | admin status | isTest | robot |', '|---|---|---|---|---|---|---|---|']
+    for j, parovi in stavke:
+        v = j.get('event_date') or j.get('gameStartDate')
+        start = dt.datetime.fromtimestamp(v / 1000, TZ).strftime('%d.%m.%Y. %H:%M') if isinstance(v, (int, float)) else ''
+        if not parovi:
+            L.append('| ' + ' | '.join(md(x) for x in [j.get('status'), j.get('title'), start, j.get('_id'), '', '', '', 'nema para u adminu']) + ' |')
+        for e in parovi:
+            a = atributi(e)
+            oznaka, razlog = klasificiraj_razlog(e, cfg, sada)
+            L.append('| ' + ' | '.join(md(x) for x in [j.get('status'), j.get('title'), start, j.get('_id'), e['id'], a.get('status'),
+                                                       'true' if a.get('isTest') else 'false', f"{oznaka or 'ne dira'}: {razlog}"]) + ' |')
+    return L + ['']
+
+
 # ---------- log ----------
 def zapisi_log(red):
     os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
@@ -499,7 +548,7 @@ def main():
     L += tablica('ZADRZI (robot ne dira)', grupe['ZADRZI'], imena)
     L += provjera_iznimke(evs, cfg)
 
-    greske = []
+    greske, javni_kraj = [], None
     L += ['### Redovi za LOG_IZMJENA.md', '']
     sakriveni = [(eid, r) for eid, r in (rezultati or {}).items() if r.get('ok')]
     if sakriveni:
@@ -522,10 +571,12 @@ def main():
             if javno_prije is not None:
                 L.append(f'Prije skrivanja u javnom popisu: {len(vidi(javno_prije))} od {len(sakriveni)}.')
             time.sleep(20)
-            ostali = vidi(javni_popis())
+            javni_kraj = javni_popis()
+            ostali = vidi(javni_kraj)
             if ostali:  # javni popis zna kasniti, još jedan pokušaj
                 time.sleep(40)
-                ostali = vidi(javni_popis())
+                javni_kraj = javni_popis()
+                ostali = vidi(javni_kraj)
             if ostali:
                 L.append('JOŠ SE VIDE na javnom popisu (moguć keš, provjeriti kasnije): ' + ', '.join(ostali))
                 greske += [f'{eid}: još u javnom popisu' for eid in ostali]
@@ -535,6 +586,12 @@ def main():
         except Exception as x:
             L.append(f'Javni popis nije provjeren: {x}')
         L.append('')
+    try:  # samo čitanje: što se od testova još vidi javno
+        if javni_kraj is None:
+            javni_kraj = javni_popis()
+        L += tablica_javnih_testova(javni_kraj, evs, cfg, sada)
+    except Exception as x:
+        L += [f'Popis javno vidljivih testova nije napravljen: {x}', '']
     if greske:
         L += ['### Greške', ''] + [f'- {g}' for g in greske] + ['']
     ispisi(L)
