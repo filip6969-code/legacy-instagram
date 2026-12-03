@@ -1,0 +1,70 @@
+name: automatizacija v2 uživo (samo dry)
+# Usporedni rad novih robota na dan prijenosa, SAMO DRY: ništa ne piše u Pixellot ni u repo.
+# ekipe_live: što bi novi robot prebacio i kada (usporedba s logom starog robot.yml). Lanac se sam nastavlja kao stari.
+# cuvar: čuvar livea, dnevnik kvarova ide u artefakt. Obavijesti se u dry ne šalju.
+# Samo ručno pokretanje. Apply za ove robote ovdje ne postoji: dodaje se tek kod prebacivanja, uz Filipovo "da".
+on:
+  workflow_dispatch:
+    inputs:
+      robot: {type: string, default: ekipe_live, description: 'ekipe_live ili cuvar'}
+      minuta: {type: string, default: '330', description: 'cuvar: koliko minuta radi (najviše 340)'}
+      do_sata: {type: string, default: '', description: 'cuvar: nastavljaj lanac do ovog sata po UTC (npr. 20); prazno = jedan run'}
+permissions: {contents: read, actions: write}   # actions: write samo za nastavak lanca (workflow_dispatch)
+concurrency:
+  group: v2-live-${{ github.event.inputs.robot }}
+  cancel-in-progress: false
+jobs:
+  dry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: automatizacija-v2}   # nakon mergea i prebacivanja: main
+      - name: Živi podaci s maina (raspored, eventi, log thumbnaila, slike)
+        run: |
+          # grana kasni za mainom: roboti tamo commitaju logove, a Filip mijenja raspored i evente
+          git fetch -q --depth 1 origin main
+          git checkout -q FETCH_HEAD -- robot/robot.json robot/raspored.json logs/thumbs.jsonl docs/thumbs
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: ffmpeg (čuvar gleda jedan kadar prijenosa)
+        if: ${{ github.event.inputs.robot == 'cuvar' }}
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Dry
+        env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          GITHUB_TOKEN: ${{ github.token }}
+          LEGACY_OUT: /tmp/out
+          ROBOT_IN: ${{ github.event.inputs.robot }}
+          MINUTA_IN: ${{ github.event.inputs.minuta }}
+        run: |
+          # ulaz nikad izravno u shell
+          echo "POCETAK=$(date +%s)" >> "$GITHUB_ENV"
+          case "$ROBOT_IN" in
+            ekipe_live)
+              python -X utf8 -m legacy_auto ekipe_live --mode dry --petlja --workflow v2_live.yml --workflow-ulazi '{"robot": "ekipe_live"}' ;;
+            cuvar)
+              printf '%s' "$MINUTA_IN" | grep -Eq '^[0-9]{1,3}$' && [ "$MINUTA_IN" -le 340 ] || { echo "minuta mora biti broj do 340"; exit 1; }
+              python -X utf8 -m legacy_auto cuvar --mode dry --petlja "$MINUTA_IN" ;;
+            *) echo "robot mora biti ekipe_live ili cuvar"; exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: out, path: /tmp/out, if-no-files-found: ignore}
+      - name: Nastavi lanac čuvara
+        if: ${{ always() && github.event.inputs.robot == 'cuvar' && github.event.inputs.do_sata != '' }}   # i nakon greške u prolazu
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINUTA_IN: ${{ github.event.inputs.minuta }}
+          DO_IN: ${{ github.event.inputs.do_sata }}
+        run: |
+          printf '%s' "$DO_IN" | grep -Eq '^[0-9]{1,2}$' || { echo "do_sata mora biti sat 0 do 23"; exit 1; }
+          printf '%s' "$MINUTA_IN" | grep -Eq '^[0-9]{1,3}$' || { echo "minuta mora biti broj"; exit 1; }
+          # run koji je pao odmah ne smije vrtjeti lanac u prazno
+          [ $(( $(date +%s) - ${POCETAK:-$(date +%s)} )) -ge 600 ] || { echo "run je trajao kraće od 10 min, lanac staje"; exit 1; }
+          if [ "$(date -u +%-H)" -lt "$DO_IN" ]; then
+            gh workflow run v2_live.yml --repo "$GITHUB_REPOSITORY" --ref main -f robot=cuvar -f minuta="$MINUTA_IN" -f do_sata="$DO_IN"
+          else
+            echo "prošao je sat $DO_IN UTC, lanac staje"
+          fi

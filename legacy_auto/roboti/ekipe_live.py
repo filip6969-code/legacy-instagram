@@ -324,8 +324,8 @@ def argumenti(argv):
     g.add_argument('--provjera', action='store_true', help='provjera rasporeda i evenata, ništa ne mijenja')
     g.add_argument('--simuliraj', metavar='YYYY-MM-DD', type=dt.date.fromisoformat, help='bez mreže: kad bi što prebacio taj dan')
     ap.add_argument('--kasnimo', metavar='MIN', type=int, help='delay_min za --simuliraj')
-    ap.add_argument('--workflow', type=yml, help='yml koji se nakon max_run_s pokrene ponovno (samo apply)')
-    ap.add_argument('--workflow-ulazi', type=json.loads, default={'mode': 'apply'}, help='inputs za to pokretanje, JSON')
+    ap.add_argument('--workflow', type=yml, help='yml koji se nakon max_run_s pokrene ponovno (lanac, i u dry: to nije pisanje u Pixellot)')
+    ap.add_argument('--workflow-ulazi', type=json.loads, help='inputs za to pokretanje, JSON (zadano: mode kao sada)')
     a = ap.parse_args(argv)
     if a.kasnimo is not None and not a.simuliraj:
         ap.error('--kasnimo ide samo uz --simuliraj (pravi pomak mijenja workflow "kasnimo")')
@@ -368,10 +368,10 @@ def pokreni(px, dn, cfg, argv):
     linije, s = [glava] + robot.sazetak(), 204
     if do == kraj:
         linije.append('raspored gotov, kraj')
-    elif a.workflow and px.mode == 'apply':
-        s = ponovno_pokreni(a.workflow, a.workflow_ulazi)
+    elif a.workflow:
+        s = ponovno_pokreni(a.workflow, {'mode': px.mode} if a.workflow_ulazi is None else a.workflow_ulazi)
         linije.append(f"ponovno pokretanje ({a.workflow}): {s}{'' if s == 204 else ' GREŠKA: robot se NIJE pokrenuo ponovno'}")
     else:
-        linije.append('max_run_s je istekao, ne pokrećem se ponovno (dry ili bez --workflow)')
+        linije.append('max_run_s je istekao, ne pokrećem se ponovno (nema --workflow)')
     dn.izvjestaj(linije)
     return 1 if robot.lose or s != 204 else 0

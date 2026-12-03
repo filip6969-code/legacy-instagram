@@ -3,7 +3,7 @@
   python -m legacy_auto fix_vods [--od 2026-12-05] [--samo id,id] [--prisili idSnimke=oldEventId] [--najvise 300]
 
 Snimka se spaja s tekmom iz rasporeda po vremenu (isto kao stari robot/fix_vods.py). Bez tekme: red NEMA, ne dira se.
---prisili spaja ručno i vrijedi i za dugu, TEST i već sređenu snimku (popravak nakon neuspjelog koraka).
+--prisili spaja ručno i vrijedi i za dugu, TEST i već sređenu snimku.
 """
 import argparse, collections, datetime as dt, json, os
 
@@ -18,9 +18,11 @@ def spoji(start, kraj, raspored, tol_min, pomak_s):
 
 
 def sredjen(a, dob):
-    """Naziv već ima oblik "skupina · A vs B" i event je u kategoriji te skupine."""
+    """Naziv ima oblik "skupina · A vs B", event je u kategoriji te skupine, naplata je po datumu i ima vlastiti thumbnail.
+    Snimka kojoj je pao koji korak tako ostaje kandidat (koraci koji su već takvi se ne šalju ponovno)."""
     skupina, _, ostalo = (a.get('name') or '').partition(' · ')
-    return ' vs ' in ostalo and dob['skupine'].get(skupina) in sub_od(a, dob['main'])
+    return (' vs ' in ostalo and dob['skupine'].get(skupina) in sub_od(a, dob['main'])
+            and a.get('vodCommerceType') == naplata(vrijeme(a['startDateTime']), dob['premium_od']) and vlastiti_thumb(a))
 
 
 def razlog_preskoka(a, dob, moje, od, prisiljen=False):

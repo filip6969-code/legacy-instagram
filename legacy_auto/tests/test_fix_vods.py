@@ -10,6 +10,7 @@ DOB, MOJE = CFG['dobermann'], CFG['fix_vods']
 MAIN, SEZONA, SK = DOB['main'], DOB['sezona'], DOB['skupine']
 DRUGI = {'main': 'd' * 24, 'sub': ['e' * 24]}
 PANO = 'https://d2xmwwnz8ujmjr.cloudfront.net/legacysports/x/venue_hls/pano_hls/pano-thumbnail.jpeg'
+GOTOVO = {'vodCommerceType': 'members', 'thumbnails': {'hd': CDN + '/events/x/thumbnails/a.jpeg'}}   # naplata za 5.12. i vlastita slika
 RASPORED = [
     {'start': '2026-12-05T07:15:00Z', 'group': '2019 B2', 'home': 'ŽNK DINAMO', 'away': 'NK ZELENGAJ B', 'homeId': 'a1', 'awayId': 'a2', 'oldEventId': 'old1'},
     {'start': '2026-12-05T07:50:00Z', 'group': '2020 A', 'home': 'NK RUDEŠ', 'away': 'MŠN LAVIĆI', 'homeId': 'b1', 'awayId': 'b2', 'oldEventId': 'old2'},
@@ -53,7 +54,7 @@ class Logika(unittest.TestCase):
         self.assertIsNone(r(vod(kraj='2026-12-05T08:03:00Z')))                           # 50 min
         self.assertEqual(r(vod('TEST 82')), 'TEST')
         self.assertEqual(r(vod(categories=[{'main': MAIN, 'sub': [DOB['cijeli_sub']]}])), 'u CIJELI PRIJENOSI')
-        gotova = vod('2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B', categories=[{'main': MAIN, 'sub': [SEZONA, SK['2019 B2']]}])
+        gotova = vod('2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B', categories=[{'main': MAIN, 'sub': [SEZONA, SK['2019 B2']]}], **GOTOVO)
         self.assertEqual(r(gotova), 'već sređena')
         self.assertIsNone(r(gotova, True))                                                # --prisili vrijedi i za sređenu
         self.assertIsNone(r(vod('TEST', kraj='2026-12-05T12:00:00Z'), True))
@@ -64,7 +65,11 @@ class Logika(unittest.TestCase):
         self.assertFalse(fv.sredjen(vod('2019 B2 · A vs B'), DOB))                                                    # naziv da, skupina ne
         self.assertFalse(fv.sredjen(vod('2019 B2 · A vs B', categories=[{'main': MAIN, 'sub': [SK['2020 A']]}]), DOB))  # kriva skupina
         self.assertFalse(fv.sredjen(vod('2019 B2 · bez ekipa', categories=[{'main': MAIN, 'sub': [SK['2019 B2']]}]), DOB))
-        self.assertTrue(fv.sredjen(vod('2019 B2 · A vs B', categories=[{'main': MAIN, 'sub': [SEZONA, SK['2019 B2']]}]), DOB))
+        kat = [{'main': MAIN, 'sub': [SEZONA, SK['2019 B2']]}]
+        self.assertTrue(fv.sredjen(vod('2019 B2 · A vs B', categories=kat, **GOTOVO), DOB))
+        # napola sređena (pao korak naplate ili slike) ostaje kandidat
+        self.assertFalse(fv.sredjen(vod('2019 B2 · A vs B', categories=kat, **dict(GOTOVO, vodCommerceType='premium')), DOB))
+        self.assertFalse(fv.sredjen(vod('2019 B2 · A vs B', categories=kat, vodCommerceType='members'), DOB))
 
 
 class Tok(unittest.TestCase):
@@ -77,7 +82,7 @@ class Tok(unittest.TestCase):
             self.K1: vod(),
             self.BEZ: vod('NK A vs NK B', start='2026-12-05T15:00:00Z', kraj='2026-12-05T15:34:00Z'),
             self.GOTOVA: vod('2020 A · NK RUDEŠ vs MŠN LAVIĆI', start='2026-12-05T07:48:00Z', kraj='2026-12-05T08:22:00Z',
-                             categories=[{'main': MAIN, 'sub': [SEZONA, SK['2020 A']]}]),
+                             categories=[{'main': MAIN, 'sub': [SEZONA, SK['2020 A']]}], **GOTOVO),
             self.TUDJA: vod(clubId='x' * 24),
             self.DUGA: vod('DOBERMANN SUBOTA 1', start='2026-12-05T07:00:00Z', kraj='2026-12-05T12:25:00Z'),
         })

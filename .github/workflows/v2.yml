@@ -19,9 +19,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: automatizacija-v2}   # nakon mergea i prebacivanja: main
+      - name: Živi podaci s maina (raspored, eventi, log thumbnaila, slike)
+        run: |
+          # grana kasni za mainom: roboti tamo commitaju logove, a Filip mijenja raspored i evente
+          git fetch -q --depth 1 origin main
+          git checkout -q FETCH_HEAD -- robot/robot.json robot/raspored.json logs/thumbs.jsonl docs/thumbs
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q pillow
+      - name: Playwright (slike storyja)
+        if: ${{ github.event.inputs.robot == 'sve' || github.event.inputs.robot == 'stories' }}
+        run: |
+          pip install -q playwright==1.49.1
+          python -m playwright install --with-deps chromium
       - name: Testovi
         run: python -X utf8 -m unittest discover -s legacy_auto/tests -t . -q
       - name: Dry

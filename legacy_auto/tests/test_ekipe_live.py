@@ -368,10 +368,26 @@ class Ulaz(Osnova):
                 self.assertEqual(el.pokreni(px, dn, self.cfg, ['--provjera']), 1)   # 2 poznate greške u zamrznutim podacima
         self.assertEqual(self.izlaz.getvalue().count('nema logina, online dio preskočen'), 2)
 
-    def test_petlja_dry_ne_pokrece_se_ponovno(self):
+    def test_petlja_dry_lanac_se_nastavlja_bez_pisanja_u_pixellot(self):
+        self.cfg['ekipe_live']['max_run_s'] = 60
+        os.environ.update(GITHUB_REPOSITORY='netko/repo', GITHUB_TOKEN='t', GITHUB_REF_NAME='main')
+        pozivi = []
+
+        def http(method, url, body=None, headers=None, **k):
+            pozivi.append((method, url, body))
+            return (200, RJ) if method == 'GET' else (204, {})
+
+        with mock.patch.object(el, 'http', http):
+            self.assertEqual(self.pokreni('dry', self.live(), ['--petlja', '--workflow', 'v2_live.yml', '--workflow-ulazi', '{"robot": "ekipe_live"}'], '11-28 07:54:40'), 0)
+        self.assertEqual([p for p in pozivi if p[0] != 'GET'], [('POST', 'https://api.github.com/repos/netko/repo/actions/workflows/v2_live.yml/dispatches',
+                                                                {'ref': 'main', 'inputs': {'robot': 'ekipe_live'}})])
+        self.assertEqual(self.api.pisanja(), [])
+        self.assertEqual(len(self.dn.planovi), 2)
+
+    def test_petlja_bez_workflowa_ne_pokrece_se_ponovno(self):
         self.cfg['ekipe_live']['max_run_s'] = 60
         with mock.patch.object(el, 'http') as http:
-            self.assertEqual(self.pokreni('dry', self.live(), ['--petlja', '--workflow', 'ekipe_live.yml'], '11-28 07:54:40'), 0)
+            self.assertEqual(self.pokreni('dry', self.live(), ['--petlja'], '11-28 07:54:40'), 0)
         http.assert_not_called()
         self.assertEqual(self.api.pisanja(), [])
         self.assertIn('ne pokrećem se ponovno', self.izlaz.getvalue())
