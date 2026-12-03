@@ -1,16 +1,18 @@
 {
  "mode": "apply",
- "start": "2026-12-03T01:11:03.907853+00:00",
+ "start": "2026-12-03T16:35:56.856619+00:00",
  "notes": [
   "MODE apply LIMIT 50 SCAN 0",
   "kategorije: 270 paging: offset",
   "kategorija primjer kljucevi: ['color', 'createdAt', 'id', 'isArchived', 'isHidden', 'logo', 'name', 'permission', 'posters', 'socialMediasLinks', 'tenant', 'type', 'updatedAt']",
-  "eventi: 5415 paging: offset",
-  "statusi: {'vod': 4775, 'moving-to-vod': 312, 'deleted': 328}",
-  "event primjer kljucevi: ['allowBettingMode', 'breakdownHighlights', 'categories', 'clubId', 'clubName', 'commerceType', 'correctAPSoccerHighlights', 'createdAt', 'createdBy', 'encoderProfile', 'endDateTime', 'extensions', 'externalStream', 'gameInfo', 'geoBlocking', 'graphics', 'highlights', 'integrations', 'isCoaching', 'isTest', 'kickOffTime', 'location', 'logo', 'mainBEId', 'media', 'metaData', 'mixerHighlights', 'mlPlayerHighlights', 'name', 'payment', 'permission', 'playerHighlights', 'plugins', 'ppvTickets', 'scoreboardLink', 'sponsorsBanners', 'startDateTime', 'status', 'streamConfig', 'streamTargets', 'streamType', 'system', 'tenant', 'thumbnails', 'updatedAt', 'urls', 'useCDN', 'vas', 'vodCommerceType']",
-  "REZULTAT {\"pregledano\": 5415, \"napravljeno\": 0, \"preskoceno\": {\"isTest\": 701, \"nisu prepoznate dvije prave ekipe\": 33, \"bez kategorije\": 122}, \"greske\": 0}"
+  "eventi: 5422 paging: offset",
+  "statusi: {'upcoming': 6, 'moving-to-vod': 313, 'vod': 4775, 'deleted': 328}",
+  "event primjer kljucevi: ['allowBettingMode', 'breakdownHighlights', 'categories', 'clubId', 'clubName', 'commerceType', 'correctAPSoccerHighlights', 'createdAt', 'createdBy', 'encoderProfile', 'endDateTime', 'extensions', 'externalStream', 'gameInfo', 'geoBlocking', 'graphics', 'highlights', 'integrations', 'isCoaching', 'isTest', 'location', 'logo', 'mainBEId', 'media', 'metaData', 'mixerHighlights', 'mlPlayerHighlights', 'name', 'payment', 'permission', 'playerHighlights', 'plugins', 'ppvTickets', 'scoreboardLink', 'sponsorsBanners', 'startDateTime', 'status', 'streamConfig', 'streamTargets', 'streamType', 'system', 'tenant', 'thumbnails', 'updatedAt', 'urls', 'useCDN', 'vas', 'vodCommerceType']",
+  "REZULTAT {\"pregledano\": 5422, \"napravljeno\": 1, \"preskoceno\": {\"isTest\": 701, \"nisu prepoznate dvije prave ekipe\": 33, \"bez kategorije\": 122}, \"greske\": 0}"
  ],
- "done": [],
+ "done": [
+  "6b111d12895271f4db6f1f73 | upcoming | 2026-12-05 | 2. NL KADETI I JUNIORI |  | NK PRIMORAC vs NK ADRIATIC | grb1=da grb2=da"
+ ],
  "planned": [],
  "skipped": {
   "isTest": [
@@ -878,14 +880,15 @@
  },
  "errors": [],
  "statusi": {
+  "upcoming": 6,
+  "moving-to-vod": 313,
   "vod": 4775,
-  "moving-to-vod": 312,
   "deleted": 328
  },
- "end": "2026-12-03T01:11:21.073389+00:00",
+ "end": "2026-12-03T16:36:28.141912+00:00",
  "counts": {
-  "pregledano": 5415,
-  "napravljeno": 0,
+  "pregledano": 5422,
+  "napravljeno": 1,
   "preskoceno": {
    "isTest": 701,
    "nisu prepoznate dvije prave ekipe": 33,
