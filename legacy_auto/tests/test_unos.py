@@ -88,6 +88,7 @@ class Citanje(unittest.TestCase):
             ['08,50', '17B1', 'KOBRE SAMOBOR A – DUGO SELO ', '', '', '08,55', '18B1', 'NAFTAŠ IVANIĆ – KRKA NM', ''],
             ['09,25', '18A', 'DUGO SELO A – MLADOST (B) A', '', '', '', '', '', ''],
             ['10,05', '', '', '', '', '', '', '', ''],
+            ['10,40', '', '', '', '', '', '', '', ''],  # prazan termin iza kraja (raspored 5./6.12.) ne produžuje zadnju tekmu
         ])
         t = sredi(U.citaj(p, 2026))
         self.assertEqual([U.status(x) for x in t], ['OK'] * 5)
@@ -460,6 +461,14 @@ class GlavniTok(unittest.TestCase):
         self.assertEqual(g(dt.date(2027, 1, 5)), 2027)
         self.assertEqual(g(dt.date(2027, 1, 20)), 2027)    # 11 dana nakon: i dalje ista godina (greška "u prošlosti" je glasna)
         self.assertEqual(g(dt.date(2026, 12, 28), 2026), 2026)  # zadana godina se poštuje
+
+    def test_popis_ekipa_samo_cita(self):
+        api = LazniApi(ekipe=dict(self.ekipe, n1={'name': 'NK GORICA A', 'shortName': 'DMC-999'}))
+        self.assertEqual(self.run_('dry', ['--popis-ekipa'], api=api), 0)
+        self.assertEqual(api.pisanja(), [])
+        md = self.fajl('unos_zadnji.md')
+        self.assertIn('| NK GORICA A | DMC-999 | n1 |', md)
+        self.assertNotIn('ŽNK DINAMO', md)
 
     def test_druga_kamera_i_zavrseni_ne_smetaju_blizu_je_upozorenje(self):
         ev = dict(self.postojeci('13:00', '14:00', system='druga'))

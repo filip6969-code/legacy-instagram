@@ -1,6 +1,7 @@
 """Unos: dugi live eventi iz Tonijevog rasporeda (Zimska liga Dobermann), s provjerom PRIJE unosa.
 
   python -m legacy_auto unos --raspored <fajl.csv|.txt|.docx> [--godina 2026] [--kamera 82] [--najvise N] [--upisi] [--mode apply]
+  python -m legacy_auto unos --popis-ekipa      (samo čitanje: ekipe iz Pixellota kojih nema u našem popisu)
 
 Raspored -> tekme (UTC, skupina, ekipe, ID-evi) -> provjera po retku -> plan dugih evenata -> provjera u Pixellotu
 (samo GET) -> tek u apply i bez ijedne GREŠKE px.stvori_event. Bez --raspored radi dry prolaz na primjeru 28./29.11.
@@ -90,9 +91,9 @@ def citaj_docx(put, godina):
             izvor, v = f'{datum:%d.%m.} red {n}', _vrijeme(sat)
             if not (sat or god or utak):
                 continue
-            if not (god or utak):  # samo vrijeme na dnu stupca = kraj zadnje tekme
+            if not (god or utak):  # samo vrijeme na dnu stupca = kraj zadnje tekme; daljnji prazni termini se ne gledaju
                 if v and zadnji:
-                    zadnji['kraj'] = v
+                    zadnji['kraj'] = zadnji['kraj'] or v
                 else:
                     out.append(dict(izvor=izvor, greske=[f'red nije prepoznat: "{sat}"']))
                 continue
@@ -327,6 +328,13 @@ def provjeri_online(px, tekme, eventi, system_id, razmak):
                 ev['upozorenja'].append(f'postojeći event je bliže od {int(razmak.total_seconds() // 60)} min, kamera možda ne krene: {opis}')
 
 
+def ekipe_izvan_popisa(px, ekipe):
+    """Ekipe iz Pixellota kojih nema u našem popisu (ekipe_csv): [(ime, kratko ime, id)]. Samo GET."""
+    nase = {e['id'] for e in ekipe}
+    van = [(atributi(t), t['id']) for t in px.sve('/teams') if t['id'] not in nase]
+    return sorted((str(a.get('name') or ''), str(a.get('shortName') or a.get('short_name') or ''), tid) for a, tid in van)
+
+
 def javni_url(ev, javni_popis):
     """URL javne stranice eventa (javni ID nije admin ID): isti start i iste ekipe u javnom API-ju, inače ''."""
     t = ev['tekme'][0]
@@ -393,6 +401,8 @@ def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
     ap.add_argument('--godina', type=int, help='samo za .docx (u njemu nema godine); zadano tekuća, oko Nove godine iduća')
     ap.add_argument('--kamera', help='broj kamere iz postavki (zadano unos.kamera)')
     ap.add_argument('--najvise', type=int, help='stvori najviše N novih evenata u ovom runu (prva proba: 1); ostali idući put')
+    ap.add_argument('--popis-ekipa', action='store_true',
+                    help='samo čitanje: ekipe iz Pixellota kojih nema u našem popisu (za dopunu popisa kad raspored ima novu ekipu)')
     ap.add_argument('--upisi', action='store_true',
                     help='apply: kad svi eventi imaju ID, spoji robot/raspored.json i robot/robot.json (inače ostaju samo prijedlozi u dnevniku)')
     a = ap.parse_args(argv)
@@ -401,6 +411,17 @@ def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
     u, dob = cfg['unos'], cfg['dobermann']
     primjer = not a.raspored
     L = [f'# unos ({px.mode})', '']
+    if a.popis_ekipa:
+        try:
+            px.login()
+            nase = ucitaj_ekipe(postavke.put(u['ekipe_csv']))
+            van = ekipe_izvan_popisa(px, nase)
+        except (OSError, RuntimeError, KeyError) as x:
+            dn.izvjestaj(L + [f'GREŠKA: popis ekipa nije dohvaćen: {x}'])
+            return 1
+        dn.izvjestaj(L + [f'## Ekipe u Pixellotu kojih nema u popisu {u["ekipe_csv"]}: {len(van)} (u popisu ih je {len(nase)})', '']
+                     + _tablica(['ime', 'kratko ime', 'id'], van) + ['', 'Samo čitanje, ništa nije poslano.'])
+        return 0
     if primjer and px.mode == 'apply':
         dn.izvjestaj(L + ['ODBIJENO: apply bez --raspored. Bez rasporeda robot radi samo dry prolaz na primjeru. Ništa nije stvoreno.'])
         return 1
