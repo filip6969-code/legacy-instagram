@@ -3,8 +3,9 @@
 Apply ima dvije brave:
   1. --mode apply mora biti izričito naveden (zadano je dry),
   2. robot mora biti u postavke.json "apply_dozvoljen" (Filipovo "da" po robotu = jedan commit).
+Treća, za dry jobove u Actions: uz okolinu LEGACY_SAMO_DRY=1 apply se odbija što god pisalo u argumentima.
 """
-import argparse, importlib, sys, traceback
+import argparse, importlib, os, sys, traceback
 
 from . import dnevnik, postavke
 from .pixellot import Pixellot
@@ -32,10 +33,18 @@ def pokreni_robota(ime, mode, argv, cfg):
 
 def main(argv=None):
     dnevnik.utf8_ispis()
-    ap = argparse.ArgumentParser(prog='python -m legacy_auto', description='Legacy Sports automatizacija. Dry je zadano.')
-    ap.add_argument('robot', choices=[*ROBOTI, 'sve', 'popis'])
+    ap = argparse.ArgumentParser(prog='python -m legacy_auto', description='Legacy Sports automatizacija. Dry je zadano.',
+                                 epilog='Opcije pojedinog robota: python -m legacy_auto <robot> --help', add_help=False,
+                                 allow_abbrev=False)
+    ap.add_argument('robot', nargs='?', choices=[*ROBOTI, 'sve', 'popis'])
     ap.add_argument('--mode', default='dry', choices=['dry', 'apply'])
+    ap.add_argument('-h', '--help', action='store_true')
     args, ostalo = ap.parse_known_args(argv)
+    if args.robot in ROBOTI and args.help:
+        ostalo.append('--help')   # pomoć robota, ne glavnog ulaza
+    elif args.help or not args.robot:
+        ap.print_help()
+        return 0 if args.help else 2
     cfg = postavke.ucitaj()
 
     if args.robot == 'popis':
@@ -56,6 +65,8 @@ def main(argv=None):
                 pali.append(ime)
         print('\nPALI: ' + (', '.join(pali) or 'nijedan'), flush=True)
         return 1 if pali else 0
+    if args.mode == 'apply' and os.environ.get('LEGACY_SAMO_DRY') == '1':   # dry job u Actions: apply ne prolazi ni kroz dodatne argumente
+        sys.exit('Ovo okruženje radi samo dry (LEGACY_SAMO_DRY=1).')
     if args.mode == 'apply' and args.robot not in cfg['apply_dozvoljen']:
         sys.exit(f'Apply za "{args.robot}" nije uključen (postavke.json, apply_dozvoljen). Radi samo dry dok Filip ne kaže "da".')
     return pokreni_robota(args.robot, args.mode, ostalo, cfg)

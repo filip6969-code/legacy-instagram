@@ -1,4 +1,4 @@
-import json, os, tempfile, unittest
+import json, os, tempfile, unittest, unittest.mock
 
 from legacy_auto import __main__ as ulaz, postavke
 from legacy_auto.pixellot import DryBlokada, podskup, thumb_sjeo
@@ -9,7 +9,10 @@ E = 'a' * 24
 
 def redovi(out, ime='test.jsonl'):
     p = os.path.join(out, ime)
-    return [json.loads(l) for l in open(p, encoding='utf-8')] if os.path.exists(p) else []
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding='utf-8') as f:
+        return [json.loads(l) for l in f]
 
 
 class Jezgra(unittest.TestCase):
@@ -49,7 +52,8 @@ class Jezgra(unittest.TestCase):
         self.assertEqual(L[0]['staro']['gameInfo']['team1Id'], '1')
         self.assertEqual(self.api.eventi[E]['gameInfo'], {'team1Id': '9', 'team2Id': '8', 'team1': 'A'})
         dn.zatvori()
-        self.assertIn('ekipe', open(os.path.join(self.out, 'LOG_IZMJENA_redovi.md'), encoding='utf-8').read())
+        with open(os.path.join(self.out, 'LOG_IZMJENA_redovi.md'), encoding='utf-8') as f:
+            self.assertIn('ekipe', f.read())
 
     def test_nije_sjelo(self):
         self.api.ne_sjeda = True
@@ -83,7 +87,8 @@ class Jezgra(unittest.TestCase):
     def test_upload_i_thumb_provjera(self):
         px, _ = klijent('apply', self.api, self.out)
         p = os.path.join(self.out, 's.jpg')
-        open(p, 'wb').write(b'jpg')
+        with open(p, 'wb') as f:
+            f.write(b'jpg')
         key = px.upload_jpg(p)
         r = px.promijeni(E, {'thumbnails': {'hd': key}}, 'thumbnail', provjera=thumb_sjeo)
         self.assertTrue(r['ok'])
@@ -116,9 +121,30 @@ class Ulaz(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 ulaz.main([robot, '--mode', 'apply'])
 
+    def test_samo_dry_okolina_odbija_apply_i_kad_je_robot_dozvoljen(self):
+        cfg = dict(postavke.ucitaj(), apply_dozvoljen=list(ulaz.ROBOTI))
+        with unittest.mock.patch.object(ulaz.postavke, 'ucitaj', lambda: cfg),                 unittest.mock.patch.object(ulaz, 'pokreni_robota', side_effect=AssertionError('robot se ne smije pokrenuti')),                 unittest.mock.patch.dict(os.environ, LEGACY_SAMO_DRY='1'):
+            for argv in (['cuvar', '--mode', 'apply'], ['cuvar', '--mode', 'dry', '--mode', 'apply'], ['cuvar', '--mode=apply']):
+                with self.assertRaises(SystemExit) as x:
+                    ulaz.main(argv)
+                self.assertIn('samo dry', str(x.exception.code))
+
     def test_sve_samo_dry(self):
         with self.assertRaises(SystemExit):
             ulaz.main(['sve', '--mode', 'apply'])
+
+    def test_pomoc_robota_ne_pojede_glavni_ulaz(self):
+        import contextlib, io
+        for robot in ('sakrij_testove', 'thumbs', 'unos', 'fix_vods', 'cijeli_prijenosi', 'ekipe_live', 'cuvar', 'stories'):
+            izlaz = io.StringIO()
+            with contextlib.redirect_stdout(izlaz), self.assertRaises(SystemExit) as x, tempfile.TemporaryDirectory() as tmp,                     unittest.mock.patch.dict(os.environ, LEGACY_OUT=tmp):
+                ulaz.main([robot, '--help'])
+            self.assertEqual(x.exception.code, 0)
+            self.assertNotIn('{sakrij_testove,', izlaz.getvalue(), robot)   # to je pomoć glavnog ulaza
+        izlaz = io.StringIO()
+        with contextlib.redirect_stdout(izlaz):
+            self.assertEqual(ulaz.main(['--help']), 0)
+        self.assertIn('<robot> --help', izlaz.getvalue())
 
     def test_svaki_robot_iz_postavki_postoji(self):
         cfg = postavke.ucitaj()
