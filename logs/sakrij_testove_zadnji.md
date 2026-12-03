@@ -1,42 +1,14 @@
-## sakrij_testove: APPLY
+## sakrij_testove: DRY
 
-- Vrijeme: 2026-12-03 00:32 UTC, limit 23
+- Vrijeme: 2026-12-03 00:35 UTC, limit 20
 - Pregledano evenata: 5415 (vod: 4775, deleted: 328, moving-to-vod: 312)
-- Već isTest: true: 755
+- Već isTest: true: 778
 - SAKRIJ: 0, SUMNJIVO: 278, ZADRZI: 3
-- NAPOMENA: nalog preko pusha: apply, limit 23, 23 ID-eva, i statusi: moving-to-vod, i testovi u pravoj kategoriji, vrijedi do 2026-12-03T00:52:11Z
+- DRY: ništa nije poslano u Pixellot.
 
 ### SAKRIJ (0)
 
 Nema.
-
-### PO NALOGU: jednokratne iznimke (zaglavljeni u moving-to-vod, testovi u pravoj kategoriji) (23)
-
-| admin ID | naziv | status | kraj (Zagreb) | kamera | kategorije | trajanje | napomena | PATCH | provjera |
-|---|---|---|---|---|---|---|---|---|---|
-| 6afad2a0e4b22370e010c2d8 | NK TRNJE vs TEST | moving-to-vod | 16.11.2026. 11:53 | 699618f5355ad2f4d4128fd7 / LEM76-4025-B13590 / US | NK TRNJE > NK TRNJE MLAĐI PIONIRI 1 > NK TRNJE STARIJI PIONIRI 1 > NK TRNJE KADETI 1 > NK TRNJE KADETI 2 > NK TRNJE JUNIORI 1 > NK TRNJE JUNIORI 2 | 50 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 6acdf93f0705d067046bf955 | Test | moving-to-vod | 13.10.2026. 11:29 | 6995e77c12f4fdeb231b95c2 / LEM76-4025-B13567 / Croatia | "PRVI KORACI" > 2018. | 2 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 6acdf0f054456ad8a569ca09 | test | moving-to-vod | 13.10.2026. 11:00 | 6995e77c12f4fdeb231b95c2 / LEM76-4025-B13567 / Croatia | "PRVI KORACI" > 2013. > 2014. > 2015. > 2016. > 2017. | 5 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 6a9bdd82af5b4a536099c63b | Test | moving-to-vod | 05.09.2026. 11:36 | 6995e77c12f4fdeb231b95c2 / LEM76-4025-B13567 / Medulin, Croatia | DALMATINKO CUP > DALMATINKO CUP U-10 (2016) | 19 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 6a7ccdbe86ce8866014de4f0 | test1vs test! | moving-to-vod | 12.08.2026. 21:50 | 699617d1d775b123508834cb / LEM76-4025-B13577 / Croatia | 2. NL KADETI I JUNIORI > NK  ZAGREB > NK  ZAGREB CITY | 2 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 6a7ccce086ce8866014de1bd | test1vs test! | moving-to-vod | 12.08.2026. 21:46 | 6995e999f02c0af735c6f6ae / LEM76-4025-B13574 / Croatia | 2. NL KADETI I JUNIORI > NK  KARLOVAC 1919 > NK  POMORAC > NK PRIMORAC > NK  SAMOBOR > NK  ZAGORA | 1 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 6a7ccc7946b1567be00fd8ba | TEST | moving-to-vod | 12.08.2026. 21:44 | 6994ab5e894463c5c3b4eab2 / LEM76-4025-B13564 / Zagreb, Croatia | 2. NL KADETI I JUNIORI > HNK  ZADAR > NK  ADRIATIC > NK  HALUBJAN > NK HRVATSKI  DRAGOVOLJAC > NK  INKER | 1 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 6a7cca71254fed040a0ca02d | TEST | moving-to-vod | 12.08.2026. 21:36 | 6994ab5e894463c5c3b4eab2 / LEM76-4025-B13564 / Zagreb, Croatia | 2. NL KADETI I JUNIORI > HNK  ORIJENT | 2 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 6a7cc92c254fed040a0c9c9e | test | moving-to-vod | 12.08.2026. 21:29 | 6995e9c019dda354734df183 / LEM76-4025-B13575 / Croatia | 2. NL KADETI I JUNIORI > GNK ŠIBENIK | 1 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 6a7cb684f4a867acbdd81397 | TEST | moving-to-vod | 12.08.2026. 20:12 | 6995e999f02c0af735c6f6ae / LEM76-4025-B13574 / Zagreb, Croatia | 2. NL KADETI I JUNIORI > KADETI I JUNIORI 26/27 | 1 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 6a0f5a8fd140ed2a288ce9d1 | test | moving-to-vod | 21.05.2026. 21:21 | 699618e0075d4808f64a07f1 / LEM76-4025-B13588 / 88240 Posušje, Bosnia and Herzegovina | HŠK POSUŠJE > HŠK POSUŠJE SENIORI | 1 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69f25e53a321b3d28f561f27 | test vs test | moving-to-vod | 29.04.2026. 21:41 | 6995e77c12f4fdeb231b95c2 / LEM76-4025-B13567 / Medulin, Croatia | DALMATINKO CUP > DALMATINKO CUP U-13 (2013) > DALMATINKO CUP U-14 (2012) > DALMATINKO CUP U-15 (2011) > DALMATINKO CUP U-16 (2010) | 1 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69f25dfcd59e04742ebbe465 | TEST | moving-to-vod | 29.04.2026. 21:39 | 6995e77c12f4fdeb231b95c2 / LEM76-4025-B13567 / Medulin, Croatia | DALMATINKO CUP > DALMATINKO CUP U-8 (2018) > DALMATINKO CUP U-9 (2017) > DALMATINKO CUP U-10 (2016) > DALMATINKO CUP U-11 (2015) > DALMATINKO CUP U-12 (2014) | 1 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69f25795593f9ceaf5727e72 | test1vs test! | moving-to-vod | 29.04.2026. 21:14 | 6995e77c12f4fdeb231b95c2 / LEM76-4025-B13567 / Medulin, Croatia | DALMATINKO CUP > DALMATINKO CUP U-8 (2018) | 2 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69dfbd699300a54fb36d32cf | test1vs test! | moving-to-vod | 15.04.2026. 18:33 | 6996181095b80c1c615307f4 / LEM76-4025-B13580 / Dubrovnik, Croatia | GOŠK DUBROVNIK > GOŠK SENIORI | 1 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69dfbd2a9300a54fb36d315e | test1vs test! | moving-to-vod | 15.04.2026. 18:32 | 6996181095b80c1c615307f4 / LEM76-4025-B13580 / Dubrovnik, Croatia | GOŠK DUBROVNIK > GOŠK JUNIORI 1 | 1 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69dfbc480c01ddaa2e2252dd | test1vs test! | moving-to-vod | 15.04.2026. 18:30 | 699617e4a2939931398c0dcb / LEM76-4025-B13578 / Dubrovnik, Croatia | GOŠK DUBROVNIK > GOŠK KADETI 1 | 3 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69ded1879300a54fb3680722 | mario test | moving-to-vod | 15.04.2026. 03:31 | 6995e81cac3a683d27b815f4 / LEM76-4025-B13570 / Umag, Croatia | UMAG TROPHY > Umag Trophy U13 > Umag Trophy U14 | 1 h 45 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69d7b3cff750c499098574b7 | test1vs test! | moving-to-vod | 09.04.2026. 16:17 | 6995e999f02c0af735c6f6ae / LEM76-4025-B13574 / Zagreb, Croatia | NK ĆIRO ACADEMY > ĆIRO ACADEMY LIMAČI 2015 B | 2 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69d7b39ae3d831f95b2541d7 | test1vs test! | moving-to-vod | 09.04.2026. 16:14 | 6995e999f02c0af735c6f6ae / LEM76-4025-B13574 / Zagreb, Croatia | NK ĆIRO ACADEMY > ĆIRO ACADEMY LIMAČI 2015 A | 2 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69b11a2d5284cd813100a214 | NK MAKSIMIR TEST | moving-to-vod | 11.03.2026. 08:34 | 6994ab5e894463c5c3b4eab2 / LEM76-4025-B13564 / Zagreb, Croatia | Test > test1 | 1 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69b114ab22ba3f12e96202be | TEST_REPLAY | moving-to-vod | 11.03.2026. 08:34 | 6996185ff02c0af735c6f79b / LEM76-4025-B13583 / Croatia | Test > test1 | 24 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
-| 69b0de676a2903bdc228596c | TEST | moving-to-vod | 11.03.2026. 04:17 | 6996185ff02c0af735c6f79b / LEM76-4025-B13583 / Croatia | UMAG TROPHY > Umag Trophy U10 | 1 min | test u nazivu, ali u pravoj kategoriji, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
 
 ### SUMNJIVO (robot ne dira) (278)
 
@@ -355,37 +327,7 @@ Config: kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip 
 
 ### Redovi za LOG_IZMJENA.md
 
-```
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): NK TRNJE vs TEST (6afad2a0e4b22370e010c2d8). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): Test (6acdf93f0705d067046bf955). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test (6acdf0f054456ad8a569ca09). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): Test (6a9bdd82af5b4a536099c63b). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test1vs test! (6a7ccdbe86ce8866014de4f0). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test1vs test! (6a7ccce086ce8866014de1bd). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): TEST (6a7ccc7946b1567be00fd8ba). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): TEST (6a7cca71254fed040a0ca02d). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test (6a7cc92c254fed040a0c9c9e). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): TEST (6a7cb684f4a867acbdd81397). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test (6a0f5a8fd140ed2a288ce9d1). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test vs test (69f25e53a321b3d28f561f27). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): TEST (69f25dfcd59e04742ebbe465). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test1vs test! (69f25795593f9ceaf5727e72). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test1vs test! (69dfbd699300a54fb36d32cf). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test1vs test! (69dfbd2a9300a54fb36d315e). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test1vs test! (69dfbc480c01ddaa2e2252dd). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): mario test (69ded1879300a54fb3680722). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test1vs test! (69d7b3cff750c499098574b7). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): test1vs test! (69d7b39ae3d831f95b2541d7). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): NK MAKSIMIR TEST (69b11a2d5284cd813100a214). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): TEST_REPLAY (69b114ab22ba3f12e96202be). Vraćanje: isTest false.
-- 2026-12-03 00:33 UTC: sakriven test (isTest false -> true): TEST (69b0de676a2903bdc228596c). Vraćanje: isTest false.
-```
-
-### Javni popis nakon skrivanja
-
-Prije skrivanja u javnom popisu: 23 od 23.
-Nakon skrivanja: nijedan od 23 nije u javnom popisu (upcoming, live, ended, archived).
-Poklapanje: admin ID u zapisu ili isti naslov i start. Javni popis nema admin ID kao polje.
+Nema (ništa nije sakriveno).
 
 ### Javno vidljivi s "test" u naslovu (5)
 
