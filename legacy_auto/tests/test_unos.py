@@ -1,4 +1,5 @@
 import contextlib, copy, datetime as dt, html, io, json, os, tempfile, unittest, zipfile
+from unittest import mock
 
 from legacy_auto import dnevnik, postavke
 from legacy_auto.pixellot import Pixellot
@@ -362,11 +363,103 @@ class GlavniTok(unittest.TestCase):
             self.assertIn('APPLY ODBIJEN', self.fajl('unos_zadnji.md'))
         self.assertEqual(self.run_('dry', ['--raspored', self.raspored], LazniApi(self.postojeci('13:00', '14:00'), ekipe=self.ekipe)), 1)
 
-    def test_duplikat_zaustavi_apply(self):
-        api = LazniApi(self.postojeci('07:55', '13:25'), ekipe=self.ekipe)
+    def test_duplikat_s_drugim_krajem_zaustavi_apply(self):
+        api = LazniApi(self.postojeci('07:55', '13:00'), ekipe=self.ekipe)
         self.assertEqual(self.run_('apply', ['--raspored', self.raspored], api), 1)
         self.assertEqual(api.pisanja(), [])
         self.assertIn('duplikat', self.fajl('unos_zadnji.md'))
+
+    def test_vec_unesen_event_se_ne_stvara_ponovno(self):
+        api = LazniApi(self.postojeci('07:55', '13:25'), ekipe=self.ekipe)
+        self.assertEqual(self.run_('apply', ['--raspored', self.raspored], api), 0)
+        posts = api.pisanja()
+        self.assertEqual([p[2]['startDateTime'] for p in posts], [U._iso(self.utc('13:30'), '.000')])  # samo drugi
+        ids = [e['id'] for e in self.fajl('unos_robot.json')['events']]
+        self.assertEqual(ids[0], 'e' * 24)
+        self.assertTrue(ids[1] and ids[1] != ids[0])
+        self.assertIn('već unesen, ne stvara se ponovno', self.fajl('unos_zadnji.md'))
+        self.assertIn('APPLY: stvoreno 1 evenata. Već uneseno ranije', self.fajl('unos_zadnji.md'))
+        self.assertIn('Apply bi stvorio 1 evenata', (self.run_('dry', ['--raspored', self.raspored],
+                                                                LazniApi(self.postojeci('07:55', '13:25'), ekipe=self.ekipe)), self.fajl('unos_zadnji.md'))[1])
+
+    def test_vec_unesen_event_smije_biti_u_tijeku(self):
+        p = self.csv(['09:10'], 'danas.csv')  # event 08:50 do 10:05, a "sada" je 09:00 tog dana
+        with mock.patch.object(dnevnik, 'sada', return_value=self.utc('09:00')):
+            self.assertEqual(self.run_('apply', ['--raspored', p], LazniApi(self.postojeci('08:50', '10:05', status='live'), ekipe=self.ekipe)), 0)
+            self.assertEqual(self.api.pisanja(), [])
+            self.assertEqual(self.fajl('unos_robot.json')['events'][0]['id'], 'e' * 24)
+            self.assertEqual(self.run_('apply', ['--raspored', p]), 1)  # bez postojećeg: event u prošlosti, ne stvara se
+            self.assertEqual(self.api.pisanja(), [])
+            self.assertIn('event počinje u prošlosti', self.fajl('unos_zadnji.md'))
+
+    def test_najvise_stvori_samo_prvih_n_i_ne_upisuje(self):
+        self.zivo()
+        self.assertEqual(self.run_('apply', ['--raspored', self.raspored, '--najvise', '1', '--upisi']), 0)
+        self.assertEqual(len(self.api.pisanja()), 1)
+        ids = [e['id'] for e in self.fajl('unos_robot.json')['events']]
+        self.assertEqual((bool(ids[0]), ids[1]), (True, None))
+        self.assertIn('još 1 evenata čeka idući run', self.fajl('unos_zadnji.md'))
+        self.assertIn('NIJE UPISANO', self.fajl('unos_zadnji.md'))
+        self.assertEqual(self.fajl('zivo_robot.json'), self.stari_robot)
+        # idući run s istim rasporedom: prvi se prepozna, stvori se samo drugi, i tek tada se upisuje
+        self.assertEqual(self.run_('apply', ['--raspored', self.raspored, '--upisi'], self.api), 0)
+        self.assertEqual(len(self.api.pisanja()), 2)
+        self.assertEqual([e['id'] for e in self.fajl('zivo_robot.json')['events']][1:], [ids[0], self.fajl('unos_robot.json')['events'][1]['id']])
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            self.run_('dry', ['--raspored', self.raspored, '--najvise', '0'])
+
+    def zivo(self, kraj_starog='2026-11-28T12:25:00Z', delay=10):
+        """Živi fajlovi robota u privremenoj mapi: jedan stari event i jedna stara tekma (prošli vikend)."""
+        self.stari_robot = {'events': [{'id': 's' * 24, 'start': '2026-11-28T06:55:00Z', 'end': kraj_starog}], 'offset_min': 7, 'delay_min': delay}
+        self.stari_raspored = [{'start': '2026-11-28T07:15:00Z', 'group': '2019 B2', 'home': 'ŽNK DINAMO', 'away': 'NK ZELENGAJ B',
+                                'homeId': ID['ŽNK DINAMO'], 'awayId': ID['NK ZELENGAJ B'], 'oldEventId': None}]
+        self.cfg['ekipe_live'].update(robot_json=os.path.join(self.out, 'zivo_robot.json'), raspored_json=os.path.join(self.out, 'zivo_raspored.json'))
+        for ime, podaci in (('zivo_robot.json', self.stari_robot), ('zivo_raspored.json', self.stari_raspored)):
+            with open(os.path.join(self.out, ime), 'w', encoding='utf-8') as f:
+                json.dump(podaci, f)
+
+    def test_upisi_spaja_zive_fajlove(self):
+        self.zivo()
+        self.assertEqual(self.run_('apply', ['--raspored', self.raspored, '--upisi']), 0)
+        rob, ras = self.fajl('zivo_robot.json'), self.fajl('zivo_raspored.json')
+        self.assertEqual([e['id'] for e in rob['events']], ['s' * 24] + [e['id'] for e in self.fajl('unos_robot.json')['events']])
+        self.assertTrue(all(e['id'] for e in rob['events']))
+        self.assertEqual((rob['offset_min'], rob['delay_min']), (7, 0))  # stari event je završio: kašnjenje se vraća na 0
+        self.assertEqual(len(ras), 13)
+        self.assertEqual(ras[0], self.stari_raspored[0])
+        self.assertEqual(ras[1:], self.fajl('unos_raspored.json'))
+        self.assertIn('UPISANO: robot/raspored.json i robot/robot.json', self.fajl('unos_zadnji.md'))
+        # isti raspored još jednom (ispravak): dan se zamijeni, ne udvostruči, i ništa se ne stvara ponovno
+        prije = len(self.api.pisanja())
+        self.assertEqual(self.run_('apply', ['--raspored', self.csv(svakih35('08:15', 11), 'kraci.csv'), '--upisi'], self.api), 1)  # kraj drugog eventa se promijenio
+        self.assertEqual(len(self.api.pisanja()), prije)
+        self.assertEqual(self.fajl('zivo_raspored.json'), ras)
+        self.assertEqual(self.run_('apply', ['--raspored', self.raspored, '--upisi'], self.api), 0)
+        self.assertEqual(len(self.api.pisanja()), prije)
+        self.assertEqual((self.fajl('zivo_robot.json'), self.fajl('zivo_raspored.json')), (rob, ras))
+
+    def test_upisi_cuva_kasnjenje_dok_stari_event_traje(self):
+        self.zivo(kraj_starog=U._iso(dnevnik.sada() + dt.timedelta(hours=1)))
+        self.assertEqual(self.run_('apply', ['--raspored', self.raspored, '--upisi']), 0)
+        self.assertEqual(self.fajl('zivo_robot.json')['delay_min'], 10)
+
+    def test_upisi_ne_pise_u_dry_ni_uz_greske_ni_bez_zastavice(self):
+        self.zivo()
+        for mode, argv in (('dry', ['--raspored', self.raspored, '--upisi']), ('apply', ['--raspored', self.raspored]),
+                           ('apply', ['--raspored', self.csv(['08:15'], 'los.csv', domaci='BARCELONA'), '--upisi'])):
+            self.run_(mode, argv)
+            self.assertEqual((self.fajl('zivo_robot.json'), self.fajl('zivo_raspored.json')), (self.stari_robot, self.stari_raspored))
+        self.assertEqual(self.run_('apply', ['--raspored', self.raspored, '--upisi'], PadaDrugiPost(ekipe=self.ekipe)), 1)
+        self.assertEqual(self.fajl('zivo_robot.json'), self.stari_robot)  # drugi POST pao: nema svih ID-eva
+
+    def test_godina_iz_docxa_oko_nove_godine(self):
+        p = os.path.join(self.out, 'r.docx')
+        docx(p, 'SUBOTA 9.1.', [['SATI', 'GOD', 'UTAKMICA'], ['08:15', '19B2', 'ŽNK DINAMO – ZELENGAJ B'], ['08:50', '', '']])
+        g = lambda danas, godina=None: U.citaj_s_godinom(p, godina, danas)[0]['datum'].year
+        self.assertEqual(g(dt.date(2026, 12, 28)), 2027)   # siječanj poslan u prosincu
+        self.assertEqual(g(dt.date(2027, 1, 5)), 2027)
+        self.assertEqual(g(dt.date(2027, 1, 20)), 2027)    # 11 dana nakon: i dalje ista godina (greška "u prošlosti" je glasna)
+        self.assertEqual(g(dt.date(2026, 12, 28), 2026), 2026)  # zadana godina se poštuje
 
     def test_druga_kamera_i_zavrseni_ne_smetaju_blizu_je_upozorenje(self):
         ev = dict(self.postojeci('13:00', '14:00', system='druga'))

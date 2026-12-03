@@ -1,11 +1,13 @@
 """Unos: dugi live eventi iz Tonijevog rasporeda (Zimska liga Dobermann), s provjerom PRIJE unosa.
 
-  python -m legacy_auto unos --raspored <fajl.csv|.txt|.docx> [--godina 2026] [--kamera 82] [--mode apply]
+  python -m legacy_auto unos --raspored <fajl.csv|.txt|.docx> [--godina 2026] [--kamera 82] [--najvise N] [--upisi] [--mode apply]
 
 Raspored -> tekme (UTC, skupina, ekipe, ID-evi) -> provjera po retku -> plan dugih evenata -> provjera u Pixellotu
 (samo GET) -> tek u apply i bez ijedne GREŠKE px.stvori_event. Bez --raspored radi dry prolaz na primjeru 28./29.11.
-Izlaz ide samo u dnevnik: unos_raspored.json, unos_robot.json, unos_live.json, unos_plan.json, unos_zadnji.md.
-Žive fajlove robot/raspored.json, robot/robot.json i docs/raspored/live.json robot ne dira, njih prenosi Filip.
+Event koji na kameri već postoji s istim startom i krajem se ne stvara ponovno, uzima se njegov ID (ponovljeni run je bezopasan).
+Izlaz u dnevnik: unos_raspored.json, unos_robot.json, unos_live.json, unos_plan.json, unos_zadnji.md.
+Uz --upisi (samo apply, i samo kad SVI planirani eventi imaju ID) robot sam spoji robot/raspored.json i robot/robot.json:
+dani iz novog rasporeda se zamijene, ostali ostaju. docs/raspored/live.json (javna stranica) robot ne dira.
 """
 import argparse, csv, datetime as dt, html, json, os, re, unicodedata, zipfile, zoneinfo
 
@@ -315,8 +317,10 @@ def provjeri_online(px, tekme, eventi, system_id, razmak):
         s0, e0 = (dt.datetime.fromisoformat(a[k].replace('Z', '+00:00')) for k in ('startDateTime', 'endDateTime'))
         opis = f'{e["id"]} "{a.get("name")}" ({a.get("status")}, {_hm(s0)} do {_hm(e0)})'
         for ev in eventi:
-            if s0 == ev['start']:
-                ev['greske'].append(f'duplikat: na kameri već postoji event s istim startom, {opis}; ne stvarati ponovno')
+            if s0 == ev['start'] and e0 == ev['end']:
+                ev['id'], ev['postoji'] = e['id'], True  # isti termin na istoj kameri: već unesen, uzima se njegov ID
+            elif s0 == ev['start']:
+                ev['greske'].append(f'duplikat: na kameri već postoji event s istim startom, a drugim krajem, {opis}; ne stvarati ponovno')
             elif s0 < ev['end'] and ev['start'] < e0:
                 ev['greske'].append(f'preklapa se s postojećim eventom na kameri (Pixellot bi vratio 409): {opis}')
             elif s0 < ev['end'] + razmak and ev['start'] - razmak < e0:
@@ -328,6 +332,47 @@ def javni_url(ev, javni_popis):
     t = ev['tekme'][0]
     isti = [e for e in javni_popis if javni.start(e) == ev['start'] and javni.ekipe(e) == (t['domaci'], t['gosti'])]
     return EVENT_URL.format(isti[0]['_id']) if len(isti) == 1 else ''
+
+
+# ---------- živi fajlovi robota za ekipe ----------
+def _dan_iso(iso):
+    return _dan(dt.datetime.fromisoformat(iso.replace('Z', '+00:00')))
+
+
+def spoji_zivo(stari_raspored, stari_robot, novi_raspored, novi_eventi, sada):
+    """(raspored, robot) za robot/raspored.json i robot/robot.json. Dani iz novog rasporeda se zamijene u cijelosti,
+    svi ostali ostaju: stari robot gleda samo današnje tekme, a fix_vods i provjera skupina trebaju prošla kola.
+    delay_min (workflow "kasnimo") ostaje samo dok neki zadržani event još nije završio, inače se vraća na 0."""
+    dani = {_dan_iso(m['start']) for m in novi_raspored}
+    raspored = sorted([m for m in stari_raspored if _dan_iso(m['start']) not in dani] + novi_raspored, key=lambda m: m['start'])
+    ostaju = [e for e in stari_robot.get('events', []) if _dan_iso(e['start']) not in dani]
+    u_tijeku = any(dt.datetime.fromisoformat(e['end'].replace('Z', '+00:00')) > sada for e in ostaju)
+    robot = dict(stari_robot, events=sorted(ostaju + novi_eventi, key=lambda e: e['start']),
+                 offset_min=stari_robot.get('offset_min', 5), delay_min=stari_robot.get('delay_min', 0) if u_tijeku else 0)
+    return raspored, robot
+
+
+def _citaj_json(put, zadano):
+    if not os.path.exists(put):
+        return zadano
+    with open(put, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def _pisi_json(put, podaci):
+    with open(put, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(podaci, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+
+
+def citaj_s_godinom(put, godina, danas):
+    """U Tonijevom Wordu nema godine. Bez --godina: tekuća, a ako bi svi datumi bili više od 30 dana u prošlosti, iduća
+    (raspored za siječanj poslan u prosincu)."""
+    redovi = citaj(put, godina or danas.year)
+    datumi = [r['datum'] for r in redovi if r.get('datum')]
+    if not godina and put.lower().endswith('.docx') and datumi and max(datumi) < danas - dt.timedelta(days=30):
+        redovi = citaj(put, danas.year + 1)
+    return redovi
 
 
 # ---------- glavni tok ----------
@@ -345,9 +390,14 @@ def _json(dn, ime, podaci):
 def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
     ap = argparse.ArgumentParser(prog='python -m legacy_auto unos')
     ap.add_argument('--raspored', help='Tonijev raspored: .csv, .txt ili .docx')
-    ap.add_argument('--godina', type=int, default=dnevnik.sada().astimezone(TZ).year, help='samo za .docx (u njemu nema godine)')
+    ap.add_argument('--godina', type=int, help='samo za .docx (u njemu nema godine); zadano tekuća, oko Nove godine iduća')
     ap.add_argument('--kamera', help='broj kamere iz postavki (zadano unos.kamera)')
+    ap.add_argument('--najvise', type=int, help='stvori najviše N novih evenata u ovom runu (prva proba: 1); ostali idući put')
+    ap.add_argument('--upisi', action='store_true',
+                    help='apply: kad svi eventi imaju ID, spoji robot/raspored.json i robot/robot.json (inače ostaju samo prijedlozi u dnevniku)')
     a = ap.parse_args(argv)
+    if a.najvise is not None and a.najvise < 1:
+        ap.error('--najvise mora biti 1 ili više')
     u, dob = cfg['unos'], cfg['dobermann']
     primjer = not a.raspored
     L = [f'# unos ({px.mode})', '']
@@ -363,7 +413,7 @@ def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
     try:
         if not system_id:
             raise ValueError(f'kamera {kamera} nema system_id u postavkama')
-        redovi = citaj(put, a.godina)
+        redovi = citaj_s_godinom(put, a.godina, dnevnik.sada().astimezone(TZ).date())
         if not redovi:
             raise ValueError('u rasporedu nema nijedne tekme')
         tekme = sredi(redovi, ucitaj_ekipe(postavke.put(u['ekipe_csv'])), dob['skupine'],
@@ -375,9 +425,7 @@ def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
         dn.izvjestaj(L + [f'GREŠKA: {x}. Ništa nije stvoreno.'])
         return 1
     for ev in eventi:
-        ev.update(id=None, url='', greske=[], upozorenja=[], body=tijelo(ev, dob, system_id))
-        if not primjer and ev['start'] <= dnevnik.sada():
-            ev['greske'].append('event počinje u prošlosti')
+        ev.update(id=None, postoji=False, url='', greske=[], upozorenja=[], body=tijelo(ev, dob, system_id))
 
     online = True
     try:
@@ -386,12 +434,16 @@ def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
         online = False
     if online:
         provjeri_online(px, dobre, eventi, system_id, _min(u, 'razmak_evenata_min', 5))
+    for ev in eventi:  # već uneseni event smije biti u tijeku (ponovljeni run na dan lige)
+        if not primjer and not ev['postoji'] and ev['start'] <= dnevnik.sada():
+            ev['greske'].append('event počinje u prošlosti')
 
     ima_gresaka = any(x['greske'] for x in tekme + eventi)
     smije = px.mode == 'apply' and online and not ima_gresaka
     pao = False
+    novi = [ev for ev in eventi if not ev['postoji']]
     if smije or px.mode != 'apply':
-        for ev in eventi:
+        for ev in novi[:a.najvise]:
             opis = f"unos: dugi live, {len(ev['tekme'])} tekmi, kamera {kamera}" + (' (BLOKIRANO greškama)' if ima_gresaka else '')
             ev['id'], s, d = px.stvori_event(ev['body'], opis)
             if smije:
@@ -408,10 +460,11 @@ def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
             for ev in eventi:
                 ev['url'] = javni_url(ev, popis)
 
-    _json(dn, 'unos_raspored.json', [dict(start=_iso(t['start']), group=t['skupina'], home=t['domaci'], away=t['gosti'],
-                                          homeId=t['homeId'], awayId=t['awayId'], oldEventId=t['stari_id']) for t in dobre])
-    _json(dn, 'unos_robot.json', {'events': [dict(id=ev['id'], start=_iso(ev['start']), end=_iso(ev['end'])) for ev in eventi],
-                                  'offset_min': 5, 'delay_min': 0})
+    novi_raspored = [dict(start=_iso(t['start']), group=t['skupina'], home=t['domaci'], away=t['gosti'],
+                          homeId=t['homeId'], awayId=t['awayId'], oldEventId=t['stari_id']) for t in dobre]
+    novi_eventi = [dict(id=ev['id'], start=_iso(ev['start']), end=_iso(ev['end'])) for ev in eventi]
+    _json(dn, 'unos_raspored.json', novi_raspored)
+    _json(dn, 'unos_robot.json', {'events': novi_eventi, 'offset_min': 5, 'delay_min': 0})
     _json(dn, 'unos_live.json', {'events': [dict(start=_iso(ev['start']), end=_iso(ev['end']), url=ev['url']) for ev in eventi]})
 
     broj = {s: sum(status(t) == s for t in tekme) for s in ('OK', 'UPOZORENJE', 'GREŠKA')}
@@ -426,20 +479,40 @@ def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
     L += _tablica(['dan', 'start', 'kraj', 'min', 'tekmi', 'naziv (prva tekma)', 'naplata', 'id', 'status', 'napomena'],
                   [[f"{DANI[_dan(ev['start']).weekday()]} {_dan(ev['start']):%d.%m.}", _hm(ev['start']), _hm(ev['end']),
                     int((ev['end'] - ev['start']).total_seconds() // 60), len(ev['tekme']), ev['body']['name'], ev['body']['commerceType'],
-                    ev['id'] or '', status(ev), '; '.join(ev['greske'] + ev['upozorenja'])] for ev in eventi])
+                    ev['id'] or '', status(ev), '; '.join((['već unesen, ne stvara se ponovno'] if ev['postoji'] else []) + ev['greske'] + ev['upozorenja'])] for ev in eventi])
     L += ['', 'Online provjera (ekipe postoje, preklapanje i duplikati na kameri): '
           + ('napravljena.' if online else 'online provjera nije rađena (nema logina).'), '']
-    stvoreno = sum(bool(ev['id']) for ev in eventi)
+    stvoreno = sum(bool(ev['id']) for ev in novi)
+    vec = len(eventi) - len(novi)
+    vec_txt = f' Već uneseno ranije (isti start i kraj na kameri): {vec}.' if vec else ''
+    svi = all(ev['id'] for ev in eventi)
     if px.mode != 'apply':
-        L.append('DRY: ništa nije poslano. ' + ('Ima GREŠAKA, apply bi bio odbijen.' if ima_gresaka else f'Apply bi stvorio {len(eventi)} evenata.'))
+        L.append('DRY: ništa nije poslano. ' + ('Ima GREŠAKA, apply bi bio odbijen.' if ima_gresaka
+                                                 else f'Apply bi stvorio {len(novi[:a.najvise])} evenata.') + vec_txt)
     elif not smije:
         L.append('APPLY ODBIJEN, ništa nije stvoreno: ' + ('ima GREŠAKA.' if ima_gresaka else 'online provjera nije rađena.'))
     elif pao:
-        L.append(f'APPLY STAO na grešci: stvoreno {stvoreno} od {len(eventi)} evenata. Stvoreni se NE brišu sami, ID-evi su u unos_robot.json.')
+        L.append(f'APPLY STAO na grešci: stvoreno {stvoreno} od {len(novi)} evenata. Stvoreni se NE brišu sami, ID-evi su u unos_robot.json.')
     else:
-        L.append(f'APPLY: stvoreno {stvoreno} evenata. ID-evi su u unos_robot.json'
+        L.append(f'APPLY: stvoreno {stvoreno} evenata.' + vec_txt + ' ID-evi su u unos_robot.json'
                  + ('.' if all(ev['url'] for ev in eventi) else ', a URL javne stranice u unos_live.json treba dopisati ručno (javni API ih još ne vidi).'))
-    L += ['', f'Izlaz u {dn.out}: unos_raspored.json, unos_robot.json, unos_live.json, unos_plan.json.',
-          'U robot/raspored.json, robot/robot.json i docs/raspored/live.json ih prenosi Filip, robot te fajlove ne dira.']
+        if not svi:
+            L.append(f'Zbog --najvise još {sum(not ev["id"] for ev in eventi)} evenata čeka idući run (isti raspored, bez --najvise).')
+
+    upisano = False
+    if a.upisi and smije and not pao and svi:
+        p_ras, p_rob = (postavke.put(cfg['ekipe_live'][k]) for k in ('raspored_json', 'robot_json'))
+        raspored, robot = spoji_zivo(_citaj_json(p_ras, []), _citaj_json(p_rob, {}), novi_raspored, novi_eventi, dnevnik.sada())
+        _pisi_json(p_ras, raspored)
+        _pisi_json(p_rob, robot)
+        upisano = True
+        dn.log_izmjena(f'unos: robot/raspored.json ({len(novi_raspored)} tekmi) i robot/robot.json ({len(novi_eventi)} evenata) upisani iz {os.path.basename(put)}')
+    L += ['', f'Izlaz u {dn.out}: unos_raspored.json, unos_robot.json, unos_live.json, unos_plan.json.']
+    if upisano:
+        L.append(f'UPISANO: robot/raspored.json i robot/robot.json (dani iz ovog rasporeda zamijenjeni, ostali ostali). docs/raspored/live.json nije diran.')
+    elif a.upisi:
+        L.append('NIJE UPISANO u robot/raspored.json ni robot/robot.json: ' + ('ovo je dry.' if px.mode != 'apply' else 'nemaju svi planirani eventi ID.'))
+    else:
+        L.append('robot/raspored.json i robot/robot.json nisu dirani (nema --upisi). docs/raspored/live.json robot ne dira nikad.')
     dn.izvjestaj(L)
     return 1 if ima_gresaka or pao or (px.mode == 'apply' and not smije) else 0

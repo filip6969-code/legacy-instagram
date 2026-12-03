@@ -116,8 +116,9 @@ class Jezgra(unittest.TestCase):
 
 class Ulaz(unittest.TestCase):
     def test_apply_je_zakljucan_dok_filip_ne_kaze_da(self):
-        self.assertEqual(postavke.ucitaj()['apply_dozvoljen'], [])
-        for robot in ulaz.ROBOTI:
+        dozvoljen = postavke.ucitaj()['apply_dozvoljen']
+        self.assertEqual(dozvoljen, ['unos'])  # Filipovo "da" 3.12.2026. samo za unos; svaki idući robot je svjesna izmjena i ovdje
+        for robot in [r for r in ulaz.ROBOTI if r not in dozvoljen]:
             with self.assertRaises(SystemExit):
                 ulaz.main([robot, '--mode', 'apply'])
 

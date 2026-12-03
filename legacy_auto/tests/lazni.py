@@ -60,7 +60,7 @@ class LazniApi:
         if method == 'POST' and m.group(1) == 'events' and eid is None:
             self._n += 1
             nid = f'{self._n:024x}'
-            d[nid] = copy.deepcopy(body)
+            d[nid] = dict(copy.deepcopy(body), status='upcoming')  # kao pravi Pixellot: novi event je upcoming
             return 201, {'data': {'id': nid, 'attributes': copy.deepcopy(body)}}
         if method == 'PATCH' and eid in d:
             if eid in self.patch_status:
