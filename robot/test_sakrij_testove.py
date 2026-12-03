@@ -214,8 +214,14 @@ class Nalog(unittest.TestCase):
         return S.procitaj_nalog(nalog, SADA)
 
     def test_dobar_nalog(self):
-        mode, limit, ids, i_statusi, i_prava, bez_praga, _ = self.n()
+        mode, limit, ids, i_statusi, i_prava, bez_praga, i_sumnjivo, _ = self.n()
+        self.assertIs(i_sumnjivo, False)
         self.assertEqual((mode, limit, ids, i_statusi, i_prava, bez_praga), ('apply', 10, {'a' * 24, 'b' * 24}, (), False, False))
+
+    def test_i_sumnjivo_samo_bool(self):
+        self.assertIs(self.n(i_sumnjivo=True)[6], True)
+        for krivo in ('true', 1, None, ['x']):
+            self.assertEqual(self.n(i_sumnjivo=krivo)[:7], ('dry', None, None, (), False, False, False), krivo)
 
     def test_bez_praga_samo_bool(self):
         self.assertIs(self.n(bez_praga=True)[5], True)
@@ -230,7 +236,8 @@ class Nalog(unittest.TestCase):
 
     def test_i_statusi_samo_moving_to_vod(self):
         self.assertEqual(self.n(i_statusi=['moving-to-vod'])[:4], ('apply', 10, {'a' * 24, 'b' * 24}, ('moving-to-vod',)))
-        for krivo in (['live'], ['upcoming'], ['initializing'], ['deleted'], ['moving-to-vod', 'live'], 'moving-to-vod', [None], {'a': 1}):
+        self.assertEqual(self.n(i_statusi=['deleted'])[3], ('deleted',))   # u adminu obrisan, a javno vidljiv
+        for krivo in (['live'], ['upcoming'], ['initializing'], ['moving-to-vod', 'live'], 'moving-to-vod', [None], {'a': 1}):
             self.assertEqual(self.n(i_statusi=krivo)[:4], ('dry', None, None, ()), krivo)
 
     def test_istekao(self):
@@ -265,9 +272,12 @@ class Ocijeni(unittest.TestCase):
         self.assertIsNone(k(ev('TEST Live', status='moving-to-vod')))   # klasificiraj se ne mijenja
 
     def test_ostali_statusi_nikad(self):
-        for st in ('live', 'upcoming', 'initializing', 'deleted'):
+        for st in ('live', 'upcoming', 'initializing'):
             self.assertIsNone(self.o(ev('TEST', status=st)), st)
             self.assertIsNone(self.o(ev('TEST', status=st), (st,)), st)   # i kad bi netko to upisao u nalog
+        self.assertIsNone(self.o(ev('TEST', status='deleted')))                       # deleted samo ako ga nalog izričito navede
+        self.assertEqual(self.o(ev('TEST', status='deleted'), ('deleted',)), 'SAKRIJ')
+        self.assertIn('admin status deleted', S.ocijeni(ev('TEST', status='deleted'), CFG, SADA, ('deleted',))[1])
 
     def test_zadrzi_i_dalje_ima_prednost(self):
         self.assertEqual(self.o(ev('test zadrži', status='moving-to-vod')), 'ZADRZI')
@@ -296,9 +306,26 @@ class Ocijeni(unittest.TestCase):
         self.assertEqual(p(ev('test zadrži', PRAVA, status='moving-to-vod'))[0], 'ZADRZI')
         self.assertIsNone(p(ev('TEST', PRAVA, status='moving-to-vod', is_test=True))[0])
         self.assertIsNone(p(ev('TEST', PRAVA, status='moving-to-vod', start='2026-12-02T12:05:00Z'))[0])   # mlađi od 24 h
-        for st in ('live', 'upcoming', 'initializing', 'deleted'):
+        for st in ('live', 'upcoming', 'initializing'):
             self.assertIsNone(p(ev('TEST', PRAVA, status=st), (st,))[0], st)
         self.assertEqual(k(ev('TEST u pravoj', PRAVA)), 'SUMNJIVO')                         # klasificiraj se ne mijenja
+
+    def test_i_sumnjivo_po_nalogu(self):
+        s = lambda e, st=self.MTV: S.ocijeni(e, CFG, SADA, st, False, True)
+        self.assertEqual(s(ev('LIMAČI 1', PRAVA, status='moving-to-vod', minuta=1))[0], 'SAKRIJ')       # kratki u pravoj kategoriji
+        self.assertIn('po nalogu', s(ev('LIMAČI 1', PRAVA, status='moving-to-vod', minuta=1))[1])
+        self.assertEqual(s(ev('PREKO TRNJA vs Other', status='moving-to-vod', minuta=20))[0], 'SAKRIJ')  # bez kategorije
+        self.assertEqual(s(ev('NK TRNJE', status='deleted', minuta=11), ('deleted',))[0], 'SAKRIJ')
+        self.assertEqual(s(ev('Trening', LEGACY_TEST + PRAVA), ())[0], 'SAKRIJ')
+        self.assertIsNone(s(ev('NK A vs NK B', PRAVA, status='moving-to-vod'))[0])     # obična utakmica nikad, ni s popisa
+        self.assertIsNone(s(ev('NK A vs NK B', PRAVA), ())[0])
+        self.assertIsNone(s(ev('LIMAČI 1', PRAVA, status='moving-to-vod', minuta=1), ())[0])   # bez i_statusi pravilo 4
+        self.assertIsNone(s(ev('LIMAČI 1', PRAVA, status='live', minuta=1), ('live',))[0])
+        self.assertEqual(s(ev('test zadrži', status='moving-to-vod', minuta=1))[0], 'ZADRZI')
+        self.assertIsNone(s(ev('X', status='moving-to-vod', minuta=1, is_test=True))[0])
+        self.assertIsNone(s(ev('X', status='moving-to-vod', minuta=1, start='2026-12-03T05:00:00Z'))[0])   # mlađi od 24 h
+        self.assertEqual(k(ev('LIMAČI 1', PRAVA, minuta=1)), 'SUMNJIVO')               # klasificiraj se ne mijenja
+        self.assertIsNone(S.ocijeni(ev('LIMAČI 1', PRAVA, status='moving-to-vod', minuta=1), CFG, SADA, self.MTV)[0])   # bez i_sumnjivo ne
 
     def test_bez_praga_po_nalogu(self):
         cfg0 = dict(CFG, sati_nakon_kraja=0)

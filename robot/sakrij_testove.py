@@ -24,7 +24,7 @@ LOG_PATH = os.path.join(ROOT, 'logs', 'sakrij_testove.jsonl')
 IZVJESTAJ_PATH = os.path.join(ROOT, 'logs', 'sakrij_testove_zadnji.md')  # izvještaj zadnjeg runa (prepisuje se)
 NALOG_PATH = os.path.join(HERE, 'sakrij_testove_nalog.json')  # jednokratni nalog za apply preko pusha, vidi procitaj_nalog
 NALOG_MAX_SATI = 2
-NALOG_STATUSI = {'moving-to-vod'}  # jedini status koji nalog smije dodati uz vod. Nikad upcoming, initializing, live, deleted.
+NALOG_STATUSI = {'moving-to-vod', 'deleted'}  # statusi koje nalog smije dodati uz vod (deleted: u adminu obrisan, a javno se vidi). Nikad upcoming, initializing, live.
 JAVNI_API = 'https://legacysports.watch.pixellot.tv/api/event/list'
 TZ = zoneinfo.ZoneInfo('Europe/Zagreb')
 UTC = dt.timezone.utc
@@ -173,24 +173,28 @@ def klasificiraj(event, cfg=None, sada=None):
     return klasificiraj_razlog(event, cfg, sada)[0]
 
 
-def ocijeni(event, cfg=None, sada=None, i_statusi=(), i_prava=False):
+def ocijeni(event, cfg=None, sada=None, i_statusi=(), i_prava=False, i_sumnjivo=False):
     """Kao klasificiraj_razlog, uz dvije jednokratne iznimke koje smije dati samo nalog (za ID-eve s popisa):
     - i_statusi: event u statusu iz NALOG_STATUSI gleda se kao da je vod (iznimka od pravila 4),
-    - i_prava: "test u nazivu, ali u pravoj kategoriji" postaje SAKRIJ (Filip je pregledao popis s kategorijama).
+    - i_prava: "test u nazivu, ali u pravoj kategoriji" postaje SAKRIJ (Filip je pregledao popis s kategorijama),
+    - i_sumnjivo: svaki SUMNJIVO s popisa postaje SAKRIJ (npr. kratki event s test ekipom; Filip potvrdio svaki ID).
     Sva ostala pravila ostaju: ZADRZI, već isTest, kraj stariji od praga, test u nazivu ili LEGACY TEST.
-    Ostalo sumnjivo (kratki, bez kategorije, LEGACY TEST uz pravu kategoriju) ne skriva se ni po nalogu."""
+    Bez i_sumnjivo ostalo sumnjivo (kratki, bez kategorije, LEGACY TEST uz pravu kategoriju) ne skriva se ni po nalogu.
+    Event koji pravila uopće ne vide kao test ni kao sumnjiv (obična utakmica) ne skriva se nikad."""
     a = atributi(event)
     status = a.get('status')
     po_statusu = status in i_statusi and status in NALOG_STATUSI
-    if not po_statusu and not i_prava:
+    if not po_statusu and not i_prava and not i_sumnjivo:
         return klasificiraj_razlog(event, cfg, sada)
     gledaj = {'id': event.get('id'), 'attributes': dict(a, status='vod')} if po_statusu else event
     oznaka, razlog = klasificiraj_razlog(gledaj, cfg, sada)
-    zaglavljen = f', zaglavljen u {status}' if po_statusu else ''
+    zaglavljen = (f', zaglavljen u {status}' if status == 'moving-to-vod' else f', admin status {status}') if po_statusu else ''
     if oznaka == 'SAKRIJ':
         return oznaka, (f'{razlog}{zaglavljen} (po nalogu)' if po_statusu else razlog)
     if oznaka == 'SUMNJIVO' and razlog == RAZLOG_PRAVA and i_prava:
         return 'SAKRIJ', f'{razlog}{zaglavljen} (po nalogu)'
+    if oznaka == 'SUMNJIVO' and i_sumnjivo:
+        return 'SAKRIJ', f'{razlog}{zaglavljen} (po nalogu, Filip potvrdio da je test)'
     if po_statusu:
         if oznaka is None and razlog:
             return None, razlog
@@ -200,7 +204,7 @@ def ocijeni(event, cfg=None, sada=None, i_statusi=(), i_prava=False):
 
 
 def procitaj_nalog(nalog, sada):
-    """Nalog za apply preko pusha (robot/sakrij_testove_nalog.json). Vrati (mode, limit, skup ID-eva, i_statusi, i_prava, bez_praga, napomena).
+    """Nalog za apply preko pusha (robot/sakrij_testove_nalog.json). Vrati (mode, limit, skup ID-eva, i_statusi, i_prava, bez_praga, i_sumnjivo, napomena).
 
     Push je inače uvijek dry. Apply ide samo ako je nalog potpun: mode "apply", limit, popis ID-eva i rok
     vrijedi_do koji nije prošao i nije dalje od NALOG_MAX_SATI. Sakrivaju se samo eventi s popisa koji su i SAKRIJ.
@@ -208,8 +212,9 @@ def procitaj_nalog(nalog, sada):
     pravila 4, samo za ID-eve s popisa). Neobavezno i_prava_kategorija true: test u nazivu koji stoji u pravoj
     kategoriji smije se sakriti (samo ID-evi s popisa, nakon što je Filip vidio kategorije).
     Neobavezno bez_praga true: za ID-eve s popisa ne čeka se sati_nakon_kraja (event mora biti završen).
+    Neobavezno i_sumnjivo true: sumnjivi eventi s popisa (kratki, bez kategorije) smiju se sakriti.
     Sve ostalo = dry. Istekli nalog ne radi ništa."""
-    dry = lambda razlog: ('dry', None, None, (), False, False, razlog)
+    dry = lambda razlog: ('dry', None, None, (), False, False, False, razlog)
     if not isinstance(nalog, dict):
         return dry('nalog nije ispravan, radim dry')
     if nalog.get('mode') != 'apply':
@@ -237,8 +242,12 @@ def procitaj_nalog(nalog, sada):
     if not isinstance(bez_praga, bool):
         return dry('nalog ima neispravan bez_praga (smije samo true ili false), radim dry')
     dodatak += ', i testovi u pravoj kategoriji' if i_prava else ''
+    i_sumnjivo = nalog.get('i_sumnjivo', False)
+    if not isinstance(i_sumnjivo, bool):
+        return dry('nalog ima neispravan i_sumnjivo (smije samo true ili false), radim dry')
     dodatak += ', bez čekanja praga' if bez_praga else ''
-    return ('apply', limit, set(ids), tuple(i_statusi), i_prava, bez_praga,
+    dodatak += ', i sumnjivi s popisa' if i_sumnjivo else ''
+    return ('apply', limit, set(ids), tuple(i_statusi), i_prava, bez_praga, i_sumnjivo,
             f"nalog preko pusha: apply, limit {limit}, {len(set(ids))} ID-eva{dodatak}, vrijedi do {nalog.get('vrijedi_do')}")
 
 
@@ -538,14 +547,14 @@ def ispisi(linije):
 
 
 # ---------- glavni tok ----------
-def sakrij_jedan(R, e, cfg, i_statusi=(), i_prava=False):
+def sakrij_jedan(R, e, cfg, i_statusi=(), i_prava=False, i_sumnjivo=False):
     """Jedan event: svježi GET, ponovna provjera pravila, log starog stanja, PATCH samo isTest, provjera. Vrati rezultat."""
     eid = e['id']
     s, d = R.api('GET', f'/events/{eid}')
     if s >= 300:
         return {'patch': 'nije slan', 'provjera': f'GREŠKA: GET {s}'}
     a = atributi(d.get('data') or {})
-    oznaka, razlog = ocijeni({'id': eid, 'attributes': a}, cfg, None, i_statusi, i_prava)
+    oznaka, razlog = ocijeni({'id': eid, 'attributes': a}, cfg, None, i_statusi, i_prava, i_sumnjivo)
     if oznaka != 'SAKRIJ':
         return {'patch': 'nije slan', 'provjera': f'preskočeno, stanje se promijenilo ({oznaka}: {razlog})'}
     try:
@@ -579,7 +588,7 @@ def main():
     cfg, sada, napomene = CFG, dt.datetime.now(UTC), []
     if mode_raw not in ('dry', 'apply'):
         napomene.append(f'Nepoznat mod "{mode_raw}", radim dry.')
-    samo_id, i_statusi, i_prava, cfg_n = None, (), False, CFG  # cfg_n: config za ID-eve s naloga
+    samo_id, i_statusi, i_prava, i_sumnjivo, cfg_n = None, (), False, False, CFG  # cfg_n: config za ID-eve s naloga
     if os.environ.get('OKIDAC') == 'push':  # push: dry, osim ako postoji važeći nalog
         mode, limit = 'dry', int(CFG.get('limit_cron', 20))
         if os.path.exists(NALOG_PATH):
@@ -588,10 +597,10 @@ def main():
                     nalog = json.load(f)
             except Exception:
                 nalog = None
-            m, l, ids, st, pr, bp, nap = procitaj_nalog(nalog, sada)
+            m, l, ids, st, pr, bp, su, nap = procitaj_nalog(nalog, sada)
             napomene.append(nap)
             if m == 'apply':
-                mode, limit, samo_id, i_statusi, i_prava = 'apply', l, ids, st, pr
+                mode, limit, samo_id, i_statusi, i_prava, i_sumnjivo = 'apply', l, ids, st, pr, su
                 if bp:
                     cfg_n = dict(CFG, sati_nakon_kraja=0)
 
@@ -612,12 +621,12 @@ def main():
     # jednokratne iznimke po nalogu, samo za ID-eve s popisa: status iz i_statusi (zaglavljeni u moving-to-vod),
     # uz i_prava test u nazivu koji stoji u pravoj kategoriji, uz bez_praga kraj mlađi od praga
     po_nalogu, po_nalogu_ne = [], []
-    if samo_id and (i_statusi or i_prava or cfg_n is not cfg):
+    if samo_id and (i_statusi or i_prava or i_sumnjivo or cfg_n is not cfg):
         u_sakrij = {e['id'] for e, _ in grupe['SAKRIJ']}
         for e in evs:
             if e['id'] not in samo_id or e['id'] in u_sakrij:
                 continue
-            oznaka, razlog = ocijeni(e, cfg_n, sada, i_statusi, i_prava)
+            oznaka, razlog = ocijeni(e, cfg_n, sada, i_statusi, i_prava, i_sumnjivo)
             if oznaka == 'SAKRIJ':
                 po_nalogu.append((e, razlog if 'po nalogu' in razlog else f'{razlog} (po nalogu, bez čekanja praga)'))
             elif atributi(e).get('status') in i_statusi or klasificiraj_razlog(e, cfg, sada)[0] == 'SUMNJIVO':
@@ -644,7 +653,7 @@ def main():
                     napomene.append(f'Javni popis prije skrivanja nije učitan: {x}')
             for e, _ in za_sakriti:
                 try:
-                    rezultati[e['id']] = sakrij_jedan(R, e, cfg_n if samo_id else cfg, i_statusi, i_prava)
+                    rezultati[e['id']] = sakrij_jedan(R, e, cfg_n if samo_id else cfg, i_statusi, i_prava, i_sumnjivo)
                 except Exception as x:  # jedna greška ne ruši run
                     rezultati[e['id']] = {'patch': '?', 'provjera': f'GREŠKA: {x}'}
                 time.sleep(cfg.get('pauza_s', 0.3))
@@ -664,7 +673,7 @@ def main():
     L.append('')
     L += tablica('SAKRIJ', grupe['SAKRIJ'], imena, rezultati=None if kocnica else rezultati)
     if po_nalogu or po_nalogu_ne:
-        L += tablica('PO NALOGU: jednokratne iznimke (zaglavljeni u moving-to-vod, prava kategorija, bez praga)', po_nalogu + po_nalogu_ne, imena,
+        L += tablica('PO NALOGU: jednokratne iznimke (status, prava kategorija, bez praga, sumnjivi s popisa)', po_nalogu + po_nalogu_ne, imena,
                      rezultati=None if kocnica else rezultati)
     L += tablica('SUMNJIVO (robot ne dira)', grupe['SUMNJIVO'], imena)
     L += tablica('ZADRZI (robot ne dira)', grupe['ZADRZI'], imena)
