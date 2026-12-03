@@ -209,5 +209,33 @@ class Nalog(unittest.TestCase):
             self.assertEqual(S.procitaj_nalog(nalog, SADA)[:3], ('dry', None, None), nalog)
 
 
+class Javno(unittest.TestCase):
+    # stvarni oblik: javni _id i reference_id NISU admin ID
+    REZ2 = {'_id': '6b0b42b774538a30b6814f4f', 'reference_id': '6b0b42b6e015b81a87e5a18d', 'title': 'TEST REZ 2 · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B',
+            'gameStartDate': 1795850280000, 'event_date': 1795850280000}
+    TVT = {'_id': '6b0070ac89e13a252bf0646c', 'title': 'Test vs Test ', 'gameStartDate': 1795192020000, 'event_date': 1795191120000}
+    SLIKA = {'_id': '6b09fd9d89e13a252bf1260c', 'title': 'drugi naslov', 'content': {'img': 'https://x/events/6b09fd9dd082758571f5c993/a.jpg'}}
+
+    def javni(self):
+        import json
+        return [dict(e, _tekst=json.dumps(e)) for e in (self.REZ2, self.TVT, self.SLIKA)]
+
+    def test_naslov_i_start(self):
+        self.assertTrue(S.javno_vidljiv(self.javni(), '6b0b42b65c2687b7a3d636db', 'TEST REZ 2 · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B', '2026-11-28T07:18:00Z'))
+
+    def test_start_iz_event_date_i_razmak_u_naslovu(self):
+        self.assertTrue(S.javno_vidljiv(self.javni(), '6b0070aca8af031b4b512ec4', 'Test vs Test', '2026-11-20T16:12:00.000Z'))
+
+    def test_admin_id_u_url_slike(self):
+        self.assertTrue(S.javno_vidljiv(self.javni(), '6b09fd9dd082758571f5c993', 'TEST 5 (razmak 5 min)', '2026-11-27T22:41:00Z'))
+
+    def test_isti_naslov_drugi_termin_nije_taj_event(self):
+        self.assertFalse(S.javno_vidljiv(self.javni(), 'f' * 24, 'Test vs Test', '2026-12-02T16:45:00Z'))
+
+    def test_nema_ga(self):
+        self.assertFalse(S.javno_vidljiv(self.javni(), '6b0b3e8b49219efd133442cf', 'TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B', '2026-11-28T07:18:00Z'))
+        self.assertFalse(S.javno_vidljiv([], 'a' * 24, 'test', '2026-11-28T07:18:00Z'))
+
+
 if __name__ == '__main__':
     unittest.main()

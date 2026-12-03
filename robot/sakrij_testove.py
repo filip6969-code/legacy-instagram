@@ -248,8 +248,8 @@ def imena_kategorija(R, napomene):
 
 
 def javni_popis():
-    """Sav tekst javnog popisa (upcoming, live, ended, archived). Admin ID se u njemu traži kao reference_id."""
-    dijelovi = []
+    """Svi eventi javnog popisa (upcoming, live, ended, archived), bez logina. Svaki dobije _tekst za traženje."""
+    out = []
     for status in ('upcoming', 'live', 'ended', 'archived'):
         page = 0
         while page < 300:
@@ -257,11 +257,28 @@ def javni_popis():
             req = urllib.request.Request(JAVNI_API, data=json.dumps(body).encode(), headers={'content-type': 'application/json'})
             with urllib.request.urlopen(req, timeout=30) as r:
                 c = json.load(r)['content']
-            dijelovi.append(json.dumps(c.get('entries') or []))
+            for e in c.get('entries') or []:
+                e['_tekst'] = json.dumps(e)
+                out.append(e)
             if not c.get('nextExists'):
                 break
             page += 1
-    return '\n'.join(dijelovi)
+    return out
+
+
+def javno_vidljiv(javni, eid, naziv, start):
+    """Je li admin event u javnom popisu. Javni popis nema admin ID kao polje (reference_id je neki drugi ID),
+    pa se traži: admin ID bilo gdje u zapisu (npr. u URL-u slike) ILI isti naslov i isti start (do 2 min razlike)."""
+    naziv, t = (naziv or '').strip(), vrijeme(start)
+    for e in javni:
+        if eid and eid in (e.get('_tekst') or ''):
+            return True
+        if t and naziv and (e.get('title') or '').strip() == naziv:
+            for k in ('event_date', 'gameStartDate'):
+                v = e.get(k)
+                if isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v / 1000 - t.timestamp()) <= 120:
+                    return True
+    return False
 
 
 # ---------- log ----------
@@ -388,7 +405,7 @@ def sakrij_jedan(R, e, cfg):
     except Exception as x:
         return {'patch': 'nije slan', 'provjera': f'GREŠKA: log nije zapisan ({x})'}
     s2, d2 = R.api('PATCH', f'/events/{eid}', {'isTest': True})
-    rez = {'patch': s2, 'name': a.get('name')}
+    rez = {'patch': s2, 'name': a.get('name'), 'start': a.get('startDateTime')}
     if s2 >= 300:
         rez['provjera'] = f'GREŠKA: PATCH {s2} {str(d2)[:150]}'
     else:
@@ -442,7 +459,7 @@ def main():
     for g in grupe.values():
         g.sort(key=lambda x: atributi(x[0]).get('endDateTime') or '', reverse=True)
 
-    rezultati, kocnica = None, False
+    rezultati, kocnica, javno_prije = None, False, None
     if mode == 'apply':
         rezultati = {}
         za_sakriti = [x for x in grupe['SAKRIJ'] if samo_id is None or x[0]['id'] in samo_id]
@@ -452,6 +469,11 @@ def main():
         if len(za_sakriti) > limit:
             kocnica = True
         else:
+            if za_sakriti:  # stanje javnog popisa prije skrivanja, da provjera poslije nešto znači
+                try:
+                    javno_prije = javni_popis()
+                except Exception as x:
+                    napomene.append(f'Javni popis prije skrivanja nije učitan: {x}')
             for e, _ in za_sakriti:
                 try:
                     rezultati[e['id']] = sakrij_jedan(R, e, cfg)
@@ -496,14 +518,20 @@ def main():
     if sakriveni:  # sakriveni ne smiju biti u javnom popisu
         L += ['### Javni popis nakon skrivanja', '']
         try:
-            time.sleep(5)
-            javno = javni_popis()
-            ostali = [eid for eid, _ in sakriveni if eid in javno]
+            vidi = lambda javni: [eid for eid, r in sakriveni if javno_vidljiv(javni, eid, r.get('name'), r.get('start'))]
+            if javno_prije is not None:
+                L.append(f'Prije skrivanja u javnom popisu: {len(vidi(javno_prije))} od {len(sakriveni)}.')
+            time.sleep(20)
+            ostali = vidi(javni_popis())
+            if ostali:  # javni popis zna kasniti, još jedan pokušaj
+                time.sleep(40)
+                ostali = vidi(javni_popis())
             if ostali:
                 L.append('JOŠ SE VIDE na javnom popisu (moguć keš, provjeriti kasnije): ' + ', '.join(ostali))
                 greske += [f'{eid}: još u javnom popisu' for eid in ostali]
             else:
-                L.append(f'Nijedan od {len(sakriveni)} sakrivenih nije u javnom popisu (upcoming, live, ended, archived).')
+                L.append(f'Nakon skrivanja: nijedan od {len(sakriveni)} nije u javnom popisu (upcoming, live, ended, archived).')
+            L.append('Poklapanje: admin ID u zapisu ili isti naslov i start. Javni popis nema admin ID kao polje.')
         except Exception as x:
             L.append(f'Javni popis nije provjeren: {x}')
         L.append('')
