@@ -51,7 +51,7 @@ jobs:
             D="$DATOTEKA_IN"
             case "$D" in rasporedi/*) ;; *) D="rasporedi/$D" ;; esac
           fi
-          case "$D" in *..*) echo "nedozvoljeno ime fajla"; exit 1 ;; esac
+          case "/$D/" in */../*) echo "nedozvoljeno ime fajla"; exit 1 ;; esac   # samo izlazak iz mape; dvije točke u imenu (npr. "05-06.12..docx") su u redu
           [ -f "$D" ] || { echo "nema fajla: $D"; exit 1; }
           echo "Raspored: $D"
           printf 'datoteka=%s\n' "$D" >> "$GITHUB_OUTPUT"
