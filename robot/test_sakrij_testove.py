@@ -263,6 +263,18 @@ class JavniTestovi(unittest.TestCase):
         self.assertIn('status moving-to-vod se ne dira', tekst)
         self.assertIn('nema para u adminu', tekst)
 
+    def test_blizanci_se_razdvajaju_po_vremenu_id_a(self):
+        # stvarni slučaj 26.11.: tri "test" eventa u dvije minute, javni ID nastaje do 1 s nakon admin ID-a
+        admin = [{'id': i, 'attributes': {'name': 'test', 'status': 'moving-to-vod', 'startDateTime': s}} for i, s in (
+            ('6b087370850c1540829a1246', '2026-11-26T18:00:00Z'), ('6b0872cfd74831ce2210893f', '2026-11-26T17:58:00Z'),
+            ('6b0872285c2687b7a3c325d5', '2026-11-26T17:58:00Z'))]
+        javni = [{'_id': '6b08737189e13a252bf117b3', 'title': 'test', 'event_date': 1795716000000, '_tekst': ''},
+                 {'_id': '6b0872d074538a30b6811829', 'title': 'test', 'event_date': 1795715880000, '_tekst': ''},
+                 {'_id': '6b08722874538a30b681181f', 'title': 'test', 'event_date': 1795715880000, '_tekst': ''}]
+        r = {j['_id']: [e['id'] for e in p] for j, p in S.javni_testovi(javni, admin)}
+        self.assertEqual(r, {'6b08737189e13a252bf117b3': ['6b087370850c1540829a1246'], '6b0872d074538a30b6811829': ['6b0872cfd74831ce2210893f'],
+                             '6b08722874538a30b681181f': ['6b0872285c2687b7a3c325d5']})
+
 
 if __name__ == '__main__':
     unittest.main()

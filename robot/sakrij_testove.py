@@ -281,6 +281,14 @@ def javno_vidljiv(javni, eid, naziv, start):
     return False
 
 
+def _id_sek(x):
+    """Vrijeme nastanka iz ID-a (prvih 8 heksa znamenki = sekunde)."""
+    try:
+        return int(str(x)[:8], 16)
+    except ValueError:
+        return None
+
+
 def javni_testovi(javni, evs):
     """Javno vidljivi eventi s riječi koja počinje s "test" u naslovu, svaki sa svojim admin parom (ako ga ima).
     Vrati listu (javni zapis, [admin eventi]), najnoviji prvi. Par: admin ID u zapisu ili isti naslov i start."""
@@ -303,6 +311,11 @@ def javni_testovi(javni, evs):
                 v = j.get(k)
                 if t and isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v / 1000 - t.timestamp()) <= 120:
                     parovi[e['id']] = e
+        if len(parovi) > 1:  # blizanci (isti naslov i minuta): javni i admin ID nastaju u istoj sekundi, uzmi te
+            js = _id_sek(j.get('_id'))
+            blizu = {k: e for k, e in parovi.items() if js is not None and _id_sek(k) is not None and abs(_id_sek(k) - js) <= 5}
+            if blizu:
+                parovi = blizu
         out.append((j, list(parovi.values())))
     out.sort(key=lambda x: x[0].get('event_date') or x[0].get('gameStartDate') or 0, reverse=True)
     return out
