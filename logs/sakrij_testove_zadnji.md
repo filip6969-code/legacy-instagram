@@ -1,14 +1,20 @@
-## sakrij_testove: DRY
+## sakrij_testove: APPLY
 
-- Vrijeme: 2026-12-03 00:14 UTC, limit 20
+- Vrijeme: 2026-12-03 00:20 UTC, limit 1
 - Pregledano evenata: 5415 (vod: 4775, deleted: 328, moving-to-vod: 312)
 - Već isTest: true: 734
 - SAKRIJ: 0, SUMNJIVO: 278, ZADRZI: 3
-- DRY: ništa nije poslano u Pixellot.
+- NAPOMENA: nalog preko pusha: apply, limit 1, 1 ID-eva, i statusi: moving-to-vod, vrijedi do 2026-12-03T00:39:47Z
 
 ### SAKRIJ (0)
 
 Nema.
+
+### PO NALOGU: zaglavljeni testovi (jednokratna iznimka od pravila 4) (1)
+
+| admin ID | naziv | status | kraj (Zagreb) | kamera | kategorije | trajanje | napomena | PATCH | provjera |
+|---|---|---|---|---|---|---|---|---|---|
+| 698fa50da2435c48658f259f | TEST Live | moving-to-vod | 14.02.2026. 01:23 | 698dca3539eda6ac2443d3f0 / LEM76-4025-B13569 / Zagreb, Croatia |  | 1 h 54 min | test u nazivu, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
 
 ### SUMNJIVO (robot ne dira) (278)
 
@@ -327,12 +333,20 @@ Config: kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip 
 
 ### Redovi za LOG_IZMJENA.md
 
-Nema (ništa nije sakriveno).
+```
+- 2026-12-03 00:20 UTC: sakriven test (isTest false -> true): TEST Live (698fa50da2435c48658f259f). Vraćanje: isTest false.
+```
 
-### Javno vidljivi s "test" u naslovu (49)
+### Javni popis nakon skrivanja
+
+Prije skrivanja u javnom popisu: 1 od 1.
+Nakon skrivanja: nijedan od 1 nije u javnom popisu (upcoming, live, ended, archived).
+Poklapanje: admin ID u zapisu ili isti naslov i start. Javni popis nema admin ID kao polje.
+
+### Javno vidljivi s "test" u naslovu (48)
 
 Iz javnog popisa (bez logina). Robot dira samo ono što je u tablici SAKRIJ; ovo je popis za ručnu odluku.
-Po javnom statusu: ended: 47, archived: 2.
+Po javnom statusu: ended: 46, archived: 2.
 
 | javni status | naslov | start (Zagreb) | javni ID | admin ID | admin status | isTest | robot |
 |---|---|---|---|---|---|---|---|
@@ -384,5 +398,4 @@ Po javnom statusu: ended: 47, archived: 2.
 | ended | Legacy vs Test | 28.02.2026. 18:10 | 69a32110b8fd7858a33c7d9e | 69a32110f02959f4244e3b85 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
 | ended | test vs test | 24.02.2026. 20:00 | 699df2e737cf6e18e06bb4ab | 699df2e602f626e9f992ac8e | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
 | ended | NK Zagreb Test Live streama | 14.02.2026. 09:00 | 698fa3355a81c5bfc31fc117 | 698fa334df945edff6359ab2 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
-| ended | TEST Live | 13.02.2026. 23:29 | 698fa50d5a81c5bfc31fc11f | 698fa50da2435c48658f259f | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
 
