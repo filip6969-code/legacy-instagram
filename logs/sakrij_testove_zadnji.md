@@ -1,14 +1,23 @@
-## sakrij_testove: DRY
+## sakrij_testove: APPLY
 
-- Vrijeme: 2026-12-03 00:35 UTC, limit 20
+- Vrijeme: 2026-12-03 00:43 UTC, limit 4
 - Pregledano evenata: 5415 (vod: 4775, deleted: 328, moving-to-vod: 312)
 - Već isTest: true: 778
 - SAKRIJ: 0, SUMNJIVO: 278, ZADRZI: 3
-- DRY: ništa nije poslano u Pixellot.
+- NAPOMENA: nalog preko pusha: apply, limit 4, 4 ID-eva, i statusi: moving-to-vod, bez čekanja praga, vrijedi do 2026-12-03T01:03:28Z
 
 ### SAKRIJ (0)
 
 Nema.
+
+### PO NALOGU: jednokratne iznimke (zaglavljeni u moving-to-vod, prava kategorija, bez praga) (4)
+
+| admin ID | naziv | status | kraj (Zagreb) | kamera | kategorije | trajanje | napomena | PATCH | provjera |
+|---|---|---|---|---|---|---|---|---|---|
+| 6b104a63464f0606afc80723 | Test vs Test | vod | 02.12.2026. 18:00 | 699617e4a2939931398c0dcb / LEM76-4025-B13578 / Daily test passed |  | 15 min | test u nazivu (po nalogu, bez čekanja praga) | 200 | OK |
+| 6b0fff82d1851100757db647 | TEST 2 | moving-to-vod | 02.12.2026. 13:23 | 699617e4a2939931398c0dcb / LEM76-4025-B13578 / Croatia |  | 13 min | test u nazivu, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
+| 6b0fff360f3023948268e554 | TEST 2 | moving-to-vod | 02.12.2026. 13:23 | 6995e6dd19dda354734df17b / LEM76-4025-B13563 / Croatia |  | 18 min | test u nazivu, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
+| 6b0ffefa0f3023948268e21f | TEST | moving-to-vod | 02.12.2026. 13:00 | 699617e4a2939931398c0dcb / LEM76-4025-B13578 / Croatia |  | 30 min | test u nazivu, zaglavljen u moving-to-vod (po nalogu) | 200 | OK |
 
 ### SUMNJIVO (robot ne dira) (278)
 
@@ -327,18 +336,25 @@ Config: kamera 82, testovi 2.12.2026. (beta zakazivanje). Ne skrivati dok Filip 
 
 ### Redovi za LOG_IZMJENA.md
 
-Nema (ništa nije sakriveno).
+```
+- 2026-12-03 00:44 UTC: sakriven test (isTest false -> true): Test vs Test (6b104a63464f0606afc80723). Vraćanje: isTest false.
+- 2026-12-03 00:44 UTC: sakriven test (isTest false -> true): TEST 2 (6b0fff82d1851100757db647). Vraćanje: isTest false.
+- 2026-12-03 00:44 UTC: sakriven test (isTest false -> true): TEST 2 (6b0fff360f3023948268e554). Vraćanje: isTest false.
+- 2026-12-03 00:44 UTC: sakriven test (isTest false -> true): TEST (6b0ffefa0f3023948268e21f). Vraćanje: isTest false.
+```
 
-### Javno vidljivi s "test" u naslovu (5)
+### Javni popis nakon skrivanja
+
+Prije skrivanja u javnom popisu: 4 od 4.
+Nakon skrivanja: nijedan od 4 nije u javnom popisu (upcoming, live, ended, archived).
+Poklapanje: admin ID u zapisu ili isti naslov i start. Javni popis nema admin ID kao polje.
+
+### Javno vidljivi s "test" u naslovu (1)
 
 Iz javnog popisa (bez logina). Robot dira samo ono što je u tablici SAKRIJ; ovo je popis za ručnu odluku.
-Po javnom statusu: ended: 3, archived: 2.
+Po javnom statusu: archived: 1.
 
 | javni status | naslov | start (Zagreb) | javni ID | admin ID | admin status | isTest | robot |
 |---|---|---|---|---|---|---|---|
-| archived | Test vs Test | 02.12.2026. 17:45 | 6b104a63c52413d4f2ebab37 | 6b104a63464f0606afc80723 | vod | false | ne dira: kraj je mlađi od praga |
 | archived | test | 02.12.2026. 17:25 | 6b10436474538a30b6820fd4 | 6b1043640f302394826bdd66 | vod | false | ZADRZI: iznimka iz configa: kamera 69961836d23a5a0499c55b35, start 2026-12-02 |
-| ended | TEST 2 | 02.12.2026. 13:10 | 6b0fff82c52413d4f2eb9ac9 | 6b0fff82d1851100757db647 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
-| ended | TEST 2 | 02.12.2026. 13:05 | 6b0fff3774538a30b6820243 | 6b0fff360f3023948268e554 | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
-| ended | TEST | 02.12.2026. 12:30 | 6b0ffefac52413d4f2eb9a2e | 6b0ffefa0f3023948268e21f | moving-to-vod | false | ne dira: status moving-to-vod se ne dira |
 
