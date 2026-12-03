@@ -180,6 +180,8 @@ def ocijeni(event, cfg=None, sada=None, i_statusi=()):
             return oznaka, f'{razlog}, zaglavljen u {status} (po nalogu)'
         if oznaka is None and razlog:
             return None, razlog
+        if oznaka == 'SUMNJIVO':  # npr. test u nazivu, ali u pravoj kategoriji: ne skriva se ni po nalogu
+            return None, f'{razlog} (sumnjivo, ne skriva se ni po nalogu)'
     return klasificiraj_razlog(event, cfg, sada)
 
 
