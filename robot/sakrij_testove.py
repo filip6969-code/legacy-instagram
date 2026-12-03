@@ -98,8 +98,9 @@ def kamera_stringovi(a):
     return out
 
 
-def iznimka_kamere(a, cfg):
-    """Tekst razloga ako event pada pod zadrzi_kamere (kamera + datum starta po Zagrebu), inače None."""
+def iznimka_kamere(a, cfg, eid=None):
+    """Tekst razloga ako event pada pod zadrzi_kamere (kamera + datum starta po Zagrebu), inače None.
+    ID-evi u osim_id bloka nisu pod iznimkom (Filip ih je pojedinačno pustio)."""
     start = vrijeme(a.get('startDateTime'))
     if not start:
         return None
@@ -107,6 +108,8 @@ def iznimka_kamere(a, cfg):
     moje = [s.lower() for s in kamera_stringovi(a)]
     for blok in cfg.get('zadrzi_kamere') or []:
         if dan not in (blok.get('datumi') or []):
+            continue
+        if eid and eid in (blok.get('osim_id') or []):
             continue
         for k in blok.get('kamere') or []:
             if k and any(k.lower() in s for s in moje):
@@ -124,7 +127,7 @@ def klasificiraj_razlog(event, cfg=None, sada=None):
 
     if RE_ZADRZI.search(naziv):
         return 'ZADRZI', '"test zadrži" u nazivu'
-    iz = iznimka_kamere(a, cfg)
+    iz = iznimka_kamere(a, cfg, event.get('id'))
     if iz:
         return 'ZADRZI', iz
 
@@ -478,7 +481,7 @@ def provjera_iznimke(evs, cfg):
             for e in sorted(toga_dana, key=lambda e: atributi(e).get('startDateTime') or ''):
                 a = atributi(e)
                 red = [e['id'], a.get('name'), a.get('status'), zg(a.get('startDateTime'), '%H:%M'), trajanje_tekst(a),
-                       'true' if a.get('isTest') else 'false', ' / '.join(kamera_stringovi(a)), 'DA' if iznimka_kamere(a, cfg) else 'ne']
+                       'true' if a.get('isTest') else 'false', ' / '.join(kamera_stringovi(a)), 'DA' if iznimka_kamere(a, cfg, e['id']) else 'ne']
                 L.append('| ' + ' | '.join(md(x) for x in red) + ' |')
             L.append('')
     return L

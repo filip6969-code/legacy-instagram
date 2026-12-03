@@ -99,6 +99,28 @@ class Zadrzi(unittest.TestCase):
         self.assertEqual(S.klasificiraj(ev('test', start='2026-12-02T08:00:00Z', system=KAMERA_82), cfg, SADA), 'SAKRIJ')
 
 
+class OsimId(unittest.TestCase):
+    """zadrzi_kamere.osim_id: pojedini event s kamere pod iznimkom koji se ipak smije sakriti."""
+    CFG2 = dict(CFG, zadrzi_kamere=[dict(CFG['zadrzi_kamere'][0], osim_id=['p' * 24])])
+
+    def e(self, eid, **kw):
+        x = ev('test', system=KAMERA_82, start='2026-11-28T10:00:00Z', **kw)
+        x['id'] = eid
+        return x
+
+    def test_pusten_id_ide_po_obicnim_pravilima(self):
+        cfg = dict(self.CFG2, zadrzi_kamere=[dict(self.CFG2['zadrzi_kamere'][0], datumi=['2026-11-28'])])
+        self.assertEqual(S.klasificiraj(self.e('p' * 24), cfg, SADA), 'SAKRIJ')
+        self.assertEqual(S.klasificiraj(self.e('q' * 24), cfg, SADA), 'ZADRZI')      # drugi event iste kamere ostaje
+        self.assertIsNone(S.klasificiraj(self.e('p' * 24, status='live'), cfg, SADA))  # pravilo 4 i dalje vrijedi
+        x = self.e('p' * 24); x['attributes']['name'] = 'test zadrži'
+        self.assertEqual(S.klasificiraj(x, cfg, SADA), 'ZADRZI')                      # "test zadrži" ima prednost
+
+    def test_bez_osim_id_sve_kao_prije(self):
+        cfg = dict(CFG, zadrzi_kamere=[dict(CFG['zadrzi_kamere'][0], datumi=['2026-11-28'])])
+        self.assertEqual(S.klasificiraj(self.e('p' * 24), cfg, SADA), 'ZADRZI')
+
+
 class Sakrij(unittest.TestCase):
     def test_rijec_koja_pocinje_s_test(self):
         for n in ('NK Zagreb Test Live streama', 'testiranje', 'TEST 7', 'test2', 'Ćiro vs Test', 'Umag Trophy TEst', '(test) proba', 'NK LEGACY-test'):
