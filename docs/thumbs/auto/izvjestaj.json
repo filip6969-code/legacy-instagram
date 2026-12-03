@@ -1,6 +1,6 @@
 {
  "mode": "apply",
- "start": "2026-12-03T01:05:38.624719+00:00",
+ "start": "2026-12-03T01:11:03.907853+00:00",
  "notes": [
   "MODE apply LIMIT 50 SCAN 0",
   "kategorije: 270 paging: offset",
@@ -8,16 +8,9 @@
   "eventi: 5415 paging: offset",
   "statusi: {'vod': 4775, 'moving-to-vod': 312, 'deleted': 328}",
   "event primjer kljucevi: ['allowBettingMode', 'breakdownHighlights', 'categories', 'clubId', 'clubName', 'commerceType', 'correctAPSoccerHighlights', 'createdAt', 'createdBy', 'encoderProfile', 'endDateTime', 'extensions', 'externalStream', 'gameInfo', 'geoBlocking', 'graphics', 'highlights', 'integrations', 'isCoaching', 'isTest', 'kickOffTime', 'location', 'logo', 'mainBEId', 'media', 'metaData', 'mixerHighlights', 'mlPlayerHighlights', 'name', 'payment', 'permission', 'playerHighlights', 'plugins', 'ppvTickets', 'scoreboardLink', 'sponsorsBanners', 'startDateTime', 'status', 'streamConfig', 'streamTargets', 'streamType', 'system', 'tenant', 'thumbnails', 'updatedAt', 'urls', 'useCDN', 'vas', 'vodCommerceType']",
-  "REZULTAT {\"pregledano\": 5415, \"napravljeno\": 6, \"preskoceno\": {\"isTest\": 701, \"nisu prepoznate dvije prave ekipe\": 33, \"bez kategorije\": 122}, \"greske\": 0}"
+  "REZULTAT {\"pregledano\": 5415, \"napravljeno\": 0, \"preskoceno\": {\"isTest\": 701, \"nisu prepoznate dvije prave ekipe\": 33, \"bez kategorije\": 122}, \"greske\": 0}"
  ],
- "done": [
-  "6b1033ab4f4995475e675e6c | vod | 2026-12-01 | 2. NL KADETI I JUNIORI |  | NK KARLOVAC 1919 vs KUSTOŠIJA | grb1=da grb2=inicijali",
-  "69b54ea85284cd81311755b1 | vod | 2026-03-13 | UMAG TROPHY | U11 | NŠ INTERA DRAVA vs NK RADOMLJE ČRNI | grb1=da grb2=da",
-  "69ae4a44e5753e8953b7cd9c | vod | 2026-03-07 | UMAG TROPHY | U10 | NK POBREŽJE vs JUVENTUS ACADEMY MALTA | grb1=da grb2=da",
-  "69ae49aacedd437664a659ab | vod | 2026-03-07 | UMAG TROPHY | U10 | ND PRIMORJE ČRNI vs LASK LINZ | grb1=da grb2=da",
-  "69ae491be5753e8953b7c75d | vod | 2026-03-07 | UMAG TROPHY | U10 | NK ŠAMPION CELJE vs NK BRITOF BELI | grb1=da grb2=da",
-  "69ae48999ae7127852904bdf | vod | 2026-03-07 | UMAG TROPHY | U10 | NK JEVNICA vs NK BRAVO MODRI | grb1=da grb2=da"
- ],
+ "done": [],
  "planned": [],
  "skipped": {
   "isTest": [
@@ -889,10 +882,10 @@
   "moving-to-vod": 312,
   "deleted": 328
  },
- "end": "2026-12-03T01:06:07.166600+00:00",
+ "end": "2026-12-03T01:11:21.073389+00:00",
  "counts": {
   "pregledano": 5415,
-  "napravljeno": 6,
+  "napravljeno": 0,
   "preskoceno": {
    "isTest": 701,
    "nisu prepoznate dvije prave ekipe": 33,
