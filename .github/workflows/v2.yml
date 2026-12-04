@@ -64,6 +64,11 @@ jobs:
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}   # živi podaci i logovi s maina
+      - uses: actions/checkout@v4
+        with: {ref: automatizacija-v2, path: _kod}   # nakon mergea: maknuti
+      - name: Kod robota
+        run: '[ -d legacy_auto ] || cp -r _kod/legacy_auto legacy_auto'
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q pillow
