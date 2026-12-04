@@ -1,91 +1,50 @@
-# thumbs (apply, prepravak)
+# thumbs (apply)
 
 Pregledano 5435 evenata, statusi: {'upcoming': 15, 'vod': 4779, 'moving-to-vod': 313, 'deleted': 328}.
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 157. Limit: 50.
 
-## Za prepravak (61): robot je stavio inicijale, grb se sada nalazi
-- 6b1033ab4f4995475e675e6c | vod | 2026-12-01 | 2. NL KADETI I JUNIORI |  | NK KARLOVAC 1919 vs KUSTOŠIJA | grb1=da grb2=da | logo kategorije=ne | nađeno: KUSTOŠIJA -> NK KUSTOŠIJA
-- 6b0fc48fd30cd43c63dcf713 | vod | 2026-12-01 | 2. NL KADETI I JUNIORI |  | NK KARLOVAC 1919 vs KUSTOŠIJA | grb1=da grb2=da | logo kategorije=ne | nađeno: KUSTOŠIJA -> NK KUSTOŠIJA
-- 6b0d22814a34ff095a64fc7b | vod | 2026-11-28 | 2. NL KADETI I JUNIORI |  | NK KARLOVAC 1919 vs ZAGOREC | grb1=da grb2=da | logo kategorije=ne | nađeno: ZAGOREC -> popis zamjena: NK ZAGOREC KRAPINA
-- 6b07fae2ffeca3a88cecba43 | vod | 2026-11-25 | NK ADRIATIC | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | ADRIATIC vs VILLAREAL | grb1=da grb2=da | logo kategorije=ne | nađeno: VILLAREAL -> popis zamjena: villarreal.png
-- 6aff68a94027b531c5858c8e | vod | 2026-11-18 | 2. NL KADETI I JUNIORI |  | NK SAMOBOR vs NK JASKA VINOGRADAR | grb1=da grb2=da | logo kategorije=ne | nađeno: NK JASKA VINOGRADAR -> popis zamjena: jaska_vinogradar.png
-- 6aff606d6b9d6b74e632c9f1 | vod | 2026-11-18 | 2. NL KADETI I JUNIORI |  | NK SAMOBOR vs NK JASKA VINOGRADAR | grb1=da grb2=da | logo kategorije=ne | nađeno: NK JASKA VINOGRADAR -> popis zamjena: jaska_vinogradar.png
-- 6ad153108addd7940bc0a321 | vod | 2026-10-15 | PRVI KORACI | GODIŠTE 2018 | NK SOLIN 2018 vs NK ORKAN 2018 | grb1=da grb2=da | logo kategorije=ne | nađeno: NK SOLIN 2018 -> popis zamjena: NK SOLIN
-- 6ad150456ed687ca448f4441 | vod | 2026-10-15 | PRVI KORACI | GODIŠTE 2018 | NK VRAPČE 2018 vs NK RAVNE NJIVE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK RAVNE NJIVE -> popis zamjena: ravne_njive.png
-- 6a8be5bac5babb60cc88f505 | vod | 2026-08-22 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs HRV DRAGOVOLJAC | grb1=da grb2=da | logo kategorije=ne | nađeno: HRV DRAGOVOLJAC -> popis zamjena: NK HRVATSKI DRAGOVOLJAC
-- 6a8990c9c5babb60cc822bec | vod | 2026-08-22 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs HRV DRAGOVOLJAC | grb1=da grb2=da | logo kategorije=ne | nađeno: HRV DRAGOVOLJAC -> popis zamjena: NK HRVATSKI DRAGOVOLJAC
-- 6a8866b208d4773089315488 | vod | 2026-08-21 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs HNK HAJDUK(S) | grb1=da grb2=da | logo kategorije=ne | nađeno: HNK HAJDUK(S) -> popis zamjena: hajduk.png
-- 6a84a0c3854e2735a85def5c | vod | 2026-08-18 | NK TRNJE | SENIORI | NK TRNJE vs LOKSA | grb1=da grb2=da | logo kategorije=ne | nađeno: LOKSA -> popis zamjena: NK LOKOMOTIVA
-- 6a8167417dc57fe46b27ceb3 | vod | 2026-08-14 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs DUBRAVA | grb1=da grb2=da | logo kategorije=ne | nađeno: DUBRAVA -> NK DUBRAVA
-- 6a815278cde9ef6fe228679a | vod | 2026-08-14 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs DUBRAVA | grb1=da grb2=da | logo kategorije=ne | nađeno: DUBRAVA -> NK DUBRAVA
-- 6a805004f5af2e5686d34300 | vod | 2026-08-14 | NK TRNJE | SENIORI | NK DINAMO OO vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK DINAMO OO -> NK DINAMO (OO)
-- 6a7f2c1df5af2e5686ce5d7d | vod | 2026-08-14 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs HNK SIBENIK | grb1=da grb2=da | logo kategorije=ne | nađeno: HNK SIBENIK -> popis zamjena: GNK ŠIBENIK
-- 6a7edb1df5af2e5686cd2bf9 | vod | 2026-08-14 | NK TRNJE | SENIORI | NK TRNJE vs RIJEKA | grb1=da grb2=da | logo kategorije=ne | nađeno: RIJEKA -> popis zamjena: rijeka.png
-- 6a7ebab52c79da7271d6f09f | vod | 2026-08-14 | NK TRNJE | SENIORI | NK TRNJE vs RIJEKA | grb1=da grb2=da | logo kategorije=ne | nađeno: RIJEKA -> popis zamjena: rijeka.png
-- 6a7e07c7b60c9d293e48ea3a | vod | 2026-08-13 | NK TRNJE | SENIORI | NK TRNJE vs KUSTA | grb1=da grb2=da | logo kategorije=ne | nađeno: KUSTA -> popis zamjena: NK KUSTOŠIJA
-- 6a7c9d97f4a867acbdd7ba18 | vod | 2026-08-12 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs POMORAC | grb1=da grb2=da | logo kategorije=ne | nađeno: POMORAC -> NK POMORAC
-- 6a790a86885bdc4b9406d554 | vod | 2026-08-09 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs HNK HAJDUK | grb1=da grb2=da | logo kategorije=ne | nađeno: HNK HAJDUK -> popis zamjena: hajduk.png
-- 6a78f6e23f249c1c1baeba66 | vod | 2026-08-09 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs HAJDUK | grb1=da grb2=da | logo kategorije=ne | nađeno: HAJDUK -> popis zamjena: hajduk.png
-- 6a789911885bdc4b94060def | vod | 2026-08-09 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs HNK HAJDUK | grb1=da grb2=da | logo kategorije=ne | nađeno: HNK HAJDUK -> popis zamjena: hajduk.png
-- 6a7609b88ea28f970ac0a694 | vod | 2026-08-07 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs DUBRAVA TIM KABEL | grb1=da grb2=da | logo kategorije=ne | nađeno: DUBRAVA TIM KABEL -> popis zamjena: NK DUBRAVA
-- 6a720c543bfb76e1753ecdf3 | vod | 2026-08-04 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs NK ORIJENT | grb1=da grb2=da | logo kategorije=ne | nađeno: NK ORIJENT -> popis zamjena: HNK ORIJENT
-- 6a6e13d8fb994abb61a3a489 | vod | 2026-07-31 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs SLAVEN BELUPO | grb1=da grb2=da | logo kategorije=ne | nađeno: SLAVEN BELUPO -> NK SLAVEN BELUPO
-- 6a6dc6025cc1726b6dc51a0d | vod | 2026-08-01 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs LOKOMOTIVA | grb1=da grb2=da | logo kategorije=ne | nađeno: LOKOMOTIVA -> NK LOKOMOTIVA
-- 6a6c3eaf8a0cbff004548be0 | vod | 2026-07-30 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs DINAMO | grb1=da grb2=da | logo kategorije=ne | nađeno: DINAMO -> popis zamjena: dinamo_zagreb.png
-- 6a610230bb1c5ccee1949e87 | vod | 2026-07-22 | NK TRNJE | JUNIORI 1 | NK TRNJE JUNIORI 1 vs RUDEŠ | grb1=da grb2=da | logo kategorije=ne | nađeno: RUDEŠ -> NK RUDEŠ
-- 6a5bc76daff4eb7873f8f390 | vod | 2026-07-18 | PRVENSTVO SVITA NA MALE BRANKE 2026 | PRVENSTVO SVITA NA MALE BRANKE | SVILAJA vs MRSIKA | grb1=da grb2=inicijali | logo kategorije=ne | nađeno: SVILAJA -> popis zamjena: svilaj.png
-- 6a2e45e6eddf5addadd68926 | vod | 2026-06-13 | NK TRNJE | KADETI 1 | NK TRNJE vs NK CIBALIJA | grb1=da grb2=da | logo kategorije=ne | nađeno: NK CIBALIJA -> popis zamjena: cibalia.png
-- 6a2e44dceddf5addadd686bd | vod | 2026-06-13 | NK TRNJE | KADETI 1 | NK TRNJE vs NK CIBALIJA | grb1=da grb2=da | logo kategorije=ne | nađeno: NK CIBALIJA -> popis zamjena: cibalia.png
-- 6a2d5f0fd9aa80e8643b1e7c | vod | 2026-06-13 | NK TRNJE | KADETI 1 | NK TRNJE vs NK CIBALIJA | grb1=da grb2=da | logo kategorije=ne | nađeno: NK CIBALIJA -> popis zamjena: cibalia.png
-- 6a2d5beed9aa80e8643b13b0 | vod | 2026-06-13 | NK TRNJE | KADETI 1 | NK TRNJE vs NK CIBALIJA | grb1=da grb2=da | logo kategorije=ne | nađeno: NK CIBALIJA -> popis zamjena: cibalia.png
-- 6a23cefe328c2c9ac80cb387 | vod | 2026-06-06 | NK TRNJE | MLAĐI PIONIRI 1 | NK TRNJE vs NK MLADOST Z. | grb1=da grb2=da | logo kategorije=ne | nađeno: NK MLADOST Z. -> popis zamjena: NK MLADOST ZABOK
-- 6a13243172543e3c3ee7611a | vod | 2026-05-24 | NK TRNJE | KADETI 1 | NK TRNJE KADETI vs NK MEĐIMURJE KADETI | grb1=da grb2=da | logo kategorije=ne | nađeno: NK MEĐIMURJE KADETI -> popis zamjena: medjimurje.png
-- 6a13224eaf3857447d64ba86 | vod | 2026-05-24 | NK TRNJE | KADETI 1 | NK TRNJE JUNIORI vs NK MEĐIMURJE JUNIORI | grb1=da grb2=da | logo kategorije=ne | nađeno: NK MEĐIMURJE JUNIORI -> popis zamjena: medjimurje.png
-- 6a12a783ea4732611e0954dd | vod | 2026-05-24 | NK TRNJE | KADETI 1  ·  JUNIORI 1 | NK TRNJE vs NK MEĐIMURJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK MEĐIMURJE -> popis zamjena: medjimurje.png
-- 6a0caa8060bbcb50c9cfa16e | vod | 2026-05-19 | NK TRNJE | ZAGIĆI 1 | NK KUSTOSIJA vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK KUSTOSIJA -> NK KUSTOŠIJA
-- 6a0ca8e91ce5740cfa791c52 | vod | 2026-05-19 | NK TRNJE | ZAGIĆI 2 | NK KUSTOSIJA vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK KUSTOSIJA -> NK KUSTOŠIJA
-- 6a0c792a1ce5740cfa77fb43 | vod | 2026-05-19 | NK TRNJE | ZAGIĆI 2 | NK KUSTOSIJA vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK KUSTOSIJA -> NK KUSTOŠIJA
-- 6a0ae4b65937fdd06dc41573 | vod | 2026-05-17 | NK TRNJE | JUNIORI 1 | NK GRANIČAR (Đ) vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK GRANIČAR (Đ) -> popis zamjena: granicar_djurdjevac.png
-- 6a0ae19bf5f459a83c47c2d7 | vod | 2026-05-17 | NK TRNJE | KADETI 1 | NK GRANIČAR (Đ) vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK GRANIČAR (Đ) -> popis zamjena: granicar_djurdjevac.png
-- 6a098d2d5f55482feeff07a7 | vod | 2026-05-17 | NK TRNJE | KADETI 1  ·  JUNIORI 1 | NK GRANIČAR (Đ) vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK GRANIČAR (Đ) -> popis zamjena: granicar_djurdjevac.png
-- 6a08e2a25f55482feefcb3c4 | vod | 2026-05-16 | DALMATINKO CUP | U-12 (2014)  ·  U-13 (2013) | PRO JUNIOR KAMP vs KOPER | grb1=inicijali grb2=da | logo kategorije=ne | nađeno: KOPER -> popis zamjena: koper.png
-- 6a0753885937fdd06db46973 | vod | 2026-05-15 | DALMATINKO CUP | U-12 (2014)  ·  U-13 (2013) | RAVNICE vs ARZIGNANO | grb1=da grb2=da | logo kategorije=ne | nađeno: RAVNICE -> NK RAVNICE; ARZIGNANO -> popis zamjena: arzignano.png
-- 6a00c29b815d9e15c058ddc5 | vod | 2026-05-09 | NK TRNJE | SENIORI | NK USKOK vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK USKOK -> popis zamjena: uskok.png
-- 6a007011a6e8c18628208677 | vod | 2026-05-10 | NK TRNJE | ZAGIĆI 1 | NK SESVETSKI KRALJEVAC vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK SESVETSKI KRALJEVAC -> popis zamjena: sesvetski_kraljevec.png
-- 6a006eff45293e1f5e821893 | vod | 2026-05-10 | NK TRNJE | ZAGIĆI 2 | NK SESVETSKI KRALJEVAC vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK SESVETSKI KRALJEVAC -> popis zamjena: sesvetski_kraljevec.png
-- 69ff94ece01bec892a3cf035 | vod | 2026-05-09 | NK TRNJE | LIMAČI 1 | NK SESVETSKI KRALJEVAC vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK SESVETSKI KRALJEVAC -> popis zamjena: sesvetski_kraljevec.png
-- 69ff92b8a6e8c186281d35ef | vod | 2026-05-09 | NK TRNJE | LIMAČI 2 | NK SESVETSKI KRALJEVAC vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK SESVETSKI KRALJEVAC -> popis zamjena: sesvetski_kraljevec.png
-- 69ed17643d2ea89868009acd | vod | 2026-04-25 | NK ĆIRO ACADEMY |  | LIMAČI 2015 A - ĆIRO ACADEMY vs NK STUDENSKI GRAD | grb1=da grb2=da | logo kategorije=ne | nađeno: NK STUDENSKI GRAD -> popis zamjena: studentski_grad.png
-- 69e693509300a54fb3946dfb | vod | 2026-04-19 | UMAG TROPHY | U14 | SOROKSÁR SC vs NK TRIGLAV KRANJ / ŠD PREDDVOR | grb1=da grb2=da | logo kategorije=ne | nađeno: SOROKSÁR SC -> popis zamjena: soroksar.png; NK TRIGLAV KRANJ / ŠD PREDDVOR -> popis zamjena: triglav_kranj.png
-- 69e49d327a103c99b7190505 | vod | 2026-04-18 | UMAG TROPHY | U14 | NK TRIGLAV KRANJ / ŠD PREDDVOR vs NK IVANČNA GORICA | grb1=da grb2=da | logo kategorije=ne | nađeno: NK TRIGLAV KRANJ / ŠD PREDDVOR -> popis zamjena: triglav_kranj.png; NK IVANČNA GORICA -> popis zamjena: ivancna_gorica.png
-- 69e4970a0c01ddaa2e3f39c3 | vod | 2026-04-18 | UMAG TROPHY |  | U13_MONORI SE vs NK MARIBOR TABOR | grb1=da grb2=da | logo kategorije=ne | nađeno: U13_MONORI SE -> popis zamjena: monor.png
-- 69e492257a103c99b718c76f | vod | 2026-04-18 | UMAG TROPHY |  | U14_NK IVANČNA GORICA vs TSV HARTBERG WEISS | grb1=da grb2=da | logo kategorije=ne | nađeno: U14_NK IVANČNA GORICA -> popis zamjena: ivancna_gorica.png; TSV HARTBERG WEISS -> popis zamjena: hartberg.png
-- 69e48d707a103c99b718ad8c | vod | 2026-04-18 | UMAG TROPHY |  | U13_NK VRHNIKA ZLATI vs NK RUDAR TRBOVLJE | grb1=da grb2=da | logo kategorije=ne | nađeno: U13_NK VRHNIKA ZLATI -> popis zamjena: vrhnika.png
-- 69e4886d9300a54fb389bf30 | vod | 2026-04-18 | UMAG TROPHY |  | U14_SOROKSÁR SC vs FC DRITA | grb1=da grb2=da | logo kategorije=ne | nađeno: U14_SOROKSÁR SC -> popis zamjena: soroksar.png
-- 69e345517a103c99b71145f4 | vod | 2026-04-17 | UMAG TROPHY | U14 | NK TRIGLAV KRANJ / ŠD PREDDVOR vs CSF CARMAGNOLA | grb1=da grb2=da | logo kategorije=ne | nađeno: NK TRIGLAV KRANJ / ŠD PREDDVOR -> popis zamjena: triglav_kranj.png; CSF CARMAGNOLA -> popis zamjena: carmagnola.png
-- 69e337a9f78410d364bb3d19 | vod | 2026-04-17 | UMAG TROPHY | U14 | TSV HARTBERG WEISS vs NK TRIGLAV KRANJ / ŠD PREDDVOR | grb1=da grb2=da | logo kategorije=ne | nađeno: TSV HARTBERG WEISS -> popis zamjena: hartberg.png; NK TRIGLAV KRANJ / ŠD PREDDVOR -> popis zamjena: triglav_kranj.png
-- 69c85150e601ec85e64adcd0 | vod | 2026-03-28 | NK ZADARNOVA | ZADARNOVA | NK JESENICE vs NK ZADARNOVA | grb1=da grb2=da | logo kategorije=ne | nađeno: NK JESENICE -> popis zamjena: jesenice.png
-
-Odobreni ID-evi (--id): 5. Bez --id se ništa ne šalje.
-
-## Ostaju inicijali (imena: 7)
-- DU TALENT (nema ekipe s grbom): 1
-- NK HD (prekratko ime): 1
-- MRSIKA (nema ekipe s grbom): 1
-- TEAM A (nema ekipe s grbom): 1
-- TEAM B (nema ekipe s grbom): 1
-- PRO JUNIOR KAMP (nema ekipe s grbom): 1
-- NK DINAMO (drugi prefiks: ŽNK DINAMO): 1
-
-## Postavljeno (5)
-- prepravak grba: 6ad150456ed687ca448f4441 | vod | 2026-10-15 | PRVI KORACI | GODIŠTE 2018 | NK VRAPČE 2018 vs NK RAVNE NJIVE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK RAVNE NJIVE -> popis zamjena: ravne_njive.png
-- prepravak grba: 6a5bc76daff4eb7873f8f390 | vod | 2026-07-18 | PRVENSTVO SVITA NA MALE BRANKE 2026 | PRVENSTVO SVITA NA MALE BRANKE | SVILAJA vs MRSIKA | grb1=da grb2=inicijali | logo kategorije=ne | nađeno: SVILAJA -> popis zamjena: svilaj.png
-- prepravak grba: 6a0ae4b65937fdd06dc41573 | vod | 2026-05-17 | NK TRNJE | JUNIORI 1 | NK GRANIČAR (Đ) vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK GRANIČAR (Đ) -> popis zamjena: granicar_djurdjevac.png
-- prepravak grba: 6a0ae19bf5f459a83c47c2d7 | vod | 2026-05-17 | NK TRNJE | KADETI 1 | NK GRANIČAR (Đ) vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK GRANIČAR (Đ) -> popis zamjena: granicar_djurdjevac.png
-- prepravak grba: 6a098d2d5f55482feeff07a7 | vod | 2026-05-17 | NK TRNJE | KADETI 1  ·  JUNIORI 1 | NK GRANIČAR (Đ) vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne | nađeno: NK GRANIČAR (Đ) -> popis zamjena: granicar_djurdjevac.png
+## Postavljeno (0)
 
 ## Preskočeno
+- isTest: 701
+  - 6b1061ce0f302394826d363f | 2026-12-02 | test 2 82
+  - 6b105cc9464f0606afc8cc83 | 2026-12-02 | test 82 lan
+  - 6b104a63464f0606afc80723 | 2026-12-02 | Test vs Test
+  - 6b1043640f302394826bdd66 | 2026-12-02 | test
+  - 6b0d4d5d4241d7591e4bcda3 | 2026-11-30 | NK Rudeš
+  - 6b0b42b65c2687b7a3d636db | 2026-11-28 | TEST REZ 2 · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
+  - 6b0b3e8b49219efd133442cf | 2026-11-28 | TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
+  - 6b0af0c049219efd13317b83 | 2026-11-28 | NK TRNJE vs NK USKOK
+  - 6b0aee125c2687b7a3d34d8f | 2026-11-28 | NK TRNJE vs NK USKOK
+  - 6b0ad2e049219efd13307da5 | 2026-11-28 | HŠK POSUŠJE vs Siroki/Zrinjski
+- bez kategorije: 122
+  - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
+  - 6aef48ca1c345bc879753807 | 2026-11-07 | Centa vs CENTAR
+  - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
+  - 6aef3ef1e368a33f9424bab7 | 2026-11-07 | Trnje vs Desno
+  - 6aef1ec828383b27a248139c | 2026-11-07 | Centarvs CENTAR
+  - 6ad2cb007d2378c4cf12b99e | 2026-10-16 | NK MARIBOR  vs NK VRAPČE
+  - 6ad0b8564ebc16749ddc5bc8 | 2026-10-14 | HNK ORIJENT vs NK OPATIJA
+  - 6ace74b0bcf744f0c55e3188 | 2026-10-04 | HNK ORIJENT vs NK HRVATSKI DRAGOVOLJAC
+  - 6ace15ef01321ceb5934695a | 2026-10-10 | NK ADRIATIC vs NK JUNAK
+  - 6acb1b3c665aaaba3a265862 | 2026-09-18 | FK VOJVODINA vs NK USKOK KLIS
+- nisu prepoznate dvije prave ekipe: 33
+  - 6b02adc1005fbcb88578b7f5 | 2026-11-21 | HNK ZADAR vs Other [HNK ZADAR / Other]
+  - 6aafd8713303db541fbff211 | 2026-09-20 | Pitch 2 vs Teren 2 [PITCH 2 / TEREN 2]
+  - 6aafce84008bf65605f456fc | 2026-09-20 | Pitch 1 vs Teren 1 [PITCH 1 / TEREN 1]
+  - 6aaf85f2caf1e2a1c452c00b | 2026-09-20 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
+  - 6aaf8288262b31d9741e375c | 2026-09-20 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
+  - 6aae8025008bf65605eab4e1 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
+  - 6aae7fcb9c2286fdcd8eac02 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
+  - 6aae79b7008bf65605ea7ff4 | 2026-09-19 | NK Trnje vs b [NK Trnje / b]
+  - 6aae2e059c2286fdcd8c0d12 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
+  - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
+- Dobermann (svoj stil): 6
+  - 6b11fe0108901fcd3d3c19fe | 2026-12-06 | 2019 B2 · NK TRNOVČICA vs NK ZAPRUĐE
+  - 6b11fe01283268ef6847911e | 2026-12-06 | 2017 B1 · NK KOBRE SAMOBOR A vs NK ODRA A
+  - 6b11fe01283268ef68479106 | 2026-12-06 | 2017 B1 · NK MLADOST (B) B vs NK JARUN PLAVI
+  - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
+  - 6b11fe00283268ef684790ed | 2026-12-05 | 2019 B2 · NK ZELENGAJ B vs NK ZAPRUĐE
+  - 6b11fd50283268ef68478cc5 | 2026-12-05 | 2017 B2 · NK JARUN BIJELI vs NK TRNJE C
 
 ## Greške (0)
-
-Pregled (16 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_prepravak.jpg
