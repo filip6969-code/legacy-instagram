@@ -1,10 +1,9 @@
-## sakrij_testove: DRY
+## sakrij_testove: APPLY
 
-- Vrijeme: 2026-12-03 01:12 UTC, limit 20
-- Pregledano evenata: 5415 (vod: 4775, deleted: 328, moving-to-vod: 312)
-- Već isTest: true: 792
+- Vrijeme: 2026-12-04 03:11 UTC, limit 20
+- Pregledano evenata: 5428 (vod: 4775, deleted: 328, moving-to-vod: 313, upcoming: 12)
+- Već isTest: true: 793
 - SAKRIJ: 0, SUMNJIVO: 278, ZADRZI: 0
-- DRY: ništa nije poslano u Pixellot.
 
 ### SAKRIJ (0)
 
