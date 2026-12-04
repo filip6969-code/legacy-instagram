@@ -136,6 +136,35 @@ def fuzzy_logo(name, idx, zenski=()):
     return cands[0][2], cands[0][1]
 
 
+def ucitaj_zamjene(put):
+    """Ručne zamjene grbova: {ime ekipe kako piše u eventu: grb}. Grb je fajl u mapi uz popis (podaci/grbovi/x.png)
+    ili "=IME EKIPE" iz Teams. Može biti popis, prvi koji postoji vrijedi. Ključ se uspoređuje bez kvačica i razmaka."""
+    if not put or not os.path.exists(put):
+        return {}
+    with open(put, encoding='utf-8') as f:
+        d = json.load(f)
+    mapa = os.path.dirname(put)
+    out = {}
+    for ime, v in d.items():
+        if ime.startswith('_'):
+            continue
+        out[fullkey(ime)] = [x if x.startswith('=') else os.path.join(mapa, *x.split('/')) for x in (v if isinstance(v, list) else [v])]
+    return out
+
+
+def zamjena_logo(name, zamjene, idx):
+    """(grb, opis) po ručnom popisu, ili (None, None). Fajl mora postojati, ekipa iz Teams mora imati grb."""
+    for x in zamjene.get(fullkey(name)) or []:
+        if x.startswith('='):
+            fk = fullkey(x[1:])
+            hit = next((c for cs in idx.values() for c in cs if c[0] == fk), None)
+            if hit:
+                return hit[2], 'popis zamjena: ' + hit[1]
+        elif os.path.exists(x):
+            return x, 'popis zamjena: ' + os.path.basename(x)
+    return None, None
+
+
 def vec_napravljeni(*logovi):
     """ID-evi kojima je robot već uspješno postavio thumbnail: stari logs/thumbs.jsonl i novi dnevnik."""
     ids = set()
@@ -159,8 +188,8 @@ def vec_napravljeni(*logovi):
 
 # ---------- ekipe i grbovi (API, cache za jedan run) ----------
 class Ekipe:
-    def __init__(self, px, mains, zenski, biljeska):
-        self.px, self.zenski, self.biljeska = px, zenski, biljeska
+    def __init__(self, px, mains, zenski, biljeska, zamjene=None):
+        self.px, self.zenski, self.biljeska, self.zamjene = px, zenski, biljeska, zamjene or {}
         self.cache, self._idx = {}, None
         self.klubovi = [(v.get('name'), cat_logo(v)) for v in mains]
         self.club_logos = {norm(n): u for n, u in self.klubovi if u}
@@ -228,7 +257,9 @@ class Ekipe:
         return None
 
     def fuzzy(self, name):
-        return fuzzy_logo(name, self.idx(), self.zenski)
+        """Prvo ručni popis zamjena, pa traženje bez prefiksa i kvačica."""
+        u, m = zamjena_logo(name, self.zamjene, self.idx()) if self.zamjene else (None, None)
+        return (u, m) if u else fuzzy_logo(name, self.idx(), self.zenski)
 
     def logo_for(self, name, url, main_name, main_logo):
         return self.logo_exact(name, url, main_name, main_logo) or self.fuzzy(name)[0]
@@ -263,7 +294,7 @@ def pokreni(px, dn, cfg, argv):
     cats = {k['id']: atributi(k) for k in px.sve('/categories')}
     mains = [v for v in cats.values() if (v.get('type') or '') == 'main']
     main_names = {norm(v.get('name')) for v in mains}
-    ek = Ekipe(px, mains, c.get('zenski_prefiksi', ['ŽNK']), biljeske.append)
+    ek = Ekipe(px, mains, c.get('zenski_prefiksi', ['ŽNK']), biljeske.append, ucitaj_zamjene(postavke.put(c.get('zamjene_grbova', 'legacy_auto/podaci/grbovi/zamjene.json'))))
     evs = px.eventi(najvise=arg.scan)
     napravljeni = vec_napravljeni(postavke.put(c.get('stari_log', 'logs/thumbs.jsonl')), dn.put('thumbs.jsonl'))
 

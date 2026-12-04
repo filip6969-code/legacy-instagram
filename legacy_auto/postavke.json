@@ -47,7 +47,8 @@
     "statuses": ["upcoming", "vod"],
     "preskoci_main": {"6b012f9b6b9d6b74e643af15": "Dobermann (svoj stil)", "6b09f832efeb8f2557544744": "LEGACY TEST"},
     "prednost_main": ["2. NL"],
-    "logo_kategorije": {"ukljucen": true, "velicina": 300, "prozirnost": 0.22},
+    "logo_kategorije": {"ukljucen": true, "polozaj": "naslov", "velicina": 76, "prozirnost": 1.0},
+    "zamjene_grbova": "legacy_auto/podaci/grbovi/zamjene.json",
     "zenski_prefiksi": ["ŽNK"],
     "assets": "tools/thumb_auto/assets",
     "stari_log": "logs/thumbs.jsonl"

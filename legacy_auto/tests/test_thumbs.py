@@ -142,6 +142,27 @@ class Pravila(unittest.TestCase):
             self.assertEqual(T.vec_napravljeni(staro, novo, os.path.join(d, 'nema.jsonl')), {'a', 'c', 'e'})
 
 
+class Zamjene(unittest.TestCase):
+    def test_popis_zamjena(self):
+        with tempfile.TemporaryDirectory() as d:
+            Image.new('RGBA', (10, 10)).save(os.path.join(d, 'hajduk.png'))
+            put = os.path.join(d, 'zamjene.json')
+            with open(put, 'w', encoding='utf-8') as f:
+                json.dump({'_opis': 'x', 'HNK HAJDUK(S)': 'hajduk.png', 'DINAMO': ['dinamo_zagreb.png', '=ŽNK DINAMO'], 'RIJEKA': 'rijeka.png'}, f)
+            z = T.ucitaj_zamjene(put)
+            idx = {'DINAMO': [('ZNKDINAMO', 'ŽNK DINAMO', 'https://cdn/dinamo.png')]}
+            self.assertEqual(T.zamjena_logo('hnk hajduk (s)', z, idx)[0], os.path.join(d, 'hajduk.png'))
+            self.assertEqual(T.zamjena_logo('DINAMO', z, idx)[0], 'https://cdn/dinamo.png')   # fajla nema, ide ekipa iz Teams
+            self.assertEqual(T.zamjena_logo('RIJEKA', z, idx), (None, None))                  # fajla nema
+            self.assertEqual(T.zamjena_logo('NK DINAMO', z, idx), (None, None))               # nije na popisu
+            self.assertEqual(T.ucitaj_zamjene(os.path.join(d, 'nema.json')), {})
+
+    def test_stvarni_popis_se_ucitava(self):
+        z = T.ucitaj_zamjene(postavke.put(postavke.ucitaj()['thumbs']['zamjene_grbova']))
+        self.assertIn(T.fullkey('DINAMO'), z)
+        self.assertNotIn(T.fullkey('_opis'), z)
+
+
 class Slika(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -171,7 +192,8 @@ class Slika(unittest.TestCase):
         l, grb = g['logo_kategorije'], g['grb1']
         vel = self.cfg['thumbs']['logo_kategorije']['velicina']
         self.assertLessEqual(max(l[2] - l[0], l[3] - l[1]), min(vel, max(grb[2] - grb[0], grb[3] - grb[1])))
-        self.assertEqual(((l[0] + l[2]) // 2, (l[1] + l[3]) // 2), (960, 520))   # na sredini, iza VS
+        self.assertLess(l[3], g['oznaka'][1])        # na vrhu, iznad oznake generacije
+        self.assertLess(l[2], 960)                   # lijevo uz naziv kategorije
         for k in ('grb1', 'grb2', 'ime1', 'ime2', 'oznaka'):
             self.assertFalse(G.sijece(l, g[k]), k)   # logo ne dira grbove, imena ni oznaku generacije
 
@@ -184,9 +206,10 @@ class Slika(unittest.TestCase):
     def test_logo_iskljucen_i_prevelik(self):
         cfg = dict(self.cfg, thumbs=dict(self.cfg['thumbs'], logo_kategorije={'ukljucen': False}))
         self.assertNotIn('logo_kategorije', G.slozi(self.ev(), cfg)[1])
-        cfg['thumbs']['logo_kategorije'] = {'ukljucen': True, 'velicina': 999, 'prozirnost': 0.5}
+        cfg['thumbs']['logo_kategorije'] = {'ukljucen': True, 'polozaj': 'sredina', 'velicina': 999, 'prozirnost': 0.5}
         l = G.slozi(self.ev(), cfg)[1]['logo_kategorije']
         self.assertEqual(max(l[2] - l[0], l[3] - l[1]), G.GRB)   # nikad veći od grba ekipe
+        self.assertEqual(((l[0] + l[2]) // 2, (l[1] + l[3]) // 2), (960, 520))   # stari način: na sredini, iza VS
 
     def test_u_zoni_hvata_stari_raspored(self):
         # stari gen_match_thumb.py: ime domaćina na y 815 (okvir do 851), datum centriran (lijevi rub 604)
@@ -281,7 +304,7 @@ class Tok(unittest.TestCase):
                 self.assertEqual(im.size, (1920, 1080))
         self.assertTrue(os.path.exists(os.path.join(self.out, 'thumbs_pregled.jpg')))
         self.assertFalse(os.path.exists(os.path.join(self.out, 'thumbs.jsonl')))
-        self.assertIn(f'{E_NOVI} | vod | 2026-11-30 | NK TRNJE | KADETI 1 | NK TRNJE vs DINAMO | grb1=da grb2=inicijali | logo kategorije=da', md)
+        self.assertIn(f'{E_NOVI} | vod | 2026-11-30 | NK TRNJE | KADETI 1 | NK TRNJE vs DINAMO | grb1=da grb2=da | logo kategorije=da', md)   # DINAMO s popisa zamjena
         self.assertIn(f'{E_NL} | upcoming | 2026-11-30 | 2. NL KADETI I JUNIORI |  | NK ADRIATIC vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne', md)
         for razlog in ('- isTest: 1', '- Dobermann (svoj stil): 1', '- bez kategorije: 1', '- nisu prepoznate dvije prave ekipe: 1', '## Planirano (2)', '## Greške (0)'):
             self.assertIn(razlog, md)
@@ -356,10 +379,19 @@ class Tok(unittest.TestCase):
     def test_prepravak_zenski_klub_ostaje_na_inicijalima(self):
         self.api.eventi[E_STARI]['name'] = 'NK TRNJE vs DINAMO'
         self.api.eventi[E_STARI]['gameInfo']['team2'] = 'DINAMO'
+        self.cfg = dict(self.cfg, thumbs=dict(self.cfg['thumbs'], zamjene_grbova='nema/zamjene.json'))   # bez popisa zamjena
         rc, _, md = self.run_robot('apply', '--prepravak', '--id', E_STARI)
         self.assertEqual(self.api.pisanja(), [])
         self.assertIn('## Za prepravak (0)', md)
         self.assertIn('- DINAMO (ženski klub: ŽNK DINAMO): 1', md)
+
+    def test_prepravak_dinamo_s_popisa_zamjena(self):
+        self.api.eventi[E_STARI]['name'] = 'NK TRNJE vs DINAMO'
+        self.api.eventi[E_STARI]['gameInfo']['team2'] = 'DINAMO'
+        rc, _, md = self.run_robot('dry', '--prepravak')
+        self.assertEqual(self.api.pisanja(), [])
+        self.assertIn('## Za prepravak (1)', md)
+        self.assertIn('nađeno: DINAMO -> popis zamjena:', md)
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-"""Thumbnail utakmice: grb vs grb, iza osjenčano ime kategorije i mali logo kategorije.
+"""Thumbnail utakmice: grb vs grb, iza osjenčano ime kategorije, mali logo kategorije uz naziv na vrhu.
 Samo crta sliku (preneseno iz tools/thumb_auto/gen_match_thumb.py). Slanje u Pixellot radi thumbs.py."""
 import colorsys, functools, hashlib, io, os, re, tempfile, urllib.request, zoneinfo
 
@@ -266,20 +266,35 @@ def slozi(ev, cfg=None):
     c1, c2 = dominant(L1), dominant(L2)
     g = {}
     cy = 520
-    # logo kategorije: mali, proziran, na sredini iza VS
+    # logo kategorije: mala značka lijevo uz naziv kategorije na vrhu (polozaj "naslov", zadano)
+    # ili stari način, proziran na sredini iza VS (polozaj "sredina")
     lk = c.get('logo_kategorije') or {}
     K = safe_logo(ev.get('logo_kategorije')) if lk.get('ukljucen', True) else None
+    sredina = lk.get('polozaj', 'naslov') == 'sredina'
     kxy = None
     if K:
-        v = min(int(lk.get('velicina', 300)), GRB)
+        v = min(int(lk.get('velicina', 300 if sredina else 76)), GRB)
         K = fit(K, v, v)
-        K.putalpha(K.getchannel('A').point(lambda a: int(a * float(lk.get('prozirnost', 0.22)))))
+        alfa = float(lk.get('prozirnost', 0.22 if sredina else 1.0))
+        if alfa < 1:
+            K.putalpha(K.getchannel('A').point(lambda a: int(a * alfa)))
+    fn = font('BarlowCondensed-SemiBold', 48)
+    tw, gap = spaced_w(main, fn, 10), 24
+    tcx = W // 2
+    if K and sredina:
         kxy = (W // 2 - K.size[0] // 2, cy - K.size[1] // 2)
+    elif K:
+        tcx = round(W / 2 + (K.size[0] + gap) / 2)
+        tb = fn.getbbox(main)
+        kxy = (round(tcx - tw / 2 - gap - K.size[0]), 62 + (tb[1] + tb[3]) // 2 - K.size[1] // 2)
+    if K:
         g['logo_kategorije'] = kxy + (kxy[0] + K.size[0], kxy[1] + K.size[1])
-    img = background(ev.get('ghost') or GHOST.get(main, main), c1, c2, K, kxy)
+    img = background(ev.get('ghost') or GHOST.get(main, main), c1, c2, K if sredina else None, kxy)
+    if K and not sredina:
+        img.alpha_composite(K, kxy)
     d = ImageDraw.Draw(img)
     # vrh: puno ime kategorije + generacija
-    spaced(d, W // 2, 62, main, font('BarlowCondensed-SemiBold', 48), (235, 235, 235), 10)
+    spaced(d, tcx, 62, main, fn, (235, 235, 235), 10)
     if label:
         f = font('BarlowCondensed-Bold', 46)
         tw = spaced_w(label, f, 5)

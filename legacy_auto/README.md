@@ -21,7 +21,7 @@ Pixellot login traži tajne `PIXELLOT_EMAIL` i `PIXELLOT_PASSWORD` iz okoline. O
 | robot | što radi |
 |---|---|
 | sakrij_testove | testnim eventima stavlja isTest true (ništa ne briše) |
-| thumbs | thumbnail grb vs grb s logom kategorije, samo gdje nema vlastitog |
+| thumbs | thumbnail grb vs grb, mali logo kategorije uz naziv na vrhu, samo gdje nema vlastitog. Ručne zamjene grbova (DINAMO, HAJDUK, RIJEKA...) su u `podaci/grbovi/zamjene.json` |
 | stories | Instagram storyji (pregled dana, story utakmice) |
 | unos | Tonijev raspored (docx, csv, txt): provjera, plan dugih evenata, tek onda unos. Već unesen event ne stvara ponovno. `--najvise N` za probu, `--upisi` za žive fajlove robota, `--stranica` upiše i javnu stranicu rasporeda (docs/raspored), grbovi su u `podaci/grbovi-dobermann.json`, `--popis-ekipa` ispiše ekipe iz Pixellota kojih nema u našem popisu (samo čitanje) |
 | cijeli_prijenosi | dugi live nakon kraja ide u CIJELI PRIJENOSI |
