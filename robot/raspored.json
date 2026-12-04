@@ -369,30 +369,12 @@
   "oldEventId": "6b08630ed74831ce221029b8"
  },
  {
-  "start": "2026-12-05T07:15:00Z",
-  "group": "2017 B2",
-  "home": "NK JARUN BIJELI",
-  "away": "NK TRNJE C",
-  "homeId": "6b06071e5c2687b7a3b168ee",
-  "awayId": "6b06072e5c2687b7a3b169f4",
-  "oldEventId": null
- },
- {
-  "start": "2026-12-05T07:50:00Z",
+  "start": "2026-12-05T08:25:00Z",
   "group": "2017 B2",
   "home": "NK JARUN BIJELI",
   "away": "NK LUČKO B",
   "homeId": "6b06071e5c2687b7a3b168ee",
   "awayId": "6b0607240c8e9b9501ec07e5",
-  "oldEventId": null
- },
- {
-  "start": "2026-12-05T08:25:00Z",
-  "group": "2017 B2",
-  "home": "NK VELIKA MLAKA",
-  "away": "NK TRNJE C",
-  "homeId": "6b0607306b3807bf16c10b78",
-  "awayId": "6b06072e5c2687b7a3b169f4",
   "oldEventId": null
  },
  {
@@ -424,11 +406,11 @@
  },
  {
   "start": "2026-12-05T10:45:00Z",
-  "group": "2018 A",
-  "home": "NK DUGO SELO A",
-  "away": "NK JARUN",
-  "homeId": "6b06071b5c2687b7a3b16864",
-  "awayId": "6af6d2f5edb17ccfdbef51f3",
+  "group": "PAUZA do 12:20",
+  "home": "ZIMSKA LIGA DOBERMANN",
+  "away": "CIJELI PRIJENOS",
+  "homeId": "6b0dab19f6d34768b62f9911",
+  "awayId": "6b0dab1c5c2687b7a3e7c996",
   "oldEventId": null
  },
  {
