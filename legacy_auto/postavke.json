@@ -1,5 +1,5 @@
 {
-  "apply_dozvoljen": ["unos"],
+  "apply_dozvoljen": ["unos", "thumbs"],
   "sve_dry": ["sakrij_testove", "thumbs", "cijeli_prijenosi", "fix_vods", "ekipe_live", "unos", "cuvar", "stories"],
 
   "javni_api": "https://legacysports.watch.pixellot.tv/api/event/list",
