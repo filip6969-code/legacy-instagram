@@ -1,6 +1,6 @@
 {
  "mode": "apply",
- "start": "2026-12-04T19:49:01.740548+00:00",
+ "start": "2026-12-04T20:17:32.295319+00:00",
  "notes": [
   "MODE apply LIMIT 50 SCAN 0",
   "kategorije: 270 paging: offset",
@@ -891,7 +891,7 @@
   "moving-to-vod": 313,
   "deleted": 328
  },
- "end": "2026-12-04T19:49:16.180418+00:00",
+ "end": "2026-12-04T20:18:19.479040+00:00",
  "counts": {
   "pregledano": 5435,
   "napravljeno": 0,
