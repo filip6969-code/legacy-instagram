@@ -41,6 +41,8 @@ def http(method, url, body=None, headers=None):
             return e.code, json.loads(txt)
         except Exception:
             return e.code, {'raw': txt[:300]}
+    except Exception as e:  # mreža, timeout, loš JSON: robot ne smije pasti, vrati grešku kao HTTP 599
+        return 599, {'raw': f'{type(e).__name__}: {e}'[:300]}
 
 
 def find_token(obj):
@@ -129,13 +131,35 @@ def active_event(cfg, now):
     return None
 
 
-def event_teams(eid):
+def event_state(eid):
+    """(atributi ili None, HTTP status)."""
     s, d = api('GET', f'/events/{eid}')
-    if s >= 300:
-        return None, None, s
-    a = d['data']['attributes']
+    try:
+        return (d['data']['attributes'] if s < 300 else None), s
+    except (KeyError, TypeError):
+        return None, 599
+
+
+def teams_of(a):
+    g = (a or {}).get('gameInfo') or {}
+    return g.get('team1Id'), g.get('team2Id')
+
+
+STARO = os.path.join(HERE, 'stanje_prije.jsonl')  # ide u artefakt runa (robot.yml)
+
+
+def zapisi_staro(eid, a, m):
+    """Staro stanje eventa prije PATCH-a: u log runa i u jsonl. Ako zapis ne uspije, PATCH se ne šalje."""
     g = a.get('gameInfo') or {}
-    return (g.get('team1Id'), g.get('team2Id')), a.get('status'), s
+    red = {'t': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), 'id': eid, 'status': a.get('status'),
+           'name': a.get('name'), 'team1Id': g.get('team1Id'), 'team2Id': g.get('team2Id'),
+           'team1': g.get('team1'), 'team2': g.get('team2'), 'categories': a.get('categories'), 'novo': title(m)}
+    line = json.dumps(red, ensure_ascii=False, default=str)
+    log('STARO', line)
+    with open(STARO, 'a', encoding='utf-8') as f:
+        f.write(line + '\n')
+        f.flush()
+        os.fsync(f.fileno())
 
 
 MAIN_CAT = '6b012f9b6b9d6b74e643af15'
@@ -150,16 +174,31 @@ def title(m):
     return f"{m['group']} · {m['home']} vs {m['away']}"
 
 
+def sjelo(eid, m, s, full):
+    """Nakon PATCH-a 2xx: svježi GET i provjera da su ekipe (i naslov, ako je slan) stvarno u eventu."""
+    if s >= 300:
+        return False
+    time.sleep(1)
+    a, s2 = event_state(eid)
+    ok = a is not None and teams_of(a) == (m['homeId'], m['awayId']) and (not full or a.get('name') == title(m))
+    if not ok:
+        log(f'NIJE SJELO (GET {s2}): u eventu je', repr(a and a.get('name')), teams_of(a))
+    return ok
+
+
 def set_teams(eid, m):
     body = {'name': title(m), 'gameInfo': {'team1Id': m['homeId'], 'team2Id': m['awayId']}}
     if m['group'] in GROUPS:  # live se pojavi na stranici skupine koja trenutno igra
         body['categories'] = [{'main': MAIN_CAT, 'sub': [SEASON, GROUPS[m['group']]]}]
     s, d = api('PATCH', f'/events/{eid}', body)
-    if s >= 300:  # ako naslov ne prođe, barem ekipe
-        log('naslov odbijen, šaljem samo ekipe:', s)
+    ok = sjelo(eid, m, s, True)
+    if not ok:  # ako naslov ne prođe ili nije sjeo, barem ekipe
+        log('cijeli PATCH nije sjeo, šaljem samo ekipe:', s)
         s, d = api('PATCH', f'/events/{eid}', {'gameInfo': {'team1Id': m['homeId'], 'team2Id': m['awayId']}})
-    log(f"PATCH {s}: {m['home']} vs {m['away']} ({m['group']})" + ('' if s < 300 else f' {json.dumps(d)[:200]}'))
-    return s < 300
+        ok = sjelo(eid, m, s, False)
+    log(f"PATCH {s} {'OK' if ok else 'NIJE SJELO'}: {m['home']} vs {m['away']} ({m['group']})"
+        + ('' if s < 300 else f' {json.dumps(d)[:200]}'))
+    return ok
 
 
 def check():
@@ -192,26 +231,41 @@ def redispatch():
 def run():
     start = time.time()
     M = schedule()
-    last_day = max(m['day'] for m in M)
     login(force=True)
-    applied = {}
+    applied, fails, said = {}, {}, {}
     while True:
         now = dt.datetime.now(dt.timezone.utc)
-        cfg = load_cfg()
-        cur, todays = current_match(M, cfg, now)
-        ev = active_event(cfg, now)
-        eid = ev['id'] if ev else None
-        if cur and eid:
-            key = (eid, cur['homeId'], cur['awayId'])
-            if applied.get(eid) != key:
-                teams, status, s = event_teams(eid)
-                if teams == (cur['homeId'], cur['awayId']):
-                    applied[eid] = key
-                elif status in ('upcoming', 'initializing', 'live') or s >= 300:
-                    if set_teams(eid, cur):
+        try:
+            cfg = load_cfg()
+            cur, todays = current_match(M, cfg, now)
+            ev = active_event(cfg, now)
+            eid = ev['id'] if ev else None
+            if cur and eid:
+                key = (eid, cur['homeId'], cur['awayId'])
+                if applied.get(eid) != key:
+                    a, s = event_state(eid)
+                    ok = None
+                    if a is None:  # bez svježeg stanja nema PATCH-a: ne znamo je li event live ili vod
+                        log(f'GET eventa {eid} -> {s}, ne šaljem ništa, probam za 20 s')
+                        ok = False
+                    elif teams_of(a) == (cur['homeId'], cur['awayId']):
                         applied[eid] = key
-                else:
-                    log('event je', status, '- ne diram')
+                    elif a.get('status') in ('upcoming', 'initializing', 'live'):
+                        zapisi_staro(eid, a, cur)
+                        ok = set_teams(eid, cur)
+                        if ok:
+                            applied[eid] = key
+                    elif said.get(eid) != a.get('status'):
+                        said[eid] = a.get('status')
+                        log('event je', a.get('status'), '- ne diram')
+                    if ok is False:
+                        fails[eid] = fails.get(eid, 0) + 1
+                        if fails[eid] in (5, 15, 45):
+                            print(f'::error::event {eid}: ekipe {title(cur)} nisu postavljene {fails[eid]} puta zaredom', flush=True)
+                    elif ok:
+                        fails.pop(eid, None)
+        except Exception as x:  # jedan loš krug ne smije ugasiti robota usred prijenosa
+            log('GREŠKA u krugu:', type(x).__name__, x)
         # kraj: nakon zadnjeg dana i zadnje utakmice
         last = M[-1]['t'] + dt.timedelta(minutes=60)
         if now > last:

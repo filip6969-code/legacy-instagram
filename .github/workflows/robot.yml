@@ -35,3 +35,9 @@ jobs:
             *) echo "mode mora biti check ili run"; exit 1 ;;
           esac
           python robot/robot.py "$MODE_IN"
+      - uses: actions/upload-artifact@v4   # staro stanje eventa prije svakog PATCH-a
+        if: always()
+        with:
+          name: stanje-prije-${{ github.run_id }}
+          path: robot/stanje_prije.jsonl
+          if-no-files-found: ignore
