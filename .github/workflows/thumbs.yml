@@ -7,7 +7,7 @@ on:
     paths: ['tools/thumb_auto/**', '.github/workflows/thumbs.yml']
   workflow_dispatch:
     inputs:
-      mode: {description: 'dry, apply, redo-dry ili redo-apply (prazno = iz config.json)', default: ''}
+      mode: {description: 'dry ili apply (prazno = apply). Novi robot legacy_auto thumbs od 4.12.2026.', default: ''}
 permissions:
   contents: write
 concurrency:
@@ -27,7 +27,10 @@ jobs:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
           MODE: ${{ github.event.inputs.mode }}
-        run: python tools/thumb_auto/thumb_robot.py
+        run: |
+          # od 4.12.2026. novi robot (logo kategorije uz naziv, ručne zamjene grbova); stari tools/thumb_auto ostaje za povratak
+          case "${MODE:-apply}" in dry|apply) ;; *) echo "mode mora biti dry ili apply"; exit 1 ;; esac
+          python -X utf8 -m legacy_auto thumbs --mode "${MODE:-apply}"
       - name: Spremi izvjestaj i log
         if: always()
         run: |
@@ -35,6 +38,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add docs/thumbs/auto 2>/dev/null || true
           [ -f logs/thumbs.jsonl ] && git add logs/thumbs.jsonl || true
+          [ -d logs/v2 ] && git add logs/v2 || true
           git diff --cached --quiet && exit 0
           git commit -q -m "thumb robot: izvjestaj $(date -u +%FT%TZ)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
