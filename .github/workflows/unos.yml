@@ -2,7 +2,8 @@ name: unos rasporeda (Dobermann)
 # Raspored (.docx, .csv ili .txt) ubačen u mapu rasporedi/ na mainu:
 #   1. provjera (dry): ekipe, skupine, vremena, preklapanje i duplikati na kameri. Ništa se ne šalje.
 #   2. ako nema grešaka: unos čeka odobrenje (okolina pixellot-admin), pa stvori duge evente u Pixellotu
-#      i upiše robot/raspored.json i robot/robot.json, da robot za ekipe ima sve.
+#      i upiše robot/raspored.json i robot/robot.json, da robot za ekipe ima sve, te javnu stranicu rasporeda
+#      (docs/raspored/index.html i live.json).
 # Ništa se ne briše. Event koji već postoji s istim startom i krajem se ne stvara ponovno, pa je ponovljeni run bezopasan.
 # Kod robota je na grani automatizacija-v2 dok pull request nije mergean (korak "Kod robota").
 on:
@@ -65,7 +66,7 @@ jobs:
           DATOTEKA: ${{ steps.fajl.outputs.datoteka }}
           KAMERA_IN: ${{ github.event.inputs.kamera }}
         run: |
-          args=(--raspored "$DATOTEKA")
+          args=(--raspored "$DATOTEKA" --stranica)   # u dry samo ispiše što bi stranica dobila i kojim ekipama fali grb
           if [ -n "$KAMERA_IN" ]; then
             [[ "$KAMERA_IN" =~ ^[0-9]{1,3}$ ]] || { echo "kamera mora biti broj"; exit 1; }
             args+=(--kamera "$KAMERA_IN")
@@ -103,7 +104,7 @@ jobs:
           KAMERA_IN: ${{ github.event.inputs.kamera }}
         run: |
           [ -f "$DATOTEKA" ] || { echo "nema fajla: $DATOTEKA"; exit 1; }
-          args=(--raspored "$DATOTEKA" --upisi)
+          args=(--raspored "$DATOTEKA" --upisi --stranica)
           if [ -n "$NAJVISE_IN" ]; then
             [[ "$NAJVISE_IN" =~ ^[1-9][0-9]?$ ]] || { echo "najvise mora biti broj od 1 do 99"; exit 1; }
             args+=(--najvise "$NAJVISE_IN")
@@ -123,7 +124,7 @@ jobs:
         run: |
           git config user.name "legacy-auto"
           git config user.email "actions@users.noreply.github.com"
-          git add robot/robot.json robot/raspored.json
+          git add robot/robot.json robot/raspored.json docs/raspored/index.html docs/raspored/live.json
           [ -d logs/v2 ] && git add logs/v2
           git diff --cached --quiet && { echo "nema izmjena za spremiti"; exit 0; }
           git commit -q -m "unos rasporeda: $(basename "$DATOTEKA") $(date -u +%FT%TZ)"
