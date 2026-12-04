@@ -1,14 +1,14 @@
 {
  "mode": "apply",
- "start": "2026-12-04T09:01:57.720371+00:00",
+ "start": "2026-12-04T17:59:39.619561+00:00",
  "notes": [
   "MODE apply LIMIT 50 SCAN 0",
   "kategorije: 270 paging: offset",
   "kategorija primjer kljucevi: ['color', 'createdAt', 'id', 'isArchived', 'isHidden', 'logo', 'name', 'permission', 'posters', 'socialMediasLinks', 'tenant', 'type', 'updatedAt']",
-  "eventi: 5428 paging: offset",
-  "statusi: {'upcoming': 12, 'moving-to-vod': 313, 'vod': 4775, 'deleted': 328}",
-  "event primjer kljucevi: ['allowBettingMode', 'breakdownHighlights', 'categories', 'clubId', 'clubName', 'commerceType', 'correctAPSoccerHighlights', 'createdAt', 'createdBy', 'encoderProfile', 'endDateTime', 'extensions', 'externalStream', 'gameInfo', 'geoBlocking', 'graphics', 'highlights', 'integrations', 'isCoaching', 'isTest', 'location', 'mainBEId', 'media', 'metaData', 'mixerHighlights', 'mlPlayerHighlights', 'name', 'payment', 'permission', 'playerHighlights', 'plugins', 'ppvTickets', 'scoreboardLink', 'sponsorsBanners', 'startDateTime', 'status', 'streamConfig', 'streamTargets', 'streamType', 'system', 'tenant', 'thumbnails', 'updatedAt', 'urls', 'vas', 'vodCommerceType']",
-  "REZULTAT {\"pregledano\": 5428, \"napravljeno\": 0, \"preskoceno\": {\"Dobermann (svoj stil)\": 6, \"isTest\": 701, \"nisu prepoznate dvije prave ekipe\": 33, \"bez kategorije\": 122}, \"greske\": 0}"
+  "eventi: 5433 paging: offset",
+  "statusi: {'upcoming': 13, 'vod': 4779, 'moving-to-vod': 313, 'deleted': 328}",
+  "event primjer kljucevi: ['allowBettingMode', 'breakdownHighlights', 'categories', 'clubId', 'clubName', 'commerceType', 'correctAPSoccerHighlights', 'createdAt', 'createdBy', 'encoderProfile', 'endDateTime', 'extensions', 'externalStream', 'gameInfo', 'geoBlocking', 'graphics', 'highlights', 'integrations', 'isCoaching', 'isTest', 'location', 'logo', 'mainBEId', 'media', 'metaData', 'mixerHighlights', 'mlPlayerHighlights', 'name', 'payment', 'permission', 'playerHighlights', 'plugins', 'ppvTickets', 'scoreboardLink', 'sponsorsBanners', 'startDateTime', 'status', 'streamConfig', 'streamTargets', 'streamType', 'system', 'tenant', 'thumbnails', 'updatedAt', 'urls', 'useCDN', 'vas', 'vodCommerceType']",
+  "REZULTAT {\"pregledano\": 5433, \"napravljeno\": 0, \"preskoceno\": {\"Dobermann (svoj stil)\": 6, \"isTest\": 701, \"nisu prepoznate dvije prave ekipe\": 33, \"bez kategorije\": 122}, \"greske\": 0}"
  ],
  "done": [],
  "planned": [],
@@ -886,14 +886,14 @@
  },
  "errors": [],
  "statusi": {
-  "upcoming": 12,
+  "upcoming": 13,
+  "vod": 4779,
   "moving-to-vod": 313,
-  "vod": 4775,
   "deleted": 328
  },
- "end": "2026-12-04T09:02:25.990033+00:00",
+ "end": "2026-12-04T17:59:53.900003+00:00",
  "counts": {
-  "pregledano": 5428,
+  "pregledano": 5433,
   "napravljeno": 0,
   "preskoceno": {
    "Dobermann (svoj stil)": 6,
