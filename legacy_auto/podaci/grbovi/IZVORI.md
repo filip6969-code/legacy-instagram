@@ -24,6 +24,9 @@ Sve je PNG s prozirnom pozadinom, obrezano na rub grba. SVG s Wikipedije renderi
 | monor.png | Monori SE (HUN) | https://en.wikipedia.org/wiki/File:Monori_SE_logo.png | 135x200 | visoka |
 | hartberg.png | TSV Hartberg (AUT) | https://en.wikipedia.org/wiki/File:TSV_Hartberg_logo.svg | 494x560 | visoka |
 | villarreal.png | Villarreal CF (ESP) | https://en.wikipedia.org/wiki/File:Villarreal_CF_logo-en.svg | 448x560 | visoka |
+| granicar_djurdjevac.png | NK Graničar Đurđevac | https://tmssl.akamaized.net/images/wappen/big/29779.png (transfermarkt id 29779) | 131x180 | visoka (ime i đurđevačka utvrda na grbu), mala rezolucija |
+| ravne_njive.png | NK Ravne Njive, Split | Facebook stranica kluba, profilna slika (facebook.com/100063551113643, fbid 536158668512499) | 846x846 | visoka (ime na grbu). Okrugli grb, rub prstena bio malo odrezan na slici pa je dopunjen istom bojom; unutra ostala svijetla pozadina s blijedim uzorkom kao u originalu |
+| svilaj.png | NK Sava Svilaj | Facebook stranica kluba, profilna slika (facebook.com/NKSavaSvilaj, fbid 189659079613825) | 800x800 | visoka (ime na grbu). Klub je stavio izrezanu sliku: vrh štita (iznad 1929) i donji šiljak su ravno odrezani. Bijela pozadina maknuta |
 
 ## Preskočeno (nisam našao sigurno)
 - granicar_djurdjenovac (NK Graničar Đurđenovac): nema na Wikipediji. Transfermarkt ima samo "NK Djurdjenovac" (id 119530) bez grba, i nije sigurno da je to isti klub.
@@ -31,6 +34,8 @@ Sve je PNG s prozirnom pozadinom, obrezano na rub grba. SVG s Wikipedije renderi
 - svilaja (NK Svilaja Hrvace): nema na Wikipediji ni Transfermarktu (tamo postoji samo "NK Hrvace", id 12694, nisam ga uzeo jer nije sigurno da je isti klub).
 
 Za ova tri treba grb s Facebooka ili službene stranice kluba, ručno.
+
+Dopuna 4.12. navečer: imena gore su bila kriva. Pravi klubovi su NK Graničar Đurđevac, NK Ravne Njive (Split) i NK Sava Svilaj, i sva tri su sad u tablici. HNS Semafor nisam mogao otvoriti (Cloudflare provjera traži čovjeka). Za Graničar i Svilaj bolja verzija (veća, cijeli štit) vjerojatno je na Semaforu: Sava Svilaj je semafor.hns.family/klubovi/817/nk-sava-s/.
 
 ## Ostali fajlovi u ovoj mapi
 - hrvatski_dragovoljac.png, zagorec_krapina.png, solin.png: iz D:\LEGACY\20_grafike\alati\2nl_thumbovi\clean (stari 2. NL thumbovi).
