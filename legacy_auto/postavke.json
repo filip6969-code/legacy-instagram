@@ -88,7 +88,13 @@
     "referenca_json": "robot/raspored.json",
     "primjer": "legacy_auto/podaci/raspored-dobermann-28-29-11.csv",
     "kamera": "82",
-    "zamjene_imena": {"GORICA": "GORICA A", "ŽGNK DINAMO": "ŽNK DINAMO"}
+    "zamjene_imena": {"GORICA": "GORICA A", "ŽGNK DINAMO": "ŽNK DINAMO"},
+    "stranica_html": "docs/raspored/index.html",
+    "stranica_live": "docs/raspored/live.json",
+    "grbovi_json": "legacy_auto/podaci/grbovi-dobermann.json",
+    "zadani_grb": "dobermann.png",
+    "javni_pokusaja": 8,
+    "javni_pauza_s": 15
   },
 
   "cijeli_prijenosi": {

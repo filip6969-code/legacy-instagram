@@ -23,7 +23,7 @@ Pixellot login traži tajne `PIXELLOT_EMAIL` i `PIXELLOT_PASSWORD` iz okoline. O
 | sakrij_testove | testnim eventima stavlja isTest true (ništa ne briše) |
 | thumbs | thumbnail grb vs grb s logom kategorije, samo gdje nema vlastitog |
 | stories | Instagram storyji (pregled dana, story utakmice) |
-| unos | Tonijev raspored (docx, csv, txt): provjera, plan dugih evenata, tek onda unos. Već unesen event ne stvara ponovno. `--najvise N` za probu, `--upisi` za žive fajlove robota, `--popis-ekipa` ispiše ekipe iz Pixellota kojih nema u našem popisu (samo čitanje) |
+| unos | Tonijev raspored (docx, csv, txt): provjera, plan dugih evenata, tek onda unos. Već unesen event ne stvara ponovno. `--najvise N` za probu, `--upisi` za žive fajlove robota, `--stranica` upiše i javnu stranicu rasporeda (docs/raspored), grbovi su u `podaci/grbovi-dobermann.json`, `--popis-ekipa` ispiše ekipe iz Pixellota kojih nema u našem popisu (samo čitanje) |
 | cijeli_prijenosi | dugi live nakon kraja ide u CIJELI PRIJENOSI |
 | fix_vods | uploadani klipovi: naziv, skupina, ekipe, naplata, thumbnail |
 | ekipe_live | u dugom liveu mijenja ekipe po satnici |

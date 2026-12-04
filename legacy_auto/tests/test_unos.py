@@ -464,6 +464,85 @@ class GlavniTok(unittest.TestCase):
         self.assertEqual(self.run_('apply', ['--raspored', self.raspored, '--upisi'], PadaDrugiPost(ekipe=self.ekipe)), 1)
         self.assertEqual(self.fajl('zivo_robot.json'), self.stari_robot)  # drugi POST pao: nema svih ID-eva
 
+    def stranica(self, live=None):
+        """Javna stranica rasporeda u privremenoj mapi: jedna stara tekma u popisu i jedan stari link na live."""
+        self.zivo()
+        self.cfg['unos'].update(stranica_html=os.path.join(self.out, 'index.html'), stranica_live=os.path.join(self.out, 'live.json'),
+                                grbovi_json=os.path.join(self.out, 'grbovi.json'), javni_pokusaja=3)
+        self.html = ('<script>\nconst M=[{"t": "2026-11-28T07:15:00Z", "g": "2019 B2", "h": "STARA", "a": "TEKMA", "hl": "", "al": ""}];\n'
+                     '// ostatak stranice [1];\n</script>\n')
+        self.stari_live = live or {'events': [{'start': '2026-11-28T06:55:00Z', 'end': '2026-11-28T12:25:00Z', 'url': 'https://x/stari/'}]}
+        with open(os.path.join(self.out, 'index.html'), 'w', encoding='utf-8', newline='') as f:
+            f.write(self.html)
+        for ime, podaci in (('live.json', self.stari_live), ('grbovi.json', {'ŽNK DINAMO': 'https://grb/dinamo.png'})):
+            with open(os.path.join(self.out, ime), 'w', encoding='utf-8') as f:
+                json.dump(podaci, f)
+
+    def javni_od(self, poziv):
+        """Lažni javni API: oba nova eventa pokaže tek od zadanog poziva (kao pravi, koji kasni nekoliko sekundi)."""
+        self.javnih_poziva = 0
+        par = {'homeTeam': {'name': 'ŽNK DINAMO'}, 'awayTeam': {'name': 'NK ZELENGAJ B'}}
+
+        def javni(status):
+            self.javnih_poziva += 1
+            return [] if self.javnih_poziva < poziv else [
+                {'_id': f'javni{i}', 'gameStartDate': self.utc(hm).timestamp() * 1000, 'eventTeams': par} for i, hm in enumerate(('07:55', '13:30'), 1)]
+        return javni
+
+    def test_stranica_upisuje_tekme_i_linkove(self):
+        self.stranica()
+        self.assertEqual(self.run_('apply', ['--raspored', self.raspored, '--upisi', '--stranica'], javni=self.javni_od(2)), 0)
+        self.assertEqual(self.javnih_poziva, 2)  # prvi put javni API još nema evente, drugi put ih ima oba
+        html_novi = self.fajl('index.html')
+        self.assertTrue(html_novi.startswith('<script>\nconst M=[{"t": '))
+        self.assertTrue(html_novi.endswith('];\n// ostatak stranice [1];\n</script>\n'))
+        self.assertNotIn('STARA', html_novi)
+        M = json.loads(html_novi[html_novi.index('['):html_novi.index('];') + 1])
+        self.assertEqual(len(M), 12)
+        self.assertEqual(M[0], {'t': U._iso(self.utc('08:15')), 'g': '2019 B2', 'h': 'ŽNK DINAMO', 'a': 'NK ZELENGAJ B',
+                                'hl': 'https://grb/dinamo.png', 'al': 'dobermann.png'})
+        rob = self.fajl('unos_robot.json')['events']
+        self.assertEqual(self.fajl('live.json')['events'], self.stari_live['events'] + [
+            {'start': e['start'], 'end': e['end'], 'url': f'https://www.legacysports.app/events/javni{i}/'} for i, e in enumerate(rob, 1)])
+        md = self.fajl('unos_zadnji.md')
+        self.assertIn('STRANICA: upisano 12 tekmi', md)
+        self.assertIn('bez grba', md)
+        self.assertIn('NK ZELENGAJ B', md.split('bez grba')[1])
+        self.assertNotIn('još nema javni link', md)
+        # isti raspored još jednom: ništa se ne stvara ni ne udvostručuje
+        prije, live = len(self.api.pisanja()), self.fajl('live.json')
+        self.assertEqual(self.run_('apply', ['--raspored', self.raspored, '--upisi', '--stranica'], self.api, javni=self.javni_od(1)), 0)
+        self.assertEqual((len(self.api.pisanja()), self.fajl('live.json'), self.fajl('index.html')), (prije, live, html_novi))
+
+    def test_stranica_bez_javnog_linka_cuva_stari_ili_izostavi(self):
+        prvi = {'start': U._iso(self.utc('07:55')), 'end': U._iso(self.utc('13:25')), 'url': 'https://x/vec-upisan/'}
+        self.stranica(live={'events': [prvi]})
+        self.assertEqual(self.run_('apply', ['--raspored', self.raspored, '--upisi', '--stranica'], javni=self.javni_od(99)), 0)
+        self.assertEqual(self.javnih_poziva, 3)  # javni_pokusaja
+        self.assertEqual(self.fajl('live.json')['events'], [prvi])  # prvi zadrži stari link, drugi bez linka se izostavi
+        self.assertIn('1 evenata još nema javni link', self.fajl('unos_zadnji.md'))
+        self.assertEqual(len(json.loads(self.fajl('index.html').split('const M=')[1].split('];')[0] + ']')), 12)
+
+    def test_stranica_ne_pise_u_dry_ni_bez_zastavice_ni_bez_svih_id(self):
+        self.stranica()
+        for mode, argv, api in (('dry', ['--raspored', self.raspored, '--upisi', '--stranica'], None),
+                                ('apply', ['--raspored', self.raspored, '--upisi'], None),
+                                ('apply', ['--raspored', self.raspored, '--upisi', '--stranica'], PadaDrugiPost(ekipe=self.ekipe)),
+                                ('apply', ['--raspored', self.csv(['08:15'], 'los.csv', domaci='BARCELONA'), '--stranica'], None)):
+            self.run_(mode, argv, api)
+            self.assertEqual((self.fajl('index.html'), self.fajl('live.json')), (self.html, self.stari_live), argv)
+        self.run_('dry', ['--raspored', self.raspored, '--stranica'])
+        self.assertIn('STRANICA NIJE UPISANA: ovo je dry. Upis bi stavio 12 tekmi', self.fajl('unos_zadnji.md'))
+
+    def test_stranica_bez_popisa_tekmi_ne_rusi_unos(self):
+        self.stranica()
+        with open(os.path.join(self.out, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write('<html>nema popisa</html>')
+        self.assertEqual(self.run_('apply', ['--raspored', self.raspored, '--upisi', '--stranica'], javni=self.javni_od(1)), 0)
+        self.assertIn('STRANICA NIJE UPISANA, greška', self.fajl('unos_zadnji.md'))
+        self.assertEqual(self.fajl('live.json'), self.stari_live)
+        self.assertEqual(len(self.fajl('zivo_robot.json')['events']), 3)  # fajlovi robota su svejedno upisani
+
     def test_godina_iz_docxa_oko_nove_godine(self):
         p = os.path.join(self.out, 'r.docx')
         docx(p, 'SUBOTA 9.1.', [['SATI', 'GOD', 'UTAKMICA'], ['08:15', '19B2', 'ŽNK DINAMO – ZELENGAJ B'], ['08:50', '', '']])

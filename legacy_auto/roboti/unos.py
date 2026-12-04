@@ -1,6 +1,6 @@
 """Unos: dugi live eventi iz Tonijevog rasporeda (Zimska liga Dobermann), s provjerom PRIJE unosa.
 
-  python -m legacy_auto unos --raspored <fajl.csv|.txt|.docx> [--godina 2026] [--kamera 82] [--najvise N] [--upisi] [--mode apply]
+  python -m legacy_auto unos --raspored <fajl.csv|.txt|.docx> [--godina 2026] [--kamera 82] [--najvise N] [--upisi] [--stranica] [--mode apply]
   python -m legacy_auto unos --popis-ekipa      (samo čitanje: ekipe iz Pixellota kojih nema u našem popisu)
 
 Raspored -> tekme (UTC, skupina, ekipe, ID-evi) -> provjera po retku -> plan dugih evenata -> provjera u Pixellotu
@@ -8,7 +8,9 @@ Raspored -> tekme (UTC, skupina, ekipe, ID-evi) -> provjera po retku -> plan dug
 Event koji na kameri već postoji s istim startom i krajem se ne stvara ponovno, uzima se njegov ID (ponovljeni run je bezopasan).
 Izlaz u dnevnik: unos_raspored.json, unos_robot.json, unos_live.json, unos_plan.json, unos_zadnji.md.
 Uz --upisi (samo apply, i samo kad SVI planirani eventi imaju ID) robot sam spoji robot/raspored.json i robot/robot.json:
-dani iz novog rasporeda se zamijene, ostali ostaju. docs/raspored/live.json (javna stranica) robot ne dira.
+dani iz novog rasporeda se zamijene, ostali ostaju.
+Uz --stranica (isti uvjeti) upiše i javnu stranicu rasporeda: tekme u docs/raspored/index.html (samo ovaj raspored) i linkove
+na live u docs/raspored/live.json (dani iz ovog rasporeda zamijenjeni, stari linkovi ostaju). Bez --stranica je ne dira.
 """
 import argparse, csv, datetime as dt, html, json, os, re, unicodedata, zipfile, zoneinfo
 
@@ -365,6 +367,30 @@ def spoji_zivo(stari_raspored, stari_robot, novi_raspored, novi_eventi, sada):
     return raspored, robot
 
 
+def stranica_html(tekst, tekme, grbovi, zadani):
+    """Popis tekmi (const M=[...]) u stranici rasporeda zamijeni tekmama iz ovog rasporeda. Vraća (novi tekst, ekipe bez grba)."""
+    mm = re.search(r'const M=(\[.*?\]);', tekst, re.S)
+    if not mm:
+        raise ValueError('u stranici rasporeda nema popisa tekmi (const M=[...];)')
+    po_redu = sorted(tekme, key=lambda t: t['start'])
+    M = [dict(t=_iso(t['start']), g=t['skupina'], h=t['domaci'], a=t['gosti'],
+              hl=grbovi.get(t['domaci'], zadani), al=grbovi.get(t['gosti'], zadani)) for t in po_redu]
+    bez = sorted({t[s] for t in po_redu for s in ('domaci', 'gosti') if t[s] not in grbovi})
+    return tekst[:mm.start(1)] + json.dumps(M, ensure_ascii=False) + tekst[mm.end(1):], bez
+
+
+def spoji_live(stari, eventi):
+    """live.json stranice: linkovi dana iz novog rasporeda se zamijene, ostali ostaju. Event kojem javni URL još nije
+    nađen zadrži stari link istog termina; ako ga nema, izostavi se (stranica tada vodi na kategoriju lige)."""
+    dani = {_dan(ev['start']) for ev in eventi}
+    prije = [e for e in stari.get('events', []) if e.get('start') and e.get('url')]
+    stari_url = {(e['start'], e.get('end')): e['url'] for e in prije}
+    novi = [dict(start=_iso(ev['start']), end=_iso(ev['end']), url=ev['url'] or stari_url.get((_iso(ev['start']), _iso(ev['end'])), ''))
+            for ev in eventi]
+    ostaju = [e for e in prije if _dan_iso(e['start']) not in dani]
+    return dict(stari, events=sorted(ostaju + [e for e in novi if e['url']], key=lambda e: e['start'])), sum(not e['url'] for e in novi)
+
+
 def _citaj_json(put, zadano):
     if not os.path.exists(put):
         return zadano
@@ -408,6 +434,8 @@ def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
     ap.add_argument('--najvise', type=int, help='stvori najviše N novih evenata u ovom runu (prva proba: 1); ostali idući put')
     ap.add_argument('--popis-ekipa', action='store_true',
                     help='samo čitanje: ekipe iz Pixellota kojih nema u našem popisu (za dopunu popisa kad raspored ima novu ekipu)')
+    ap.add_argument('--stranica', action='store_true',
+                    help='apply: kad svi eventi imaju ID, upiši i javnu stranicu rasporeda (docs/raspored/index.html i live.json)')
     ap.add_argument('--upisi', action='store_true',
                     help='apply: kad svi eventi imaju ID, spoji robot/raspored.json i robot/robot.json (inače ostaju samo prijedlozi u dnevniku)')
     a = ap.parse_args(argv)
@@ -479,12 +507,18 @@ def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
                     pao = True
                     break
         if smije and not pao:
-            try:
-                popis = javni_eventi('upcoming')
-            except Exception:
-                popis = []
-            for ev in eventi:
-                ev['url'] = javni_url(ev, popis)
+            # javni API novi event pokaže tek nakon nekoliko sekundi; za stranicu rasporeda se čeka da se pojave svi
+            for pokusaj in range(u.get('javni_pokusaja', 8) if a.stranica else 1):
+                if pokusaj:
+                    px.cekaj(u.get('javni_pauza_s', 15))
+                try:
+                    popis = javni_eventi('upcoming')
+                except Exception:
+                    popis = []
+                for ev in eventi:
+                    ev['url'] = ev['url'] or javni_url(ev, popis)
+                if all(ev['url'] for ev in eventi):
+                    break
 
     novi_raspored = [dict(start=_iso(t['start']), group=t['skupina'], home=t['domaci'], away=t['gosti'],
                           homeId=t['homeId'], awayId=t['awayId'], oldEventId=t['stari_id']) for t in dobre]
@@ -533,12 +567,35 @@ def pokreni(px, dn, cfg, argv, javni_eventi=javni.eventi):
         _pisi_json(p_rob, robot)
         upisano = True
         dn.log_izmjena(f'unos: robot/raspored.json ({len(novi_raspored)} tekmi) i robot/robot.json ({len(novi_eventi)} evenata) upisani iz {os.path.basename(put)}')
+    if a.stranica:
+        try:
+            p_html, p_live = postavke.put(u['stranica_html']), postavke.put(u['stranica_live'])
+            grbovi = _citaj_json(postavke.put(u['grbovi_json']), {})
+            with open(p_html, encoding='utf-8', newline='') as f:
+                html_novi, bez_grba = stranica_html(f.read(), dobre, grbovi, u.get('zadani_grb', ''))
+            live, bez_linka = spoji_live(_citaj_json(p_live, {}), eventi)
+            L.append('')
+            if smije and not pao and svi:
+                with open(p_html, 'w', encoding='utf-8', newline='') as f:
+                    f.write(html_novi)
+                _pisi_json(p_live, live)
+                dn.log_izmjena(f'unos: stranica rasporeda ({u["stranica_html"]}, {u["stranica_live"]}) upisana iz {os.path.basename(put)}: {len(dobre)} tekmi')
+                L.append(f'STRANICA: upisano {len(dobre)} tekmi u {u["stranica_html"]} i linkovi na live u {u["stranica_live"]}.')
+                if bez_linka:
+                    L.append(f'Stranica: {bez_linka} evenata još nema javni link, te tekme vode na kategoriju lige. Isti unos još jednom (ništa se ne stvara ponovno) ih dopuni.')
+            else:
+                L.append('STRANICA NIJE UPISANA: ' + ('ovo je dry' if px.mode != 'apply' else 'nemaju svi planirani eventi ID ili ima grešaka')
+                         + f'. Upis bi stavio {len(dobre)} tekmi u {u["stranica_html"]}.')
+            if bez_grba:
+                L.append(f'Stranica: bez grba u {u["grbovi_json"]} ({len(bez_grba)}), dobivaju znak lige: ' + ', '.join(bez_grba))
+        except (OSError, ValueError, KeyError) as x:
+            L += ['', f'STRANICA NIJE UPISANA, greška: {x}. Eventi i fajlovi robota nisu zbog toga dirani.']
     L += ['', f'Izlaz u {dn.out}: unos_raspored.json, unos_robot.json, unos_live.json, unos_plan.json.']
     if upisano:
-        L.append(f'UPISANO: robot/raspored.json i robot/robot.json (dani iz ovog rasporeda zamijenjeni, ostali ostali). docs/raspored/live.json nije diran.')
+        L.append('UPISANO: robot/raspored.json i robot/robot.json (dani iz ovog rasporeda zamijenjeni, ostali ostali).')
     elif a.upisi:
         L.append('NIJE UPISANO u robot/raspored.json ni robot/robot.json: ' + ('ovo je dry.' if px.mode != 'apply' else 'nemaju svi planirani eventi ID.'))
     else:
-        L.append('robot/raspored.json i robot/robot.json nisu dirani (nema --upisi). docs/raspored/live.json robot ne dira nikad.')
+        L.append('robot/raspored.json i robot/robot.json nisu dirani (nema --upisi).')
     dn.izvjestaj(L)
     return 1 if ima_gresaka or pao or (px.mode == 'apply' and not smije) else 0
