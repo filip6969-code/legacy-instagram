@@ -27,6 +27,7 @@ print('COMPLETE', s, json.dumps(d)[:400]); dd = d.get('data', d)
 st = dt.datetime.fromisoformat(start.replace('Z','+00:00')); en = st + dt.timedelta(seconds=int(real))
 z = lambda t: t.strftime('%Y-%m-%dT%H:%M:%S.000Z')
 body = {"name": name, "clubId": "6b012effa0008c882924d9cd", "status": "vod", "streamType": "vod", "permission": "club",
+        "system": {"id": "69961836d23a5a0499c55b35"},  # kamera 82; bez system POST vraca 422
         "startDateTime": z(st), "endDateTime": z(en),
         "gameInfo": {"team1Id": t1, "team2Id": t2},
         "categories": [{"main": main, "sub": [x for x in subs.split(',') if x]}],
@@ -34,3 +35,5 @@ body = {"name": name, "clubId": "6b012effa0008c882924d9cd", "status": "vod", "st
 print('BODY', json.dumps(body))
 s, d = R.api('POST', '/events', body)
 print('POST', s, json.dumps(d)[:3000])
+if not 200 <= s < 300:
+    sys.exit(f'POST nije prosao ({s}), event nije napravljen')
