@@ -1,0 +1,25 @@
+name: thumbnail po id-evima
+on:
+  workflow_dispatch:
+    inputs:
+      ids: {required: true, description: 'id-evi eventa odvojeni zarezom; slike u docs/thumbs/dobermann-vod/<id>.jpg'}
+permissions: {contents: read}
+concurrency: {group: thumb-ids}
+jobs:
+  t:
+    environment: pixellot-admin   # obavezno odobrenje (Settings, Environments)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          IDS_IN: ${{ github.event.inputs.ids }}
+        run: |
+          [[ "$IDS_IN" =~ ^[0-9a-f,]+$ ]] || { echo "ids su hex id-evi odvojeni zarezom"; exit 1; }
+          pip install -q requests && cd robot && python thumb_ids.py "$IDS_IN"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: out, path: /tmp/out, if-no-files-found: ignore}
