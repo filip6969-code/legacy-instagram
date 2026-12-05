@@ -26,7 +26,7 @@ s, d = R.http('POST', f'{R.API}/files/complete-multipart-upload', {'fileName': f
 print('COMPLETE', s, json.dumps(d)[:400]); dd = d.get('data', d)
 st = dt.datetime.fromisoformat(start.replace('Z','+00:00')); en = st + dt.timedelta(seconds=int(real))
 z = lambda t: t.strftime('%Y-%m-%dT%H:%M:%S.000Z')
-body = {"name": name, "clubId": "6b012effa0008c882924d9cd", "status": "vod", "permission": "club",
+body = {"name": name, "clubId": "6b012effa0008c882924d9cd", "status": "vod", "streamType": "vod", "permission": "club",
         "startDateTime": z(st), "endDateTime": z(en),
         "gameInfo": {"team1Id": t1, "team2Id": t2},
         "categories": [{"main": main, "sub": [x for x in subs.split(',') if x]}],
