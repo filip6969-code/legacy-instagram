@@ -12,7 +12,7 @@ on:
       main: {required: true}
       subs: {required: false, default: ''}
 permissions: {contents: read}
-concurrency: {group: cut}
+concurrency: {group: 'cut-${{ github.event.inputs.name }}'}  # razlicite tekme paralelno; ista tekma nikad dvaput odjednom
 jobs:
   cut:
     environment: pixellot-admin   # obavezno odobrenje (Settings, Environments)
