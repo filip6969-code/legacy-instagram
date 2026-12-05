@@ -1,9 +1,10 @@
 # thumbs (apply)
 
-Pregledano 5438 evenata, statusi: {'live': 3, 'upcoming': 7, 'vod': 4782, 'moving-to-vod': 314, 'deleted': 332}.
+Pregledano 5439 evenata, statusi: {'vod': 4786, 'upcoming': 7, 'moving-to-vod': 314, 'deleted': 332}.
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 157. Limit: 50.
 
-## Postavljeno (0)
+## Postavljeno (1)
+- 6b13fbed811728f7b5c6d903 | vod | 2026-12-05 | HNK ZADAR | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | HNK ZADAR vs GOSK DUBROVNIK | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 697
@@ -48,3 +49,5 @@ Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 157. Limit: 50.
   - 6b11fd50283268ef68478cc5 | 2026-12-05 | 2018 A · NK DUGO SELO A vs NK GORICA A
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
