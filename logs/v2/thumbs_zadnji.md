@@ -1,6 +1,6 @@
 # thumbs (apply)
 
-Pregledano 5443 evenata, statusi: {'vod': 4791, 'upcoming': 6, 'moving-to-vod': 314, 'deleted': 332}.
+Pregledano 5444 evenata, statusi: {'vod': 4792, 'upcoming': 6, 'moving-to-vod': 314, 'deleted': 332}.
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 158. Limit: 50.
 
 ## Postavljeno (0)
@@ -39,7 +39,8 @@ Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 158. Limit: 50.
   - 6aae79b7008bf65605ea7ff4 | 2026-09-19 | NK Trnje vs b [NK Trnje / b]
   - 6aae2e059c2286fdcd8c0d12 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
-- Dobermann (svoj stil): 9
+- Dobermann (svoj stil): 10
+  - 6b147f12811728f7b5cdb9d5 | 2026-12-05 | 2017 B2 · NK JARUN BIJELI vs NK LUČKO B
   - 6b147090fef7f7a1cd94f875 | 2026-12-05 | ZIMSKA LIGA DOBERMANN vs Other
   - 6b146f1efef7f7a1cd94ec04 | 2026-12-05 | NK ZAGOREC B vs NK GORICA B
   - 6b1450cfbaa72d4fd79bb1b0 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
