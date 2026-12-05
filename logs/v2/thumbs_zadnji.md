@@ -1,22 +1,22 @@
 # thumbs (apply)
 
-Pregledano 5435 evenata, statusi: {'upcoming': 11, 'vod': 4779, 'live': 4, 'moving-to-vod': 313, 'deleted': 328}.
+Pregledano 5435 evenata, statusi: {'upcoming': 10, 'live': 4, 'vod': 4776, 'moving-to-vod': 313, 'deleted': 332}.
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 157. Limit: 50.
 
 ## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 701
-  - 6b1061ce0f302394826d363f | 2026-12-02 | test 2 82
-  - 6b105cc9464f0606afc8cc83 | 2026-12-02 | test 82 lan
-  - 6b104a63464f0606afc80723 | 2026-12-02 | Test vs Test
-  - 6b1043640f302394826bdd66 | 2026-12-02 | test
+- isTest: 697
   - 6b0d4d5d4241d7591e4bcda3 | 2026-11-30 | NK Rudeš
   - 6b0b42b65c2687b7a3d636db | 2026-11-28 | TEST REZ 2 · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
   - 6b0b3e8b49219efd133442cf | 2026-11-28 | TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
   - 6b0af0c049219efd13317b83 | 2026-11-28 | NK TRNJE vs NK USKOK
   - 6b0aee125c2687b7a3d34d8f | 2026-11-28 | NK TRNJE vs NK USKOK
   - 6b0ad2e049219efd13307da5 | 2026-11-28 | HŠK POSUŠJE vs Siroki/Zrinjski
+  - 6b0ac48849219efd13302426 | 2026-11-28 | NK TRNJE vs NK USKOK
+  - 6b09fd9dd082758571f5c993 | 2026-11-27 | TEST 5 (razmak 5 min)
+  - 6b09fd9cefeb8f255754668f | 2026-11-27 | TEST 4 (mijenja ekipe)
+  - 6b09f6eeefeb8f25575442cc | 2026-11-27 | TEST 1
 - bez kategorije: 122
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef48ca1c345bc879753807 | 2026-11-07 | Centa vs CENTAR
