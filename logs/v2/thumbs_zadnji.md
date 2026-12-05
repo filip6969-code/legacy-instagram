@@ -1,6 +1,6 @@
 # thumbs (apply)
 
-Pregledano 5437 evenata, statusi: {'live': 4, 'upcoming': 7, 'vod': 4780, 'moving-to-vod': 314, 'deleted': 332}.
+Pregledano 5438 evenata, statusi: {'live': 4, 'upcoming': 7, 'vod': 4781, 'moving-to-vod': 314, 'deleted': 332}.
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 157. Limit: 50.
 
 ## Postavljeno (0)
@@ -39,11 +39,12 @@ Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 157. Limit: 50.
   - 6aae79b7008bf65605ea7ff4 | 2026-09-19 | NK Trnje vs b [NK Trnje / b]
   - 6aae2e059c2286fdcd8c0d12 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
-- Dobermann (svoj stil): 5
+- Dobermann (svoj stil): 6
   - 6b11fe0108901fcd3d3c19fe | 2026-12-06 | 2019 B2 · NK TRNOVČICA vs NK ZAPRUĐE
   - 6b11fe01283268ef6847911e | 2026-12-06 | 2017 B1 · NK KOBRE SAMOBOR A vs NK ODRA A
   - 6b11fe01283268ef68479106 | 2026-12-06 | 2017 B1 · NK MLADOST (B) B vs NK JARUN PLAVI
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
+  - 6b11fe00283268ef684790ed | 2026-12-05 | 2018 A · NK TREŠNJEVKA A vs NK GORICA A
   - 6b11fd50283268ef68478cc5 | 2026-12-05 | 2018 A · NK DUGO SELO A vs NK GORICA A
 
 ## Greške (0)
