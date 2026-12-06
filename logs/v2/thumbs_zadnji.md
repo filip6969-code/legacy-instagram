@@ -1,13 +1,12 @@
 # thumbs (apply)
 
-Pregledano 5472 evenata, statusi: {'vod': 4817, 'moving-to-vod': 321, 'deleted': 333, 'upcoming': 1}.
+Pregledano 5472 evenata, statusi: {'vod': 4817, 'moving-to-vod': 322, 'deleted': 333}.
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 158. Limit: 50.
 
 ## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 698
-  - 6b11fe0108901fcd3d3c19fe | 2026-12-06 | 2019 B2 · NK TRNOVČICA vs NK ZAPRUĐE
+- isTest: 697
   - 6b0d4d5d4241d7591e4bcda3 | 2026-11-30 | NK Rudeš
   - 6b0b42b65c2687b7a3d636db | 2026-11-28 | TEST REZ 2 · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
   - 6b0b3e8b49219efd133442cf | 2026-11-28 | TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
@@ -17,6 +16,7 @@ Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 158. Limit: 50.
   - 6b0ac48849219efd13302426 | 2026-11-28 | NK TRNJE vs NK USKOK
   - 6b09fd9dd082758571f5c993 | 2026-11-27 | TEST 5 (razmak 5 min)
   - 6b09fd9cefeb8f255754668f | 2026-11-27 | TEST 4 (mijenja ekipe)
+  - 6b09f6eeefeb8f25575442cc | 2026-11-27 | TEST 1
 - bez kategorije: 122
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef48ca1c345bc879753807 | 2026-11-07 | Centa vs CENTAR
