@@ -1,6 +1,6 @@
 # thumbs (apply)
 
-Pregledano 5466 evenata, statusi: {'vod': 4811, 'moving-to-vod': 320, 'deleted': 333, 'upcoming': 2}.
+Pregledano 5468 evenata, statusi: {'vod': 4813, 'moving-to-vod': 320, 'deleted': 333, 'upcoming': 2}.
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 158. Limit: 50.
 
 ## Postavljeno (0)
@@ -40,7 +40,7 @@ Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 158. Limit: 50.
   - 6aae2e059c2286fdcd8c0d12 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
 - Dobermann (svoj stil): 2
-  - 6b155a89fef7f7a1cd9d04f5 | 2026-12-06 | 2019 B2 · NK RUDEŠ B vs NK MLADOST (B) B
+  - 6b155a89fef7f7a1cd9d04f5 | 2026-12-06 | 2018 B2 · NK VATROGASAC (K) vs NK KOBRE SAMOBOR
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
