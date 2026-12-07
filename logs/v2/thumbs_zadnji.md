@@ -1,21 +1,9 @@
 # thumbs (apply)
 
 Pregledano 5476 evenata, statusi: {'vod': 4821, 'moving-to-vod': 322, 'deleted': 333}.
-Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 682. Limit: 50.
+Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 694. Limit: 50.
 
-## Postavljeno (12)
-- 6a948bb54fb15fd98ed214a7 | vod | 2026-08-30 | 2. NL KADETI I JUNIORI |  | NK INKER ZAPREŠIĆ vs NK HRVATSKI DRAGOVOLJAC | grb1=inicijali grb2=da | logo kategorije=da
-- 6a947a198821f4782ef85f8b | vod | 2026-08-30 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs NK ZADAR | grb1=da grb2=inicijali | logo kategorije=da
-- 6a9478cc4fb15fd98ed17928 | vod | 2026-08-30 | 2. NL KADETI I JUNIORI |  | NK INKER ZAPREŠIĆ vs NK HRVATSKI DRAGOVOLJAC | grb1=inicijali grb2=da | logo kategorije=da
-- 6a946da39f25425406b53aec | vod | 2026-08-29 | NK ZAGREB CITY | STARIJI PIONIRI 1 | NK ZAGREB CITY vs NK LOKOMOTIVA | grb1=da grb2=da | logo kategorije=da
-- 6a9429b79f30c837dc494f46 | vod | 2026-08-30 | NK TRNJE | SENIORI | NK LUČKO vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
-- 6a933e569f30c837dc46a821 | vod | 2026-08-28 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs ARBANASI | grb1=da grb2=da | logo kategorije=da
-- 6a912d7d67651838ea3d7d1e | vod | 2026-08-27 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs SESVETW | grb1=da grb2=inicijali | logo kategorije=da
-- 6a912d23c5853b2f9cfa58cf | vod | 2026-08-27 | NK TRNJE | JUNIORI 2 | NK TRNJE vs NK VARAŽDIN | grb1=da grb2=da | logo kategorije=da
-- 6a8f37e4f290be3c7a246e7b | vod | 2026-08-26 | NK TRNJE | SENIORI | NK TRNJE vs HNK ISTRA | grb1=da grb2=inicijali | logo kategorije=da
-- 6a8d4dfdd45fa00e83d82847 | vod | 2026-08-22 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs ŠIBENIK | grb1=da grb2=da | logo kategorije=da
-- 6a8b01afcb757bdb761b48bf | vod | 2026-08-23 | NK TRNJE | SENIORI | NK MLADOST ŽDRALOVI vs NK TRNJE U17 | grb1=da grb2=da | logo kategorije=da
-- 6a8afe4e50d09102837450fa | vod | 2026-08-23 | NK TRNJE | SENIORI | NK MLADOST ŽDRALOVI vs NK TRNJE U19 | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 777
@@ -55,5 +43,3 @@ Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 682. Limit: 50.
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
-
-Pregled (12 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
