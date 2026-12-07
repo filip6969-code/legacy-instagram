@@ -1,18 +1,31 @@
 {
   "_opis": "Ručne zamjene grbova za thumbs: ime ekipe kako piše u eventu -> fajl u ovoj mapi ili =IME EKIPE iz Pixellot Teams. Popis: prvi koji postoji vrijedi. Fajl koji ne postoji se preskače. Odobrio Filip 4.12.2026. Izvori slika: IZVORI.md.",
-
-  "DINAMO": ["dinamo_zagreb.png", "=ŽNK DINAMO"],
-  "GNK DINAMO": ["dinamo_zagreb.png", "=ŽNK DINAMO"],
+  "DINAMO": [
+    "dinamo_zagreb.png",
+    "=ŽNK DINAMO"
+  ],
+  "GNK DINAMO": [
+    "dinamo_zagreb.png",
+    "=ŽNK DINAMO"
+  ],
   "HNK SIBENIK": "=GNK ŠIBENIK",
   "NK ORIJENT": "=HNK ORIJENT",
   "KUSTA": "=NK KUSTOŠIJA",
   "LOKSA": "=NK LOKOMOTIVA",
   "DUBRAVA TIM KABEL": "=NK DUBRAVA",
   "NK MLADOST Z.": "=NK MLADOST ZABOK",
-  "HRV DRAGOVOLJAC": ["=NK HRVATSKI DRAGOVOLJAC", "hrvatski_dragovoljac.png"],
-  "ZAGOREC": ["=NK ZAGOREC KRAPINA", "zagorec_krapina.png"],
-  "NK SOLIN 2018": ["=NK SOLIN", "solin.png"],
-
+  "HRV DRAGOVOLJAC": [
+    "=NK HRVATSKI DRAGOVOLJAC",
+    "hrvatski_dragovoljac.png"
+  ],
+  "ZAGOREC": [
+    "=NK ZAGOREC KRAPINA",
+    "zagorec_krapina.png"
+  ],
+  "NK SOLIN 2018": [
+    "=NK SOLIN",
+    "solin.png"
+  ],
   "HAJDUK": "hajduk.png",
   "HNK HAJDUK": "hajduk.png",
   "HNK HAJDUK(S)": "hajduk.png",
@@ -41,29 +54,49 @@
   "U13_MONORI SE": "monor.png",
   "U13_NK VRHNIKA ZLATI": "vrhnika.png",
   "VILLAREAL": "villarreal.png",
-
   "NK ZAGORA UNEŠIĆ": "=NK ZAGORA",
   "NK ZAGORA JUNIORI": "=NK ZAGORA",
   "NK ZAGORA KADETI": "=NK ZAGORA",
   "NK INKER ZAPREŠIĆ": "=NK INKER",
-  "NK OSIJEK": "=HNK OSIJEK",
+  "NK OSIJEK": "osijek.png",
   "NK RIJEKA": "rijeka.png",
   "SPLIT RNK": "=RNK SPLIT",
   "NK SPLIT": "=RNK SPLIT",
   "NK ZADAR": "=HNK ZADAR",
   "HNK ZADAR JUN": "=HNK ZADAR",
-  "PRIMORAC STOBREČ": ["=NK PRIMORAC", "=NK PRIMORAC STOBREČ 2016"],
-  "NK PRIMORAC STOBREČ": ["=NK PRIMORAC", "=NK PRIMORAC STOBREČ 2016"],
+  "PRIMORAC STOBREČ": [
+    "=NK PRIMORAC",
+    "=NK PRIMORAC STOBREČ 2016"
+  ],
+  "NK PRIMORAC STOBREČ": [
+    "=NK PRIMORAC",
+    "=NK PRIMORAC STOBREČ 2016"
+  ],
   "NK MLADOST ŽDRALOVI KADETI": "=NK MLADOST ŽDRALOVI",
   "NK MLADOST ŽDRALOVI JUNIORI": "=NK MLADOST ŽDRALOVI",
-  "NK GORICA": ["gorica.png", "=HNK GORICA"],
+  "NK GORICA": [
+    "gorica.png",
+    "=HNK GORICA"
+  ],
   "NK BUBAMARA U12": "=NK BUBAMARA 2018",
   "BUBAMARA": "=NK BUBAMARA 2018",
   "HNK HALUBJAN": "=NK HALUBJAN",
-  "NK HD": ["=NK HRVATSKI DRAGOVOLJAC", "hrvatski_dragovoljac.png"],
-  "H.DRAGOVOLJAC": ["=NK HRVATSKI DRAGOVOLJAC", "hrvatski_dragovoljac.png"],
-  "H.DRAGOVOLJAC JUNIORI": ["=NK HRVATSKI DRAGOVOLJAC", "hrvatski_dragovoljac.png"],
-  "H.DRAGOVOLJAC KADETI": ["=NK HRVATSKI DRAGOVOLJAC", "hrvatski_dragovoljac.png"],
+  "NK HD": [
+    "=NK HRVATSKI DRAGOVOLJAC",
+    "hrvatski_dragovoljac.png"
+  ],
+  "H.DRAGOVOLJAC": [
+    "=NK HRVATSKI DRAGOVOLJAC",
+    "hrvatski_dragovoljac.png"
+  ],
+  "H.DRAGOVOLJAC JUNIORI": [
+    "=NK HRVATSKI DRAGOVOLJAC",
+    "hrvatski_dragovoljac.png"
+  ],
+  "H.DRAGOVOLJAC KADETI": [
+    "=NK HRVATSKI DRAGOVOLJAC",
+    "hrvatski_dragovoljac.png"
+  ],
   "NK KARLOVAC U13": "=NK KARLOVAC",
   "NK KARLOVAC U15": "=NK KARLOVAC",
   "KARLOVAC KADETI": "=NK KARLOVAC",
@@ -94,11 +127,42 @@
   "NK ZAGREB CITY JUNIORI": "=NK ZAGREB CITY",
   "NK ZAGREB CITY KADETI": "=NK ZAGREB CITY",
   "SESVETW": "=NK SESVETE",
-
   "NK GORICA A": "gorica.png",
   "NK GORICA B": "gorica.png",
   "NK CROATIA POJATNO": "croatia_pojatno.png",
   "CROATIA POJATNO": "croatia_pojatno.png",
   "NK VATROGASAC (K)": "vatrogasac_kobilic.png",
-  "VATROGASAC (K)": "vatrogasac_kobilic.png"
+  "VATROGASAC (K)": "vatrogasac_kobilic.png",
+  "HNK OSIJEK": "osijek.png",
+  "NK PREGRADA": "pregrada.png",
+  "NK IMOTSKI": "imotski.png",
+  "NK SLOGAN MRAVINCE": "sloga_mravince.png",
+  "HNK SLOGA MRAVINCE": "sloga_mravince.png",
+  "NK SLOGA MRAVINCE": "sloga_mravince.png",
+  "NK ILOVAC": "ilovac.png",
+  "NK NERETVANAC OPUZEN": "neretvanac.png",
+  "NK NERETVANAC": "neretvanac.png",
+  "HNK VAL KASTELA": "val_kastela.png",
+  "HNK VAL": "val_kastela.png",
+  "GOAL GOMILICA": "gosk_kastela.png",
+  "NK GOŠK KAŠTELA": "gosk_kastela.png",
+  "ZMIJAVCI": "croatia_zmijavci.png",
+  "CROATIA ZMIJAVCI": "croatia_zmijavci.png",
+  "NK CROATIA ZMIJAVCI": "croatia_zmijavci.png",
+  "NK ZELINA": "zelina.png",
+  "BISTRA": "bistra.png",
+  "NK BISTRA": "bistra.png",
+  "DUGA RESA": "duga_resa.png",
+  "NK DUGA RESA": "duga_resa.png",
+  "NK HRVATSKI VITEZ": "hrvatski_vitez.png",
+  "NK SLAVEN GRUDA": "slaven_gruda.png",
+  "HNK SLAVEN GRUDA": "slaven_gruda.png",
+  "MLADOST TRIBUNJ": "mladost_tribunj.png",
+  "NK MLADOST TRIBUNJ": "mladost_tribunj.png",
+  "HNK PRIMORAC BIOGRAD": "primorac_biograd.png",
+  "HNK ISTRA": "istra_1961.png",
+  "NK ISTRA 1961": "istra_1961.png",
+  "SOŠK": "sosk_skradin.png",
+  "CROATIA STANKOVCI": "croatia_stankovci.png",
+  "NK CROATIA STANKOVCI": "croatia_stankovci.png"
 }

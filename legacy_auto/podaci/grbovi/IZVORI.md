@@ -40,3 +40,8 @@ Dopuna 4.12. navečer: imena gore su bila kriva. Pravi klubovi su NK Graničar �
 ## Ostali fajlovi u ovoj mapi
 - hrvatski_dragovoljac.png, zagorec_krapina.png, solin.png: iz D:\LEGACY\20_grafike\alati\2nl_thumbovi\clean (stari 2. NL thumbovi).
 - gorica.png, croatia_pojatno.png, vatrogasac_kobilic.png: iz D:\LEGACY\20_grafike\grbovi_hd (storyji Dobermann 4.12.). GORICA = HNK Gorica, VATROGASAC (K) = NK Vatrogasac Kobilić; Filip još nije potvrdio.
+
+## Dopuna 7.12.2026. (grbovi s HNS-a)
+Izvor za svih 19: HNS Semafor, stranica kluba (semafor.hns.family/klubovi/<id>/), slika s hns.family/files/images_comet. Preuzeto kao 256x256 izrez (bijela/crna podloga pa maknuta pozadina), pouzdanost visoka (službeni grb iz HNS registra).
+osijek (150), pregrada (1101), imotski (500), sloga_mravince (503), ilovac (1853), neretvanac (1979), val_kastela (523), gosk_kastela (522), croatia_zmijavci (546), zelina (1230), bistra (1199), duga_resa (5403), hrvatski_vitez (212), slaven_gruda (859), mladost_tribunj (903), primorac_biograd (207), istra_1961 (1534), sosk_skradin (907), croatia_stankovci (496).
+Nema grba ni na Semaforu: HNK Konavljanin.
