@@ -3,10 +3,11 @@
 Pregledano 5475 evenata, statusi: {'vod': 4820, 'moving-to-vod': 322, 'deleted': 333}.
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 481. Limit: 50.
 
-## Postavljeno (0)
+## Postavljeno (1)
+- 6ace74b0bcf744f0c55e3188 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | HNK ORIJENT vs NK HRVATSKI DRAGOVOLJAC | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
-- isTest: 731
+- isTest: 750
   - 6b12f1c9a06da8c80d8d66e5 | 2026-12-02 | NK GOŠK-DUBROVNIK vs NK ABECEDA
   - 6b0e9c845c2687b7a3f05684 | 2026-11-29 | NK TRNJE vs NK SESVETE
   - 6b0e89fb3340fadac4deb973 | 2026-11-29 | NK TRNJE vs NK SESVETE
@@ -17,17 +18,17 @@ Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 481. Limit: 50.
   - 6b0b42b65c2687b7a3d636db | 2026-11-28 | TEST REZ 2 · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
   - 6b0b3e8b49219efd133442cf | 2026-11-28 | TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
   - 6b0af0c049219efd13317b83 | 2026-11-28 | NK TRNJE vs NK USKOK
-- bez kategorije: 122
+- bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
-  - 6aef48ca1c345bc879753807 | 2026-11-07 | Centa vs CENTAR
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
   - 6aef3ef1e368a33f9424bab7 | 2026-11-07 | Trnje vs Desno
-  - 6aef1ec828383b27a248139c | 2026-11-07 | Centarvs CENTAR
   - 6ad2cb007d2378c4cf12b99e | 2026-10-16 | NK MARIBOR  vs NK VRAPČE
   - 6ad0b8564ebc16749ddc5bc8 | 2026-10-14 | HNK ORIJENT vs NK OPATIJA
-  - 6ace74b0bcf744f0c55e3188 | 2026-10-04 | HNK ORIJENT vs NK HRVATSKI DRAGOVOLJAC
   - 6ace15ef01321ceb5934695a | 2026-10-10 | NK ADRIATIC vs NK JUNAK
   - 6acb1b3c665aaaba3a265862 | 2026-09-18 | FK VOJVODINA vs NK USKOK KLIS
+  - 6acb1ac20e3722fc2b81d397 | 2026-09-18 | FC RUKH LVIV vs NK ISTRA 1961
+  - 6acb1a420e3722fc2b81d0f5 | 2026-09-18 | NK TROGLAV 1918 vs NK MAKSIMIR
+  - 6acb19c60e3722fc2b81cd71 | 2026-09-18 | NK ĆIRO ACADEMY BIJELI  vs NK STUDENTSKI GRAD
 - nisu prepoznate dvije prave ekipe: 33
   - 6b02adc1005fbcb88578b7f5 | 2026-11-21 | HNK ZADAR vs Other [HNK ZADAR / Other]
   - 6aafd8713303db541fbff211 | 2026-09-20 | Pitch 2 vs Teren 2 [PITCH 2 / TEREN 2]
@@ -43,3 +44,5 @@ Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 481. Limit: 50.
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
