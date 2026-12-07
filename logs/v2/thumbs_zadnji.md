@@ -1,59 +1,59 @@
 # thumbs (apply)
 
 Pregledano 5475 evenata, statusi: {'vod': 4820, 'moving-to-vod': 322, 'deleted': 333}.
-Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 532. Limit: 50.
+Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 582. Limit: 50.
 
 ## Postavljeno (50)
-- 6ad4914d7d2378c4cf26721f | vod | 2026-10-18 | NK RUDEŠ | JUNIORI 1 | NK RUDEŠ vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
-- 6ad481bbb1c9eaf0e5e45bc6 | vod | 2026-10-17 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs SAMOBOR KADETI | grb1=da grb2=inicijali | logo kategorije=da
-- 6ad47b2e18bea883251e4380 | vod | 2026-10-18 | 2. NL KADETI I JUNIORI |  | NK ZAGREB vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
-- 6ad47875eeed00ca91160c7a | vod | 2026-10-18 | NK KARLOVAC 1919 | NK KARLOVAC MLAĐI PIONIRI 1  ·  NK KARLOVAC STARIJI PIONIRI 1 | NK KARLOVAC 1919 vs NK INKER ZAPREŠIĆ | grb1=da grb2=inicijali | logo kategorije=da
-- 6ad46b557d2378c4cf24f304 | vod | 2026-10-18 | NK TRNJE | KADETI 2 | NK PONIKVE vs NK TRNJE | grb1=inicijali grb2=da | logo kategorije=da
-- 6ad39cdc33d38e427834110c | vod | 2026-10-18 | 2. NL KADETI I JUNIORI |  | NK HALUBJAN vs NK HRVATSKI DRAGOVOLJAC | grb1=da grb2=da | logo kategorije=da
-- 6ad353f718bea88325111249 | vod | 2026-10-17 | 2. NL KADETI I JUNIORI |  | HNK ZADAR vs SAMOBOR | grb1=da grb2=da | logo kategorije=da
-- 6ad266900bea2de6f5aa3f0d | vod | 2026-10-14 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs NK ARBANASI KADETI KUP | grb1=da grb2=inicijali | logo kategorije=da
-- 6ad152828addd7940bc098c6 | vod | 2026-09-20 | 2. NL KADETI I JUNIORI |  | NK SAMOBOR vs NK PRIMORAC | grb1=da grb2=da | logo kategorije=da
-- 6ad14e916ed687ca448f3038 | vod | 2026-09-20 | 2. NL KADETI I JUNIORI |  | NK SAMOBOR vs NK PRIMORAC | grb1=da grb2=da | logo kategorije=da
-- 6ad14c5a8addd7940bc002e2 | vod | 2026-10-07 | NK ZAGREB CITY | JUNIORI 1 | NK ZAGREB CITY vs MAKSIMIR | grb1=da grb2=da | logo kategorije=da
-- 6ad0e8d3cd7e2c70159b036a | vod | 2026-10-13 | 2. NL KADETI I JUNIORI |  | NK PRIMORAC vs NK HALUBJAN | grb1=da grb2=da | logo kategorije=da
-- 6acf771f2fef560d419ecaa9 | vod | 2026-10-14 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs NK ARBANASI KADETI KUP | grb1=da grb2=inicijali | logo kategorije=da
-- 6acdffbad84ad7464b587366 | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | NK INKER vs NK POMORAC | grb1=da grb2=da | logo kategorije=da
-- 6acdfe3701321ceb5933aa51 | vod | 2026-10-18 | NK RUDEŠ | KADETI 1 | NK RUDEŠ vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
-- 6acdf9c5d84ad7464b5849c9 | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | NK INKER vs NK POMORAC | grb1=da grb2=da | logo kategorije=da
-- 6acce68a046ed309c71bf44b | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | NK HRVATSKI DRAGOVOLJAC vs HNK ZADAR | grb1=da grb2=da | logo kategorije=da
-- 6accd919046ed309c71b717c | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | NK SAMOBOR vs HNK ORIJENT | grb1=da grb2=da | logo kategorije=da
-- 6acc13c746cec2aef9c470ec | vod | 2026-10-11 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs H.DRAGOVOLJAC JUNIORI | grb1=da grb2=inicijali | logo kategorije=da
-- 6acc021806b511b871aaed04 | vod | 2026-10-11 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs H.DRAGOVOLJAC KADETI | grb1=da grb2=inicijali | logo kategorije=da
-- 6acbdadcaf819ed27d98d83d | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | NK ZAGREB vs NK ZAGORA | grb1=da grb2=da | logo kategorije=da
-- 6acbd97446cec2aef9c294fb | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | NK HRVATSKI DRAGOVOLJAC vs HNK ZADAR | grb1=da grb2=da | logo kategorije=da
-- 6acbd916c375a19c07b323e0 | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | NK ZAGREB vs NK ZAGORA | grb1=da grb2=da | logo kategorije=da
-- 6acbd66dc375a19c07b30298 | vod | 2026-10-10 | 2. NL KADETI I JUNIORI |  | NK ZAGREB vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
-- 6acb87e0af819ed27d95a702 | vod | 2026-10-11 | NK KARLOVAC 1919 | NK KARLOVAC MLAĐI PIONIRI 1  ·  NK KARLOVAC STARIJI PIONIRI 1 | NK KARLOVAC 1919 vs ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
-- 6acb7b61af819ed27d9522f9 | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | NK ZAGREB vs NK ZAGORA | grb1=da grb2=da | logo kategorije=da
-- 6acb728a7be597cab4e07d81 | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | NK HRVATSKI DRAGOVOLJAC vs HNK ZADAR | grb1=da grb2=da | logo kategorije=da
-- 6acb6efbaf819ed27d94cb6d | vod | 2026-10-11 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs H.DRAGOVOLJAC | grb1=da grb2=inicijali | logo kategorije=da
-- 6acb67e9c375a19c07aee6ef | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | NK INKER vs NK POMORAC | grb1=da grb2=da | logo kategorije=da
-- 6acb5e45af819ed27d94540b | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | NK PRIMORAC vs NK HALUBJAN | grb1=da grb2=da | logo kategorije=da
-- 6acb41be46cec2aef9bd148b | vod | 2026-10-11 | 2. NL KADETI I JUNIORI |  | ŠIBENIK vs ADRIATIC | grb1=da grb2=da | logo kategorije=da
-- 6acb350d0e3722fc2b82991f | vod | 2026-10-11 | NK HRVATSKI DRAGOVOLJAC | DRAGOVOLJAC JUNIORI 2 | NK HRVATSKI DRAGOVOLJAC vs NK ILOVAC | grb1=da grb2=inicijali | logo kategorije=da
-- 6acab69246cec2aef9b95f0c | vod | 2026-10-10 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs ZMIJAVCI | grb1=da grb2=inicijali | logo kategorije=da
-- 6aca9a3484be5438ef02c7dc | vod | 2026-10-10 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs ZMIJAVCI | grb1=da grb2=inicijali | logo kategorije=da
-- 6aca8d2746cec2aef9b83756 | vod | 2026-10-03 | 2. NL KADETI I JUNIORI |  | HNK ZADAR vs PRIMORAC STOBREČ | grb1=da grb2=inicijali | logo kategorije=da
-- 6aca7ba4038e006323b8534c | vod | 2026-10-03 | 2. NL KADETI I JUNIORI |  | HNK ZADAR vs PRIMORAC STOBREČ | grb1=da grb2=inicijali | logo kategorije=da
-- 6aca09a71a391d181b93f94a | vod | 2026-10-10 | NK KARLOVAC 1919 | NK KARLOVAC MLAĐI PIONIRI 1  ·  NK KARLOVAC STARIJI PIONIRI 1 | NK KARLOVAC 1919 vs DINAMO | grb1=da grb2=da | logo kategorije=da
-- 6ac9e0320ceb37baf0712ccd | vod | 2026-10-10 | NK ZAGREB | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK ZAGREB vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
-- 6ac92f3c61c3fe632f29a536 | vod | 2026-10-09 | GNK ŠIBENIK |  | ŠIBENIK vs CROATIA STANKOVCI | grb1=da grb2=inicijali | logo kategorije=da
-- 6ac7d12f0590eb5febfae02a | vod | 2026-10-08 | NK TRNJE | SENIORI | NK ZAGOREC vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
-- 6ac7686c36440bc4f190c7cc | vod | 2026-10-08 | NK TRNJE | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK ZAGOREC vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
-- 6ac7668936440bc4f190bbf8 | vod | 2026-10-11 | NK RUDEŠ | MLAĐI PIONIRI 2 | NK RUDEŠ vs NK KUSTOŠIJA | grb1=da grb2=da | logo kategorije=da
-- 6ac68700ebabb3c6349e24cd | vod | 2026-10-07 | NK TRNJE | SENIORI | NK TRNJE vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
-- 6ac679b420901aa851255c0b | vod | 2026-09-26 | NK HRVATSKI DRAGOVOLJAC | DRAGOVOLJAC MLAĐI PIONIRI 1 | NK HRVATSKI DRAGOVOLJAC vs HNK GORICA | grb1=da grb2=da | logo kategorije=da
-- 6ac677ac9d3a519558496615 | vod | 2026-09-26 | NK HRVATSKI DRAGOVOLJAC | DRAGOVOLJAC STARIJI PIONIRI 1 | NK HRVATSKI DRAGOVOLJAC vs HNK GORICA | grb1=da grb2=da | logo kategorije=da
-- 6ac674779d3a5195584947d1 | vod | 2026-10-03 | NK HRVATSKI DRAGOVOLJAC | DRAGOVOLJAC STARIJI PIONIRI 1 | NK HRVATSKI DRAGOVOLJAC vs MLADOST BUZIN | grb1=da grb2=da | logo kategorije=da
-- 6ac66dce0a0e1d4a7d71ab6a | vod | 2026-10-07 | NK TRNJE | SENIORI | NK RAVNICE vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
-- 6ac62412a8a1ea77b4019105 | vod | 2026-10-07 | NK TRNJE | SENIORI | NK TRNJE vs NK RAVNICE | grb1=da grb2=da | logo kategorije=da
-- 6ac5f205bd60b41d6955ff97 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | HNK ORIJENT vs NK HRVATSKI DRAGOVOLJAC | grb1=da grb2=da | logo kategorije=da
-- 6ac49364448c563722bc5d91 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK KARLOVAC 1919 vs NK ZAGREB | grb1=da grb2=da | logo kategorije=da
+- 6ac3cd436d566fb48e133b76 | vod | 2026-10-05 | NK RUDEŠ | MLAĐI PIONIRI 1 | NK RUDEŠ vs NK LOKOMOTIVA | grb1=da grb2=da | logo kategorije=da
+- 6ac3b5decefef92b2d5c0461 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK ZAGORA JUNIORI vs NK SAMOBOR JUNIORI | grb1=inicijali grb2=inicijali | logo kategorije=da
+- 6ac39ffac78da3c899bde1cd | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK POMORAC vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
+- 6ac3967359c0f158876caba3 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK POMORAC vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
+- 6ac38a16aa019c3f9897f8dc | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK KARLOVAC 1919 vs NK ZAGREB | grb1=da grb2=da | logo kategorije=da
+- 6ac37759bfce652397767a1d | vod | 2026-10-04 | NK TRNJE | SENIORI | NK KURILOVEC vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
+- 6ac375241e3be34b959e8d24 | vod | 2026-10-04 | NK TRNJE | SENIORI | NK KURILOVEC vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
+- 6ac2be9bb7f93ce5f3747de8 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK ADRIATIC vs NK INKER | grb1=da grb2=da | logo kategorije=da
+- 6ac2a0968065d20972a11141 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK HALUBJAN vs GNK ŠIBENIK | grb1=da grb2=da | logo kategorije=da
+- 6ac2923e46d6046449a27363 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK HALUBJAN vs GNK ŠIBENIK | grb1=da grb2=da | logo kategorije=da
+- 6ac27d1e862847f62e84f4a0 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK ZAGORA KADETI vs NK SAMOBOR KADETI | grb1=inicijali grb2=inicijali | logo kategorije=da
+- 6ac24b4f862847f62e838649 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK ADRIATIC vs NK INKER | grb1=da grb2=da | logo kategorije=da
+- 6ac24a72862847f62e838074 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | HNK ORIJENT vs NK HRVATSKI DRAGOVOLJAC | grb1=da grb2=da | logo kategorije=da
+- 6ac23bb6862847f62e8314ce | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK ZAGORA vs NK SAMOBOR | grb1=da grb2=da | logo kategorije=da
+- 6ac23107862847f62e82c752 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK HALUBJAN vs GNK ŠIBENIK | grb1=da grb2=da | logo kategorije=da
+- 6ac2264ec3bf4a99f071b40a | vod | 2026-10-04 | NK TRNJE | SENIORI | NK TRNJE vs NK MLADOST Ž. | grb1=da grb2=da | logo kategorije=da
+- 6ac2063b97dba6ff94f3f779 | vod | 2026-10-04 | 2. NL KADETI I JUNIORI |  | NK POMORAC vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
+- 6ac202800ab408f7854d7103 | vod | 2026-10-04 | NK TRNJE | SENIORI | NK TRNJE vs NK MLADOST Ž. | grb1=da grb2=da | logo kategorije=da
+- 6ac1f64b8f1aa1bea01c36d9 | vod | 2026-10-04 | NK TRNJE | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK KURILOVEC vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
+- 6ac1248dd175bb5476416f07 | vod | 2026-10-03 | NK TRNJE | SENIORI | NK TRNJE vs NK MLADOST Ž. | grb1=da grb2=da | logo kategorije=da
+- 6ac0eb27152b044bad0f960d | vod | 2026-10-03 | NK RUDEŠ | JUNIORI 2 | NK RUDEŠ vs NK TREŠNJEVKA | grb1=da grb2=da | logo kategorije=da
+- 6ac0e33b6fd426f4c27b5813 | vod | 2026-10-03 | NK TRNJE | SENIORI | NK TRNJE vs NK MLADOST Ž. | grb1=da grb2=da | logo kategorije=da
+- 6ac0df9d9a5dacfb4c5ccc12 | vod | 2026-10-03 | NK TRNJE | SENIORI | NK TRNJE vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
+- 6ac0ddf16fd426f4c27b2a5e | vod | 2026-10-03 | NK RUDEŠ | KADETI 2 | NK RUDEŠ vs NK TREŠNJEVKA | grb1=da grb2=da | logo kategorije=da
+- 6ac0dc96574464df10e83cc5 | vod | 2026-10-03 | NK TRNJE | MLAĐI PIONIRI 1 | NK TRNJE vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
+- 6ac0c10f6fd426f4c27a15bb | vod | 2026-10-03 | 2. NL KADETI I JUNIORI |  | HNK ZADAR vs PRIMORAC STOBREČ | grb1=da grb2=inicijali | logo kategorije=da
+- 6ac0bdec6fd426f4c279fcf5 | vod | 2026-10-03 | NK TRNJE | SENIORI | NK TRNJE vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
+- 6ac0a6426fd426f4c27932a8 | vod | 2026-10-03 | NK HRVATSKI DRAGOVOLJAC | DRAGOVOLJAC MLAĐI PIONIRI 1 | NK HRVATSKI DRAGOVOLJAC vs NK MLADOST BUZIN | grb1=da grb2=da | logo kategorije=da
+- 6ac09e3e6fd426f4c278f425 | vod | 2026-10-03 | NK TRNJE | MLAĐI PIONIRI 1 | NK TRNJE vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
+- 6abe911224d8ec90224dd71c | vod | 2026-10-01 | NK TRNJE | SENIORI | NK TRNJE vs NK SESVETSKI KRALJEVEC | grb1=da grb2=da | logo kategorije=da
+- 6abe6330e54397a00a5077ea | vod | 2026-10-01 | NK TRNJE | KADETI 2 | NK TRNJE vs NK SESVETSKI KRALJEVEC | grb1=da grb2=da | logo kategorije=da
+- 6abe239bafa9779173693715 | vod | 2026-09-30 | NK ZAGREB CITY | ZATVORENA HNL | NK ZAGREB CITY vs VARAZDIN | grb1=da grb2=da | logo kategorije=da
+- 6abd42868a6cd0d3b1b8f9fa | vod | 2026-09-30 | NK TRNJE | SENIORI | NK TRNJE vs HNK GORICA 2015 | grb1=da grb2=da | logo kategorije=da
+- 6abd224935b88407376257f5 | vod | 2026-09-30 | NK TRNJE | SENIORI | NK TRNJE vs HNK GORICA 2015 | grb1=da grb2=da | logo kategorije=da
+- 6abcf3349533a2f41eb6a4fa | vod | 2026-09-30 | 2. NL KADETI I JUNIORI |  | NK ZAGREB vs NK POMORAC | grb1=da grb2=da | logo kategorije=da
+- 6aba11b685b8bd26068f13e6 | vod | 2026-09-27 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs NK ZAGORA UNEŠIĆ | grb1=da grb2=inicijali | logo kategorije=da
+- 6aba10fb8504b33bd9606f0f | vod | 2026-09-27 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs NK ZAGORA UNEŠIĆ | grb1=da grb2=inicijali | logo kategorije=da
+- 6ab9504485b8bd26068af085 | vod | 2026-09-26 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs SOLIN | grb1=da grb2=da | logo kategorije=da
+- 6ab93decf2e4fc969c6d1e57 | vod | 2026-09-27 | 2. NL KADETI I JUNIORI |  | NK INKER vs NK HALUBJAN | grb1=da grb2=da | logo kategorije=da
+- 6ab93281aabf366ee0c195d4 | vod | 2026-09-27 | 2. NL KADETI I JUNIORI |  | NK INKER vs NK HALUBJAN | grb1=da grb2=da | logo kategorije=da
+- 6ab7f63ef849e2d36101afa0 | vod | 2026-09-26 | NK TRNJE | SENIORI | NK TRNJE vs NK SES. KRALJEVEC | grb1=da grb2=inicijali | logo kategorije=da
+- 6ab7a5ca572ca90137f2d16f | vod | 2026-09-26 | NK TRNJE | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK ZAGREB vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
+- 6ab7a305aabf366ee0b4e72d | vod | 2026-09-26 | NK TRNJE | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK ZAGREB vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
+- 6ab6dd9a1941bcbc84f64f9f | vod | 2026-09-25 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs GNK ŠIBENIK JUNIORI | grb1=da grb2=inicijali | logo kategorije=da
+- 6ab6d3391941bcbc84f5e59c | vod | 2026-09-25 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs GNK ŠIBENIK | grb1=da grb2=da | logo kategorije=da
+- 6ab4cdcc3023efa804d56657 | vod | 2026-09-23 | NK ADRIATIC | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK OMLADINAC vs NK ADRIATIC | grb1=inicijali grb2=da | logo kategorije=da
+- 6ab43181dcbf3e5fe1142f8e | vod | 2026-09-23 | NK TRNJE | SENIORI | NK SESVETE vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
+- 6ab2d1a801ebb63721d12fc1 | vod | 2026-09-20 | HNK ZADAR | PRIPREMNE UTAKMICE | HNK ZADAR vs NK INKER | grb1=da grb2=da | logo kategorije=da
+- 6ab297cc946698c216e53b46 | vod | 2026-09-19 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs MAKSIMIR | grb1=da grb2=da | logo kategorije=da
+- 6ab28d94c0afba74c733fa13 | vod | 2026-09-19 | NK KARLOVAC 1919 | PRIPREME | NK KARLOVAC 1919 vs MAKSIMIR | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 750
@@ -67,17 +67,6 @@ Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 532. Limit: 50.
   - 6b0b42b65c2687b7a3d636db | 2026-11-28 | TEST REZ 2 · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
   - 6b0b3e8b49219efd133442cf | 2026-11-28 | TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
   - 6b0af0c049219efd13317b83 | 2026-11-28 | NK TRNJE vs NK USKOK
-- limit runa (ide idući put): 112
-  - 6ac3cd436d566fb48e133b76 | 2026-10-05 | NK RUDEŠ
-  - 6ac3b5decefef92b2d5c0461 | 2026-10-04 | NK ZAGORA JUNIORI vs NK SAMOBOR JUNIORI
-  - 6ac39ffac78da3c899bde1cd | 2026-10-04 | NK Pomorac vs NK ZAGREB CITY
-  - 6ac3967359c0f158876caba3 | 2026-10-04 | NK Pomorac vs NK ZAGREB CITY
-  - 6ac38a16aa019c3f9897f8dc | 2026-10-04 | NK KARLOVAC 1919 vs NK ZAGREB
-  - 6ac37759bfce652397767a1d | 2026-10-04 | NK Kurilovec vs NK Trnje
-  - 6ac375241e3be34b959e8d24 | 2026-10-04 | NK Kurilovec vs NK Trnje
-  - 6ac2be9bb7f93ce5f3747de8 | 2026-10-04 | NK ADRIATIC vs NK INKER
-  - 6ac2a0968065d20972a11141 | 2026-10-04 | NK HALUBJAN vs GNK Šibenik
-  - 6ac2923e46d6046449a27363 | 2026-10-04 | NK HALUBJAN vs GNK Šibenik
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
@@ -89,6 +78,17 @@ Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 532. Limit: 50.
   - 6acb1ac20e3722fc2b81d397 | 2026-09-18 | FC RUKH LVIV vs NK ISTRA 1961
   - 6acb1a420e3722fc2b81d0f5 | 2026-09-18 | NK TROGLAV 1918 vs NK MAKSIMIR
   - 6acb19c60e3722fc2b81cd71 | 2026-09-18 | NK ĆIRO ACADEMY BIJELI  vs NK STUDENTSKI GRAD
+- limit runa (ide idući put): 62
+  - 6ab21a8fc48ac0f4a8117665 | 2026-09-20 | NK KARLOVAC 1919 vs NK POMORAC
+  - 6ab16c21c35467cea44a9a15 | 2026-09-20 | NK SAMOBOR vs NK PRIMORAC
+  - 6ab167f5c35467cea44a7d52 | 2026-09-06 | NK HRVATSKI DRAGOVOLJAC  vs NK TIGAR SV.NED
+  - 6ab112aee5a51c60d4a7f8d0 | 2026-09-20 | NK VRAPČE vs NK TRNJE
+  - 6ab111bde5a51c60d4a7f362 | 2026-09-20 | HNK ZADAR vs NK Inker
+  - 6ab10ffb008bf65605fb6a8b | 2026-09-20 | NK VRAPČE vs NK TRNJE
+  - 6ab02b68825aacd7f1b5fb55 | 2026-09-20 | NK KARLOVAC 1919 vs NK POMORAC
+  - 6aaffedb3303db541fc0d269 | 2026-09-06 | NK HRVATSKI DRAGOVOLJAC  vs NK TIGAR SV. NED
+  - 6aaffc3d825aacd7f1b4c54c | 2026-09-13 | NK HRVATSKI DRAGOVOLJAC vs NK ZELINA
+  - 6aaff93f3303db541fc0b6cd | 2026-09-13 | NK HRVATSKI DRAGOVOLJAC vs NK ZELINA
 - nisu prepoznate dvije prave ekipe: 33
   - 6b02adc1005fbcb88578b7f5 | 2026-11-21 | HNK ZADAR vs Other [HNK ZADAR / Other]
   - 6aafd8713303db541fbff211 | 2026-09-20 | Pitch 2 vs Teren 2 [PITCH 2 / TEREN 2]
