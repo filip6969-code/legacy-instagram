@@ -283,6 +283,7 @@ def pokreni(px, dn, cfg, argv):
     ap.add_argument('--scan', type=int, default=c.get('scan', 0), help='koliko najnovijih evenata pregledati (0 = sve)')
     ap.add_argument('--prepravak', action='store_true', help='robotovi thumbnaili s inicijalima kojima se grb sada nalazi')
     ap.add_argument('--id', default='', help='uz --prepravak: ID-evi odvojeni zarezom koji se smiju prepraviti')
+    ap.add_argument('--s-logom', action='store_true', help='uz --prepravak: zadrži logo kategorije (za thumbnaile novog stila)')
     arg = ap.parse_args(argv)
     apply = px.mode == 'apply'
     zona = cfg.get('zona_datuma') or G.ZONA
@@ -362,7 +363,7 @@ def pokreni(px, dn, cfg, argv):
                         continue
                     # stari robotovi thumbnaili ostaju u starom stilu: prepravak mijenja samo grb, bez loga kategorije
                     ev = dict(main=main_name, label=make_label(main_name, subs, [n1, n2], main_names), team1=n1, team2=n2,
-                              logo1=logo[0], logo2=logo[1], logo_kategorije=None, start=pocetak(a))
+                              logo1=logo[0], logo2=logo[1], logo_kategorije=ml if arg.s_logom else None, start=pocetak(a))
                     info = f"{red(e['id'], a, ev)} | nađeno: {'; '.join(nadjeno)}"
                     popis[e['id']] = info
                     if e['id'] in ids:
