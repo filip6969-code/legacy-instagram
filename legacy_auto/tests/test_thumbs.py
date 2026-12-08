@@ -393,6 +393,67 @@ class Tok(unittest.TestCase):
         self.assertIn('## Za prepravak (1)', md)
         self.assertIn('nađeno: DINAMO -> popis zamjena:', md)
 
+    # ---------- generički banner na tuđim eventima ----------
+    def s_bannerom(self):
+        E_B1, E_B2 = hid(21), hid(22)
+        self.api.eventi[E_B1] = ev('NK ADRIATIC vs NK KUSTOŠIJA', cat=K_NL, t1=T_ADR, t2=T_KUST, n=11, thumbnails=svoj(E_B1))
+        self.api.eventi[E_B2] = ev('NK KUSTOŠIJA vs NK TRNJE', cat=K_NL, t1=T_KUST, t2=T_TRNJE, n=12, thumbnails=svoj(E_B2))
+        return E_B1, E_B2
+
+    def test_banner_se_samo_popise_dok_je_mijenjaj_iskljucen(self):
+        E_B1, E_B2 = self.s_bannerom()
+        self.cfg['thumbs']['banneri'] = {'ukljuceno': True, 'mijenjaj': False}
+        rc, _, md = self.run_robot('apply')
+        self.assertEqual(rc, 0)
+        self.assertEqual({p[0] for p in self.patchevi()}, {f'/events/{E_NOVI}', f'/events/{E_NL}'})
+        self.assertIn('## Banneri koje bi robot zamijenio (3', md)   # ista probna slika je i na E_SVOJ (treći par)
+
+    def test_banner_se_zamijeni_a_slika_jednog_para_ostaje(self):
+        E_B1, E_B2 = self.s_bannerom()
+        self.api.eventi[E_SVOJ]['gameInfo'] = dict(self.api.eventi[E_B1]['gameInfo'])   # isti par kao B1: uzvrat
+        del self.api.eventi[E_B2]
+        self.cfg['thumbs']['banneri'] = {'ukljuceno': True, 'mijenjaj': True}
+        rc, _, md = self.run_robot('apply')
+        self.assertNotIn(f'/events/{E_B1}', {p[0] for p in self.patchevi()})   # jedan par ekipa: nije banner
+        self.api.eventi[E_B2] = ev('NK KUSTOŠIJA vs NK TRNJE', cat=K_NL, t1=T_KUST, t2=T_TRNJE, n=12, thumbnails=svoj(E_B2))
+        rc, _, md = self.run_robot('apply')
+        self.assertEqual(rc, 0)
+        for eid in (E_B1, E_B2, E_SVOJ):
+            self.assertIn(f'/events/{eid}', {p[0] for p in self.patchevi()})
+            self.assertNotIn('rucno', self.api.eventi[eid]['thumbnails']['hd'])
+        self.assertIn('banner (ista slika na 3 utakmica (2 različitih parova))', md)
+        n = len(self.api.pisanja())
+        self.run_robot('apply')
+        self.assertEqual(len(self.api.pisanja()), n)   # drugi put ih ne dira: sad su u dnevniku robota
+
+    def test_banner_iskljucen_ne_dira_nista(self):
+        self.s_bannerom()
+        self.cfg['thumbs']['banneri'] = {'ukljuceno': False, 'mijenjaj': True}
+        self.run_robot('apply')
+        self.assertEqual({p[0] for p in self.patchevi()}, {f'/events/{E_NOVI}', f'/events/{E_NL}'})
+
+
+class Banneri(unittest.TestCase):
+    def test_otisak_isti_nakon_smanjenja_i_jpega(self):
+        im = Image.new('RGB', (1290, 720), (10, 20, 60))
+        d = ImageDraw.Draw(im)
+        d.rectangle([100, 100, 900, 400], fill=(230, 180, 40)); d.ellipse([800, 300, 1200, 700], fill=(250, 250, 250))
+        def bajtovi(x, fmt, **k):
+            b = io.BytesIO(); x.save(b, fmt, **k); return b.getvalue()
+        h1, h2 = T.otisak(bajtovi(im, 'PNG')), T.otisak(bajtovi(im.resize((960, 536)), 'JPEG', quality=70))
+        self.assertLessEqual(T.razlika(h1, h2), 6)
+        d.rectangle([150, 450, 600, 700], fill=(200, 0, 0))
+        self.assertGreater(T.razlika(h1, T.otisak(bajtovi(im, 'PNG'))), 6)
+
+    def test_nadji_bannere(self):
+        A, B, C = frozenset('ab'), frozenset('cd'), frozenset('ef')
+        h, h_slican, drugi = '0' * 64, '0' * 63 + '3', 'f' * 64
+        self.assertEqual(T.nadji_bannere([(1, h, A), (2, h, A), (3, drugi, B)]), {})
+        r = T.nadji_bannere([(1, h, A), (2, h_slican, B), (3, drugi, C)])
+        self.assertEqual(set(r), {1, 2})
+        self.assertEqual(set(T.nadji_bannere([(3, drugi, C)], poznati=['f' * 63 + 'e'])), {3})
+        self.assertEqual(T.nadji_bannere([(1, h, A), (2, h, B)], min_parova=3), {})
+
 
 if __name__ == '__main__':
     unittest.main()

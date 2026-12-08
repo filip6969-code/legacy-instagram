@@ -50,6 +50,7 @@
     "logo_kategorije": {"ukljucen": true, "polozaj": "naslov", "velicina": 76, "prozirnost": 1.0},
     "zamjene_grbova": "legacy_auto/podaci/grbovi/zamjene.json",
     "zenski_prefiksi": ["ŽNK"],
+    "banneri": {"ukljuceno": true, "mijenjaj": false, "pamti_u_dry": false, "prag": 6, "min_parova": 2, "limit_provjera": 4000, "poznati": []},
     "assets": "tools/thumb_auto/assets",
     "stari_log": "logs/thumbs.jsonl"
   },

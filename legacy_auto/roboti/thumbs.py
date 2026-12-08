@@ -5,12 +5,16 @@
   python -m legacy_auto thumbs --mode apply --prepravak --id a,b  prepravi samo te (moraju biti u dnevniku robota)
 
 Pravila (odluke iste kao tools/thumb_auto/thumb_robot.py):
-  - Postojeći vlastiti thumbnail se NIKAD ne prepisuje. Jedina iznimka je prepravak robotovog vlastitog, po ID-u.
+  - Postojeći vlastiti thumbnail se ne prepisuje. Iznimke: prepravak robotovog vlastitog, po ID-u, i generički banner.
+  - Generički banner (Filip 8.12.2026.): ista slika na utakmicama različitih parova ekipa, ili slika s popisa
+    banneri.poznati. Tuđi eventi često dobiju takav banner ("2. NL KADETI I JUNIORI"); robot ga zamijeni slikom
+    grb vs grb. Slika se prepoznaje po otisku (dHash), otisci se pamte u thumbs_otisci.json. Dok je
+    banneri.mijenjaj false, robot ih samo popisuje u izvještaju.
   - Ne dira: isTest, statuse izvan postavki, kategorije iz preskoci_main (Dobermann, LEGACY TEST), evente bez kategorije.
   - Ako se ne prepoznaju dvije prave ekipe ("Centar vs Centar", "NK Trnje vs B"), event ide u izvještaj, ne dira se.
   - Vraćanje: PATCH thumbnails.hd = null (stara slika je u dnevniku).
 """
-import argparse, collections, datetime as dt, json, os, re, tempfile, traceback, unicodedata, urllib.parse
+import argparse, collections, datetime as dt, io, json, os, re, tempfile, traceback, unicodedata, urllib.parse, urllib.request
 
 from .. import postavke
 from ..pixellot import atributi, thumb_sjeo
@@ -52,6 +56,55 @@ def has_custom(a):
         return True
     hd = th.get('hd') or ''
     return '/thumbnails/' in hd and 'd36t7' in hd
+
+
+def thumb_url(a):
+    th = a.get('thumbnails') or {}
+    hd = th.get('hd')
+    return hd if isinstance(hd, str) and '/thumbnails/' in hd else find_url(th.get('user'))
+
+
+def otisak(data):
+    """dHash 16x16 (64 hex znaka): ista slika daje isti otisak i nakon ponovnog spremanja ili promjene veličine."""
+    from PIL import Image
+    im = Image.open(io.BytesIO(data)).convert('L').resize((17, 16), Image.LANCZOS)
+    px, b = im.tobytes(), 0
+    for y in range(16):
+        for x in range(16):
+            b = (b << 1) | (px[y * 17 + x] > px[y * 17 + x + 1])
+    return f'{b:064x}'
+
+
+def skini(url):
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    return urllib.request.urlopen(req, timeout=30).read()
+
+
+def razlika(h1, h2):
+    return bin(int(h1, 16) ^ int(h2, 16)).count('1')
+
+
+def nadji_bannere(stavke, prag=6, min_parova=2, poznati=()):
+    """stavke: [(id, otisak, par)] -> {id: razlog}. Banner = ista slika (razlika otiska <= prag) na utakmicama
+    barem min_parova različitih parova ekipa, ili slika s popisa poznatih. Slika jedne utakmice (i uzvrata) nije banner."""
+    grupe = []   # [otisak predstavnika, {parovi}, [id]]
+    for eid, h, par in stavke:
+        g = next((g for g in grupe if razlika(g[0], h) <= prag), None)
+        if g is None:
+            g = [h, set(), []]
+            grupe.append(g)
+        g[1].add(par)
+        g[2].append(eid)
+    out = {}
+    for h, parovi, ids in grupe:
+        if any(razlika(h, p) <= prag for p in poznati):
+            razlog = 'slika s popisa poznatih bannera'
+        elif len(parovi) >= min_parova:
+            razlog = f'ista slika na {len(ids)} utakmica ({len(parovi)} različitih parova)'
+        else:
+            continue
+        out.update({i: razlog for i in ids})
+    return out
 
 
 def pick_category(a, cats, preskoci, prednost):
@@ -291,6 +344,8 @@ def pokreni(px, dn, cfg, argv):
     ids = {x.strip() for x in arg.id.split(',') if x.strip()}
     biljeske, greske, gotovo, slike, popis = [], [], [], [], {}
     preskoceno, bez = {}, collections.Counter()
+    bc = c.get('banneri') or {}
+    kandidati, banner_popis = [], []
 
     cats = {k['id']: atributi(k) for k in px.sve('/categories')}
     mains = [v for v in cats.values() if (v.get('type') or '') == 'main']
@@ -378,7 +433,11 @@ def pokreni(px, dn, cfg, argv):
                 if a.get('isTest'):
                     skip('isTest', e, a)
                     continue
-                if has_custom(a) or e['id'] in napravljeni:
+                if e['id'] in napravljeni:
+                    continue
+                if has_custom(a):
+                    if bc.get('ukljuceno'):
+                        kandidati.append((e, a))
                     continue
                 k = kategorija_i_ekipe(a)
                 if not isinstance(k, tuple):
@@ -399,6 +458,62 @@ def pokreni(px, dn, cfg, argv):
             except Exception as x:
                 greske.append(f"{e.get('id')} {a.get('name')}: {x}")
                 traceback.print_exc()
+
+        # ---------- generički banneri na tuđim eventima ----------
+        if kandidati:
+            put_o = dn.put('thumbs_otisci.json')
+            try:
+                with open(put_o, encoding='utf-8') as f:
+                    otisci = json.load(f)
+            except (OSError, ValueError):
+                otisci = {}
+            stavke, podaci, novih, ceka = [], {}, 0, 0
+            for e, a in kandidati:
+                try:
+                    k = kategorija_i_ekipe(a)
+                    if not isinstance(k, tuple) or not (k[2] and k[3] and real_team(k[2]) and real_team(k[3]) and norm(k[2]) != norm(k[3])):
+                        continue
+                    url = thumb_url(a)
+                    if not url:
+                        continue
+                    if url not in otisci:
+                        if novih >= bc.get('limit_provjera', 300):
+                            ceka += 1
+                            continue
+                        novih += 1
+                        otisci[url] = otisak(skini(url))
+                    stavke.append((e['id'], otisci[url], frozenset((fullkey(k[2]), fullkey(k[3])))))
+                    podaci[e['id']] = (a, k, url)
+                except Exception as x:
+                    biljeske.append(f"banner provjera {e.get('id')}: {x}")
+            if novih and (apply or bc.get('pamti_u_dry')):
+                with open(put_o, 'w', encoding='utf-8') as f:
+                    json.dump(otisci, f, indent=0, sort_keys=True)
+            banneri = nadji_bannere(stavke, bc.get('prag', 6), bc.get('min_parova', 2), bc.get('poznati', []))
+            biljeske.append(f"banneri: vlastitih thumbnaila s dvije ekipe {len(stavke)}, novih provjera slike {novih}, čeka provjeru {ceka}, bannera {len(banneri)}")
+            for eid, _, _ in stavke:
+                if eid not in banneri:
+                    continue
+                a, (mcat, subs, n1, n2, l1, l2), url = podaci[eid]
+                try:
+                    main_name, ml = G.clean(mcat.get('name')), cat_logo(mcat)
+                    ev = dict(main=main_name, label=make_label(main_name, subs, [n1, n2], main_names), team1=n1, team2=n2,
+                              logo1=ek.logo_for(n1, l1, main_name, ml), logo2=ek.logo_for(n2, l2, main_name, ml), logo_kategorije=ml, start=pocetak(a))
+                    info = f"banner ({banneri[eid]}): {red(eid, a, ev)}"
+                    if not bc.get('mijenjaj'):
+                        banner_popis.append(info)
+                    elif n >= arg.limit:
+                        preskoceno.setdefault('limit runa (ide idući put)', []).append(info)
+                    else:
+                        n += 1
+                        def isti(s, url=url):
+                            if s.get('isTest') or s.get('status') not in statusi:
+                                return f"isTest ili status {s.get('status')}"
+                            return None if thumb_url(s) == url else 'thumbnail se u međuvremenu promijenio'
+                        posalji(eid, ev, info, isti, mapa)
+                except Exception as x:
+                    greske.append(f"{eid} {a.get('name')}: {x}")
+                    traceback.print_exc()
         ime_pregleda = 'thumbs_prepravak.jpg' if arg.prepravak else 'thumbs_pregled.jpg'
         G.pregled(slike, dn.put(ime_pregleda), zona)
 
@@ -413,6 +528,8 @@ def pokreni(px, dn, cfg, argv):
         L += [f"ID-evi koji NISU na popisu za prepravak, pa nisu dirani: {', '.join(ostali)}"] if ostali else []
         L += ['', f'## Ostaju inicijali (imena: {len(bez)})'] + [f'- {k}: {v}' for k, v in bez.most_common()]
     L += ['', f"## {'Postavljeno' if apply else 'Planirano'} ({len(gotovo)})"] + ['- ' + x for x in gotovo]
+    if banner_popis:
+        L += ['', f'## Banneri koje bi robot zamijenio ({len(banner_popis)}; banneri.mijenjaj je isključen)'] + ['- ' + x for x in banner_popis]
     L += ['', '## Preskočeno'] + [f'- {k}: {len(v)}' + ''.join(f'\n  - {x}' for x in v[:10]) for k, v in sorted(preskoceno.items(), key=lambda kv: -len(kv[1]))]
     L += ['', f'## Greške ({len(greske)})'] + ['- ' + x for x in greske]
     if slike:
