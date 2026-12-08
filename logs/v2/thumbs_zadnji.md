@@ -4,9 +4,7 @@ Pregledano 5476 evenata, statusi: {'vod': 4821, 'moving-to-vod': 322, 'deleted':
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 694. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 216, novih provjera slike 0, čeka provjeru 0, bannera 117
 
-## Postavljeno (0)
-
-## Banneri koje bi robot zamijenio (83; banneri.mijenjaj je isključen)
+## Postavljeno (50)
 - banner (ista slika na 34 utakmica (21 različitih parova)): 6b16e5db811728f7b5e3ad62 | vod | 2026-11-29 | 2. NL KADETI I JUNIORI |  | GNK ŠIBENIK vs NK ZAGORA | grb1=da grb2=da | logo kategorije=da
 - banner (ista slika na 34 utakmica (21 različitih parova)): 6b16da43bdabc3252d717e24 | vod | 2026-12-06 | 2. NL KADETI I JUNIORI |  | GNK ŠIBENIK vs NK ZAGORA | grb1=da grb2=da | logo kategorije=da
 - banner (ista slika na 45 utakmica (26 različitih parova)): 6b12ae1e0e039afb78625ade | vod | 2026-11-28 | GOŠK DUBROVNIK | GOŠK MLAĐI PIONIRI 1 | NK GOŠK-DUBROVNIK vs CROATIA ZMIJAVCI | grb1=da grb2=da | logo kategorije=da
@@ -57,39 +55,6 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 216, novih provjera slike
 - banner (ista slika na 45 utakmica (26 različitih parova)): 6a0de53174343bb12b0fb4b5 | vod | 2026-05-20 | GOŠK DUBROVNIK | GOŠK STARIJI PIONIRI 1 | NK GOŠK-DUBROVNIK vs HAJDUK SPLIT | grb1=da grb2=da | logo kategorije=da
 - banner (ista slika na 45 utakmica (26 različitih parova)): 6a0b64ed99669caf3d2ceaa8 | vod | 2026-05-17 | GOŠK DUBROVNIK | GOŠK JUNIORI 1 | ZADAR vs GOSK DUBROVNIK | grb1=da grb2=da | logo kategorije=da
 - banner (ista slika na 45 utakmica (26 različitih parova)): 6a0a4aaf5f55482fee01bb56 | vod | 2026-05-16 | GOŠK DUBROVNIK | GOŠK SENIORI | NK GOŠK-DUBROVNIK vs HNK VAL KASTELA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 6a099dfef5f459a83c4316fa | vod | 2026-05-17 | GOŠK DUBROVNIK | GOŠK KADETI 1  ·  GOŠK JUNIORI 1 | ZADAR vs GOSK DUBROVNIK | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 6a0886c41f1e71cfb0d80c3f | vod | 2026-05-16 | GOŠK DUBROVNIK | GOŠK SENIORI | NK GOŠK-DUBROVNIK vs HNK VAL KASTELA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 6a0036c345293e1f5e8129c3 | vod | 2026-05-10 | GOŠK DUBROVNIK | GOŠK KADETI 1  ·  GOŠK JUNIORI 1 | NK GOŠK-DUBROVNIK vs NK ZAGREB | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69ff53eb815d9e15c052c99c | vod | 2026-05-09 | GOŠK DUBROVNIK | GOŠK SENIORI | NK GOŠK-DUBROVNIK vs NK ZADAR | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 14 utakmica (13 različitih parova)): 69fadfd62e7c27cbf8811537 | vod | 2026-05-03 | NK ZADARNOVA | ZADARNOVA | NK ZADARNOVA BIJELI vs NK ZADARNOVA PLAVI | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 14 utakmica (13 različitih parova)): 69fad6802e7c27cbf880e836 | vod | 2026-05-03 | NK ZADARNOVA | ZADARNOVA | NK ZADARNOVA vs HNK ZADAR | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69f67a6523a0efe3a3c644d8 | vod | 2026-05-02 | GOŠK DUBROVNIK | GOŠK SENIORI | NK GOŠK-DUBROVNIK vs NK OMIS | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 14 utakmica (13 različitih parova)): 69f6661fadb7db5442aab401 | vod | 2026-05-02 | NK ZADARNOVA | ZADARNOVA | NK ZADARNOVA vs NK POLAČA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 14 utakmica (13 različitih parova)): 69f6619935defafddcc97fcf | vod | 2026-05-02 | NK ZADARNOVA | ZADARNOVA | NK ZADARNOVA vs HNK ZADAR | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69f60c3512d490bf9231bafe | vod | 2026-05-02 | GOŠK DUBROVNIK | GOŠK SENIORI | NK GOŠK-DUBROVNIK vs NK OMIS | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69f5cda9922ec6624841e671 | vod | 2026-05-02 | GOŠK DUBROVNIK | GOŠK JUNIORI 1 | NK HRVATSKI DRAGOVOLJAC vs NK GOŠK-DUBROVNIK | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69f485b5c471a1f71d47e758 | vod | 2026-05-01 | GOŠK DUBROVNIK | GOŠK STARIJI PIONIRI 1  ·  GOŠK MLAĐI PIONIRI 1 | NK GOŠK-DUBROVNIK vs ARBANASI | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 14 utakmica (13 različitih parova)): 69f45129005b398a31e656bf | vod | 2026-04-30 | NK ZADARNOVA | ZADARNOVA | NK ARBANASI vs NK ZADARNOVA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 14 utakmica (13 različitih parova)): 69f258dfa321b3d28f560c0d | vod | 2026-03-14 | NK ZADARNOVA | ZADARNOVA | NK ZADARNOVA vs AS ROMA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 14 utakmica (13 različitih parova)): 69f254e3d59e04742ebbc753 | vod | 2026-04-29 | NK ZADARNOVA | ZADARNOVA | NK ZADARNOVA vs NK ABECEDA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69edd261a5f7f22dd6808ba3 | vod | 2026-04-26 | GOŠK DUBROVNIK | GOŠK KADETI 1 | NK GOŠK-DUBROVNIK vs NK LUCKO | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69ec6e8f74aae7ce57c4cf9d | vod | 2026-04-25 | GOŠK DUBROVNIK | GOŠK MLAĐI PIONIRI 1 | NK GOŠK-DUBROVNIK vs ZUPA DUBROVACKA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69e4e342f78410d364c529dd | vod | 2026-04-19 | GOŠK DUBROVNIK | GOŠK SENIORI | NK GOŠK-DUBROVNIK vs NK JUNAK SINJ | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 6 utakmica (3 različitih parova)): 69e4b3d0f78410d364c41304 | vod | 2026-04-19 | NK TRNJE | LIMAČI 1 | NK TRNJE vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 6 utakmica (3 različitih parova)): 69e4b2c00c01ddaa2e3fe8bd | vod | 2026-04-19 | NK TRNJE | LIMAČI 2 | NK TRNJE vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 6 utakmica (3 različitih parova)): 69e4afa3f78410d364c3fccb | vod | 2026-04-19 | NK TRNJE | ZAGIĆI 2 | NK TRNJE vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 6 utakmica (3 različitih parova)): 69e4af1c9300a54fb38aa3a1 | vod | 2026-04-19 | NK TRNJE | ZAGIĆI 1 | NK TRNJE vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 6 utakmica (3 različitih parova)): 69e3d7b37a103c99b715a27e | vod | 2026-04-02 | NK TRNJE | MLAĐI PIONIRI 1 | NK TRNJE MLAĐI PIONIRI 1 vs NK KARLOVAC | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69e37fce9300a54fb384748a | vod | 2026-04-18 | GOŠK DUBROVNIK | GOŠK MLAĐI PIONIRI 1 | NK GOŠK-DUBROVNIK vs NK ABECEDA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69e365520c01ddaa2e38958e | vod | 2026-04-18 | GOŠK DUBROVNIK | GOŠK STARIJI PIONIRI 1 | NK GOŠK-DUBROVNIK vs NK ABECEDA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69e355227a103c99b711d475 | vod | 2026-04-18 | GOŠK DUBROVNIK | GOŠK JUNIORI 1 | NK INKER vs NK GOSK DUBROVNIK | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69e333b4f78410d364bb2103 | vod | 2026-04-18 | GOŠK DUBROVNIK | GOŠK KADETI 1 | NK INKER vs NK GOSK DUBROVNIK | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69dc2ce40c01ddaa2e0f69e0 | vod | 2026-04-12 | GOŠK DUBROVNIK | GOŠK JUNIORI 1 | NK GOŠK-DUBROVNIK vs NK JUNAK SINJ | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69dbcff09300a54fb3590818 | vod | 2026-04-12 | GOŠK DUBROVNIK | GOŠK KADETI 1 | NK GOŠK-DUBROVNIK vs NK JUNAK SINJ | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 3 utakmica (3 različitih parova)): 69da82b59300a54fb3530953 | vod | 2026-04-11 | NK TRNJE | KADETI 2 | NK TRNJE KADETI 2 vs NK PREGRADA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69c80136e601ec85e6493e8f | vod | 2026-03-28 | GOŠK DUBROVNIK | GOŠK SENIORI | NK ZAGORA UNESIC vs NK GOSK DUBROVNIK | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69b96cd8f913e73402173374 | vod | 2026-03-15 | GOŠK DUBROVNIK | GOŠK JUNIORI 1 | NK GOŠK-DUBROVNIK vs NK PRIMORAC | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 45 utakmica (26 različitih parova)): 69ac2a3700017053b58a56a5 | vod | 2026-03-07 | GOŠK DUBROVNIK | GOŠK SENIORI | NK GOŠK-DUBROVNIK vs NK GOŠK KAŠTELA | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 777
@@ -125,6 +90,17 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 216, novih provjera slike
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a0dd80fecf9bea994bcd6c0 | vod | 2026-05-20 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs BORAC | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 45 utakmica (26 različitih parova)): 6a0dc78ac17c6c75155aa89e | vod | 2026-05-20 | GOŠK DUBROVNIK | GOŠK MLAĐI PIONIRI 1 | NK GOŠK-DUBROVNIK MLADJI PIONIRI vs HAJDUK SPLIT MLADJI PIONIRI | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a08b5eb5937fdd06dbc2c60 | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs ZRINJSKI | grb1=da grb2=inicijali | logo kategorije=da
+- limit runa (ide idući put): 33
+  - banner (ista slika na 45 utakmica (26 različitih parova)): 6a099dfef5f459a83c4316fa | vod | 2026-05-17 | GOŠK DUBROVNIK | GOŠK KADETI 1  ·  GOŠK JUNIORI 1 | ZADAR vs GOSK DUBROVNIK | grb1=da grb2=da | logo kategorije=da
+  - banner (ista slika na 45 utakmica (26 različitih parova)): 6a0886c41f1e71cfb0d80c3f | vod | 2026-05-16 | GOŠK DUBROVNIK | GOŠK SENIORI | NK GOŠK-DUBROVNIK vs HNK VAL KASTELA | grb1=da grb2=da | logo kategorije=da
+  - banner (ista slika na 45 utakmica (26 različitih parova)): 6a0036c345293e1f5e8129c3 | vod | 2026-05-10 | GOŠK DUBROVNIK | GOŠK KADETI 1  ·  GOŠK JUNIORI 1 | NK GOŠK-DUBROVNIK vs NK ZAGREB | grb1=da grb2=da | logo kategorije=da
+  - banner (ista slika na 45 utakmica (26 različitih parova)): 69ff53eb815d9e15c052c99c | vod | 2026-05-09 | GOŠK DUBROVNIK | GOŠK SENIORI | NK GOŠK-DUBROVNIK vs NK ZADAR | grb1=da grb2=da | logo kategorije=da
+  - banner (ista slika na 14 utakmica (13 različitih parova)): 69fadfd62e7c27cbf8811537 | vod | 2026-05-03 | NK ZADARNOVA | ZADARNOVA | NK ZADARNOVA BIJELI vs NK ZADARNOVA PLAVI | grb1=da grb2=da | logo kategorije=da
+  - banner (ista slika na 14 utakmica (13 različitih parova)): 69fad6802e7c27cbf880e836 | vod | 2026-05-03 | NK ZADARNOVA | ZADARNOVA | NK ZADARNOVA vs HNK ZADAR | grb1=da grb2=da | logo kategorije=da
+  - banner (ista slika na 45 utakmica (26 različitih parova)): 69f67a6523a0efe3a3c644d8 | vod | 2026-05-02 | GOŠK DUBROVNIK | GOŠK SENIORI | NK GOŠK-DUBROVNIK vs NK OMIS | grb1=da grb2=da | logo kategorije=da
+  - banner (ista slika na 14 utakmica (13 različitih parova)): 69f6661fadb7db5442aab401 | vod | 2026-05-02 | NK ZADARNOVA | ZADARNOVA | NK ZADARNOVA vs NK POLAČA | grb1=da grb2=da | logo kategorije=da
+  - banner (ista slika na 14 utakmica (13 različitih parova)): 69f6619935defafddcc97fcf | vod | 2026-05-02 | NK ZADARNOVA | ZADARNOVA | NK ZADARNOVA vs HNK ZADAR | grb1=da grb2=da | logo kategorije=da
+  - banner (ista slika na 45 utakmica (26 različitih parova)): 69f60c3512d490bf9231bafe | vod | 2026-05-02 | GOŠK DUBROVNIK | GOŠK SENIORI | NK GOŠK-DUBROVNIK vs NK OMIS | grb1=da grb2=da | logo kategorije=da
 - nisu prepoznate dvije prave ekipe: 15
   - 6aafd8713303db541fbff211 | 2026-09-20 | Pitch 2 vs Teren 2 [PITCH 2 / TEREN 2]
   - 6aafce84008bf65605f456fc | 2026-09-20 | Pitch 1 vs Teren 1 [PITCH 1 / TEREN 1]
@@ -140,3 +116,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 216, novih provjera slike
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (50 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
