@@ -402,7 +402,7 @@ class Tok(unittest.TestCase):
 
     def test_banner_se_samo_popise_dok_je_mijenjaj_iskljucen(self):
         E_B1, E_B2 = self.s_bannerom()
-        self.cfg['thumbs']['banneri'] = {'ukljuceno': True, 'mijenjaj': False}
+        self.cfg['thumbs']['banneri'] = {'ukljuceno': True, 'mijenjaj': False, 'min_parova': 2}
         rc, _, md = self.run_robot('apply')
         self.assertEqual(rc, 0)
         self.assertEqual({p[0] for p in self.patchevi()}, {f'/events/{E_NOVI}', f'/events/{E_NL}'})
@@ -412,7 +412,7 @@ class Tok(unittest.TestCase):
         E_B1, E_B2 = self.s_bannerom()
         self.api.eventi[E_SVOJ]['gameInfo'] = dict(self.api.eventi[E_B1]['gameInfo'])   # isti par kao B1: uzvrat
         del self.api.eventi[E_B2]
-        self.cfg['thumbs']['banneri'] = {'ukljuceno': True, 'mijenjaj': True}
+        self.cfg['thumbs']['banneri'] = {'ukljuceno': True, 'mijenjaj': True, 'min_parova': 2}
         rc, _, md = self.run_robot('apply')
         self.assertNotIn(f'/events/{E_B1}', {p[0] for p in self.patchevi()})   # jedan par ekipa: nije banner
         self.api.eventi[E_B2] = ev('NK KUSTOŠIJA vs NK TRNJE', cat=K_NL, t1=T_KUST, t2=T_TRNJE, n=12, thumbnails=svoj(E_B2))
@@ -425,6 +425,21 @@ class Tok(unittest.TestCase):
         n = len(self.api.pisanja())
         self.run_robot('apply')
         self.assertEqual(len(self.api.pisanja()), n)   # drugi put ih ne dira: sad su u dnevniku robota
+
+    def test_banner_ostaje_kad_fali_grb_i_na_turniru(self):
+        E_B1, E_B2 = self.s_bannerom()
+        self.api.eventi[E_B2]['gameInfo'] = {'team1': 'NK KUSTOŠIJA', 'team2': 'NK NEPOZNATI', 'team1Id': T_KUST}
+        self.cfg['thumbs']['banneri'] = {'ukljuceno': True, 'mijenjaj': True, 'min_parova': 2}
+        rc, _, md = self.run_robot('apply')
+        self.assertNotIn(f'/events/{E_B2}', {p[0] for p in self.patchevi()})
+        self.assertIn(f'/events/{E_B1}', {p[0] for p in self.patchevi()})
+        self.assertIn('banner ostaje jer fali grb', md)
+        n = len(self.api.pisanja())
+        E_B3 = hid(23)
+        self.api.eventi[E_B3] = ev('NK ADRIATIC vs NK TRNJE', cat=K_NL, t1=T_ADR, t2=T_TRNJE, n=13, thumbnails=svoj(E_B3))
+        self.cfg['thumbs']['banneri']['preskoci_main'] = {K_NL: 'turnir'}
+        self.run_robot('apply')
+        self.assertEqual(len(self.api.pisanja()), n)
 
     def test_banner_iskljucen_ne_dira_nista(self):
         self.s_bannerom()
@@ -448,8 +463,8 @@ class Banneri(unittest.TestCase):
     def test_nadji_bannere(self):
         A, B, C = frozenset('ab'), frozenset('cd'), frozenset('ef')
         h, h_slican, drugi = '0' * 64, '0' * 63 + '3', 'f' * 64
-        self.assertEqual(T.nadji_bannere([(1, h, A), (2, h, A), (3, drugi, B)]), {})
-        r = T.nadji_bannere([(1, h, A), (2, h_slican, B), (3, drugi, C)])
+        self.assertEqual(T.nadji_bannere([(1, h, A), (2, h, A), (3, drugi, B)], min_parova=2), {})
+        r = T.nadji_bannere([(1, h, A), (2, h_slican, B), (3, drugi, C)], min_parova=2)
         self.assertEqual(set(r), {1, 2})
         self.assertEqual(set(T.nadji_bannere([(3, drugi, C)], poznati=['f' * 63 + 'e'])), {3})
         self.assertEqual(T.nadji_bannere([(1, h, A), (2, h, B)], min_parova=3), {})

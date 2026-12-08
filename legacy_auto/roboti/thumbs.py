@@ -8,7 +8,7 @@ Pravila (odluke iste kao tools/thumb_auto/thumb_robot.py):
   - Postojeći vlastiti thumbnail se ne prepisuje. Iznimke: prepravak robotovog vlastitog, po ID-u, i generički banner.
   - Generički banner (Filip 8.12.2026.): ista slika na utakmicama različitih parova ekipa, ili slika s popisa
     banneri.poznati. Tuđi eventi često dobiju takav banner ("2. NL KADETI I JUNIORI"); robot ga zamijeni slikom
-    grb vs grb. Slika se prepoznaje po otisku (dHash), otisci se pamte u thumbs_otisci.json. Dok je
+    grb vs grb, ali samo kad ima oba grba; turniri (banneri.preskoci_main) se ne diraju. Slika se prepoznaje po otisku (dHash), otisci se pamte u thumbs_otisci.json. Dok je
     banneri.mijenjaj false, robot ih samo popisuje u izvještaju.
   - Ne dira: isTest, statuse izvan postavki, kategorije iz preskoci_main (Dobermann, LEGACY TEST), evente bez kategorije.
   - Ako se ne prepoznaju dvije prave ekipe ("Centar vs Centar", "NK Trnje vs B"), event ide u izvještaj, ne dira se.
@@ -84,7 +84,7 @@ def razlika(h1, h2):
     return bin(int(h1, 16) ^ int(h2, 16)).count('1')
 
 
-def nadji_bannere(stavke, prag=6, min_parova=2, poznati=()):
+def nadji_bannere(stavke, prag=6, min_parova=3, poznati=()):
     """stavke: [(id, otisak, par)] -> {id: razlog}. Banner = ista slika (razlika otiska <= prag) na utakmicama
     barem min_parova različitih parova ekipa, ili slika s popisa poznatih. Slika jedne utakmice (i uzvrata) nije banner."""
     grupe = []   # [otisak predstavnika, {parovi}, [id]]
@@ -473,6 +473,8 @@ def pokreni(px, dn, cfg, argv):
                     k = kategorija_i_ekipe(a)
                     if not isinstance(k, tuple) or not (k[2] and k[3] and real_team(k[2]) and real_team(k[3]) and norm(k[2]) != norm(k[3])):
                         continue
+                    if any(b.get('main') in bc.get('preskoci_main', {}) for b in (a.get('categories') or [])):
+                        continue   # turniri imaju svoj banner, ne diraju se
                     url = thumb_url(a)
                     if not url:
                         continue
@@ -482,14 +484,14 @@ def pokreni(px, dn, cfg, argv):
                             continue
                         novih += 1
                         otisci[url] = otisak(skini(url))
-                    stavke.append((e['id'], otisci[url], frozenset((fullkey(k[2]), fullkey(k[3])))))
+                    stavke.append((e['id'], otisci[url], frozenset((core(k[2]), core(k[3])))))
                     podaci[e['id']] = (a, k, url)
                 except Exception as x:
                     biljeske.append(f"banner provjera {e.get('id')}: {x}")
             if novih and (apply or bc.get('pamti_u_dry')):
                 with open(put_o, 'w', encoding='utf-8') as f:
                     json.dump(otisci, f, indent=0, sort_keys=True)
-            banneri = nadji_bannere(stavke, bc.get('prag', 6), bc.get('min_parova', 2), bc.get('poznati', []))
+            banneri = nadji_bannere(stavke, bc.get('prag', 6), bc.get('min_parova', 3), bc.get('poznati', []))
             biljeske.append(f"banneri: vlastitih thumbnaila s dvije ekipe {len(stavke)}, novih provjera slike {novih}, čeka provjeru {ceka}, bannera {len(banneri)}")
             for eid, _, _ in stavke:
                 if eid not in banneri:
@@ -500,7 +502,9 @@ def pokreni(px, dn, cfg, argv):
                     ev = dict(main=main_name, label=make_label(main_name, subs, [n1, n2], main_names), team1=n1, team2=n2,
                               logo1=ek.logo_for(n1, l1, main_name, ml), logo2=ek.logo_for(n2, l2, main_name, ml), logo_kategorije=ml, start=pocetak(a))
                     info = f"banner ({banneri[eid]}): {red(eid, a, ev)}"
-                    if not bc.get('mijenjaj'):
+                    if not (ev['logo1'] and ev['logo2']):
+                        preskoceno.setdefault('banner ostaje jer fali grb (inicijali ne idu preko bannera)', []).append(info)
+                    elif not bc.get('mijenjaj'):
                         banner_popis.append(info)
                     elif n >= arg.limit:
                         preskoceno.setdefault('limit runa (ide idući put)', []).append(info)
