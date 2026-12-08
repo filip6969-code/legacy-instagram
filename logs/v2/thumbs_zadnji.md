@@ -2,7 +2,7 @@
 
 Pregledano 5477 evenata, statusi: {'moving-to-vod': 323, 'vod': 4821, 'deleted': 333}.
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 777. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 133, novih provjera slike 0, čeka provjeru 0, bannera 29
+Bilješke: banner provjera 6ad47ffceeed00ca91164d8d: The read operation timed out; banneri: vlastitih thumbnaila s dvije ekipe 133, novih provjera slike 0, čeka provjeru 0, bannera 29
 
 ## Postavljeno (0)
 
