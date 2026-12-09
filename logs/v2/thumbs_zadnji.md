@@ -1,13 +1,14 @@
 # thumbs (apply)
 
-Pregledano 5484 evenata, statusi: {'vod': 4826, 'live': 2, 'moving-to-vod': 323, 'deleted': 333}.
+Pregledano 5485 evenata, statusi: {'vod': 4827, 'live': 2, 'moving-to-vod': 323, 'deleted': 333}.
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 778. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 137, novih provjera slike 2, čeka provjeru 0, bannera 29
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 137, novih provjera slike 0, čeka provjeru 0, bannera 29
 
 ## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 777
+- isTest: 778
+  - 6b19a90c86acc10ff6ad61f4 | 2026-12-08 | HŠK POSUŠJE vs Žnk Inter
   - 6b172300bdabc3252d743062 | 2026-12-07 | HŠK POSUŠJE vs MsJuniori
   - 6b12f1c9a06da8c80d8d66e5 | 2026-12-02 | NK GOŠK-DUBROVNIK vs NK ABECEDA
   - 6b0e9c845c2687b7a3f05684 | 2026-11-29 | NK TRNJE vs NK SESVETE
@@ -17,7 +18,6 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 137, novih provjera slike
   - 6b0b50dc5c2687b7a3d6920d | 2026-11-28 | NK NERETVA MP vs HNK ZADAR
   - 6b0b50015c2687b7a3d68ea3 | 2026-11-28 | NK NERETVA Pioniri vs HNK ZADAR
   - 6b0b42b65c2687b7a3d636db | 2026-11-28 | TEST REZ 2 · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
-  - 6b0b3e8b49219efd133442cf | 2026-11-28 | TEST REZ · 2019 B2 · ŽNK DINAMO vs NK ZELENGAJ B
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
