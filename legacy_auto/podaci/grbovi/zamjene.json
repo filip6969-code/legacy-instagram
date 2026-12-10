@@ -164,5 +164,34 @@
   "NK ISTRA 1961": "istra_1961.png",
   "SOŠK": "sosk_skradin.png",
   "CROATIA STANKOVCI": "croatia_stankovci.png",
-  "NK CROATIA STANKOVCI": "croatia_stankovci.png"
+  "NK CROATIA STANKOVCI": "croatia_stankovci.png",
+  "NK KARLOVAC STARIJI PIONIRI 1": [
+    "=NK KARLOVAC 1919",
+    "=NK KARLOVAC"
+  ],
+  "NK RUDEŠ STARIJI PIONIRI 2": "=NK RUDEŠ",
+  "NK PREGRADA JUNIORI": [
+    "=NK PREGRADA",
+    "pregrada.png"
+  ],
+  "NK STUDENSTKI GRAD ZAGICI 2": "studentski_grad.png",
+  "NK STUDENTSKI GRAD ZAGIĆI 1": "studentski_grad.png",
+  "NK STUDENTSKI GRAD LIMAČI 2": "studentski_grad.png",
+  "NK STUDENTSKI GRAD LIMACI 1": "studentski_grad.png",
+  "NK SEGESTA": "=HNK SEGESTA",
+  "NK SEGESTA KADETI 1": "=HNK SEGESTA",
+  "NK SEGESTA JUNIORI 1": "=HNK SEGESTA",
+  "NK H. DRAGOVOLJAC": [
+    "=NK HRVATSKI DRAGOVOLJAC",
+    "hrvatski_dragovoljac.png"
+  ],
+  "NK HRVATSKI DRAGOVOLJAC JUNIORI": [
+    "=NK HRVATSKI DRAGOVOLJAC",
+    "hrvatski_dragovoljac.png"
+  ],
+  "NK ZAGREB CYTI": "=NK ZAGREB CITY",
+  "NK GOŠK DBK": "=NK GOŠK-DUBROVNIK",
+  "HAJDUK SPLIT MLADJI PIONIRI": "hajduk.png",
+  "NK PRIMORAC BIOGRAD": "primorac_biograd.png",
+  "TRIGLAV": "triglav_kranj.png"
 }
