@@ -1,0 +1,30 @@
+[
+ {
+  "i": 1,
+  "hls": "https://d2xmwwnz8ujmjr.cloudfront.net/legacysports/6b11fe010153ab55e562a38c/cloud_hls/0_hd_hls/0_hd_2000.m3u8",
+  "ss": 3180,
+  "dur": 2460,
+  "name": "2020 A · NK MLADOST (B) A vs NK GORICA A",
+  "group": "2020 A",
+  "t1": "6b0607256b3807bf16c10a7b",
+  "t2": "6b06071c5c2687b7a3b168a7",
+  "main": "6b012f9b6b9d6b74e643af15",
+  "subs": "6b012f6c94c8de7d4e3a1eb5,6b06049d5c2687b7a3b14ee6",
+  "sched": "2026-12-06T07:50:00Z",
+  "start": "2026-12-06T07:47:00Z"
+ },
+ {
+  "i": 4,
+  "hls": "https://d2xmwwnz8ujmjr.cloudfront.net/legacysports/6b11fe010153ab55e562a38c/cloud_hls/0_hd_hls/0_hd_2000.m3u8",
+  "ss": 9480,
+  "dur": 2460,
+  "name": "2020 B · NK TRNJE B vs NK VELIKA MLAKA",
+  "group": "2020 B",
+  "t1": "6b06072e5c2687b7a3b169ea",
+  "t2": "6b0607306b3807bf16c10b78",
+  "main": "6b012f9b6b9d6b74e643af15",
+  "subs": "6b012f6c94c8de7d4e3a1eb5,6b06049e6b3807bf16c0ee83",
+  "sched": "2026-12-06T09:35:00Z",
+  "start": "2026-12-06T09:32:00Z"
+ }
+]
