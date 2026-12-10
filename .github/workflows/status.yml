@@ -17,4 +17,4 @@ jobs:
           IDS_IN: ${{ github.event.inputs.ids }}
         run: |
           [[ "$IDS_IN" =~ ^[0-9a-f,]*$ ]] || { echo "ids su hex id-evi odvojeni zarezom"; exit 1; }
-          cd robot && python status.py "$IDS_IN"
+          cd robot && python status.py "$IDS_IN" detalji
