@@ -547,7 +547,7 @@ def pokreni(px, dn, cfg, argv):
     L += ['', f"## {'Postavljeno' if apply else 'Planirano'} ({len(gotovo)})"] + ['- ' + x for x in gotovo]
     if banner_popis:
         L += ['', f'## Banneri koje bi robot zamijenio ({len(banner_popis)}; banneri.mijenjaj je isključen)'] + ['- ' + x for x in banner_popis]
-    L += ['', '## Preskočeno'] + [f'- {k}: {len(v)}' + ''.join(f'\n  - {x}' for x in v[:10]) for k, v in sorted(preskoceno.items(), key=lambda kv: -len(kv[1]))]
+    L += ['', '## Preskočeno'] + [f'- {k}: {len(v)}' + ''.join(f'\n  - {x}' for x in (v if 'fali grb' in k else v[:10])) for k, v in sorted(preskoceno.items(), key=lambda kv: -len(kv[1]))]
     L += ['', f'## Greške ({len(greske)})'] + ['- ' + x for x in greske]
     if slike:
         L += ['', f"Pregled ({len(slike)} slika, zona datuma u crvenom okviru): {dn.put(ime_pregleda)}"]
