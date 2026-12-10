@@ -1,13 +1,14 @@
 # thumbs (apply)
 
-Pregledano 5517 evenata, statusi: {'upcoming': 20, 'vod': 4841, 'moving-to-vod': 323, 'deleted': 333}.
+Pregledano 5518 evenata, statusi: {'vod': 4842, 'upcoming': 20, 'moving-to-vod': 323, 'deleted': 333}.
 Kategorija: 278. U dnevniku robota postavljenih thumbnaila: 866. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
 ## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 779
+- isTest: 780
+  - 6b1b149086acc10ff6bcbb67 | 2026-12-10 | HŠK POSUŠJE vs Inter  3
   - 6b19c36fb12416443041cf27 | 2026-12-09 | HŠK POSUŠJE vs Kova
   - 6b19a90c86acc10ff6ad61f4 | 2026-12-08 | HŠK POSUŠJE vs Žnk Inter
   - 6b172300bdabc3252d743062 | 2026-12-07 | HŠK POSUŠJE vs MsJuniori
@@ -17,7 +18,6 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b0d4d5d4241d7591e4bcda3 | 2026-11-30 | NK Rudeš
   - 6b0b510d49219efd1334c4a3 | 2026-11-28 | NK NERETVA Pioniri vs HNK ZADAR
   - 6b0b50dc5c2687b7a3d6920d | 2026-11-28 | NK NERETVA MP vs HNK ZADAR
-  - 6b0b50015c2687b7a3d68ea3 | 2026-11-28 | NK NERETVA Pioniri vs HNK ZADAR
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
