@@ -475,6 +475,8 @@ def pokreni(px, dn, cfg, argv):
                         continue
                     if any(b.get('main') in bc.get('preskoci_main', {}) for b in (a.get('categories') or [])):
                         continue   # turniri imaju svoj banner, ne diraju se
+                    if e['id'] in bc.get('nasi_rucni', []):
+                        continue   # naši ručno rađeni 2. NL thumbovi (20_grafike/alati/2nl_thumbovi/out), ne diraju se
                     url = thumb_url(a)
                     if not url:
                         continue
