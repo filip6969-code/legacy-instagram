@@ -1,0 +1,68 @@
+name: rezanje tekmi (skupno)
+# Jedan run za cijeli popis tekmi iz cut/<nalog>.json, jedno odobrenje okoline pixellot-admin za sve.
+# Svaka tekma je zaseban job (cut/cut.py, isto kao cut.yml); ako jedna padne, ostale idu dalje.
+on:
+  workflow_dispatch:
+    inputs:
+      nalog: {required: true, description: 'ime fajla u cut/, npr. jobs-nedjelja-6-12.json'}
+permissions: {contents: read}
+concurrency: {group: 'cut-batch-${{ github.event.inputs.nalog }}'}
+jobs:
+  popis:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.m.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env:
+          NALOG_IN: ${{ github.event.inputs.nalog }}
+        run: |
+          [[ "$NALOG_IN" =~ ^[A-Za-z0-9._-]+\.json$ ]] || { echo "nalog je ime json fajla u cut/"; exit 1; }
+          python3 - <<'EOF'
+          import json, os, re
+          jobs = json.load(open('cut/' + os.environ['NALOG_IN'], encoding='utf-8'))
+          for j in jobs:
+              assert re.fullmatch(r'https://\S+', j['hls']), j
+              assert re.fullmatch(r'[0-9a-f]{24}', j['main']) and re.fullmatch(r'[0-9a-f,]*', j['subs']), j
+              assert re.fullmatch(r'[0-9a-f]{24}', j['t1']) and re.fullmatch(r'[0-9a-f]{24}', j['t2']), j
+              int(j['ss']); int(j['dur'])
+              print(j['i'], j['start'], j['ss'], j['dur'], j['name'])
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('m=' + json.dumps(jobs, ensure_ascii=False) + '\n')
+          EOF
+  cut:
+    needs: popis
+    environment: pixellot-admin   # jedno odobrenje pokriva sve jobove ovog runa
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        j: ${{ fromJSON(needs.popis.outputs.m) }}
+    name: ${{ matrix.j.i }} ${{ matrix.j.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) && pip install -q requests
+      - env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          HLS_IN: ${{ matrix.j.hls }}
+          SS_IN: ${{ matrix.j.ss }}
+          DUR_IN: ${{ matrix.j.dur }}
+          NAME_IN: ${{ matrix.j.name }}
+          START_IN: ${{ matrix.j.start }}
+          T1_IN: ${{ matrix.j.t1 }}
+          T2_IN: ${{ matrix.j.t2 }}
+          MAIN_IN: ${{ matrix.j.main }}
+          SUBS_IN: ${{ matrix.j.subs }}
+        run: |
+          [[ "$HLS_IN" =~ ^https://[^[:space:]]+$ ]] || { echo "hls mora biti https adresa"; exit 1; }
+          [[ "$SS_IN" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "ss mora biti broj sekundi"; exit 1; }
+          [[ "$DUR_IN" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "dur mora biti broj sekundi"; exit 1; }
+          [[ "$MAIN_IN" =~ ^[0-9a-f]{24}$ ]] || { echo "main mora biti 24 hex znaka"; exit 1; }
+          [[ "$SUBS_IN" =~ ^[0-9a-f,]*$ ]] || { echo "subs su hex id-evi odvojeni zarezom"; exit 1; }
+          python cut/cut.py "$HLS_IN" "$SS_IN" "$DUR_IN" "$NAME_IN" "$START_IN" "$T1_IN" "$T2_IN" "$MAIN_IN" "$SUBS_IN"
