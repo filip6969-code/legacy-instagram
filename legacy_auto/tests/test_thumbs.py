@@ -308,7 +308,9 @@ class Tok(unittest.TestCase):
         self.assertIn(f'{E_NL} | upcoming | 2026-11-30 | 2. NL KADETI I JUNIORI |  | NK ADRIATIC vs NK TRNJE | grb1=da grb2=da | logo kategorije=ne', md)
         for razlog in ('- isTest: 1', '- Dobermann (svoj stil): 1', '- bez kategorije: 1', '- nisu prepoznate dvije prave ekipe: 1', '## Planirano (2)', '## Greške (0)'):
             self.assertIn(razlog, md)
-        self.assertNotIn(E_SVOJ, md)
+        # vlastiti tuđi thumbnail koji nije banner se ne dira, samo se popisuje
+        self.assertNotIn(E_SVOJ, md.split('## Preskočeno')[0])
+        self.assertIn(f'  - {E_SVOJ} | 2026-11-30 | NK TRNJE vs NK ADRIATIC | slika na 1 utakmica, 1 par', md)
         self.assertNotIn(E_LIVE, md)
 
     def test_dry_crta_najvise_limit_dry_slika(self):
@@ -468,6 +470,7 @@ class Banneri(unittest.TestCase):
         self.assertEqual(set(r), {1, 2})
         self.assertEqual(set(T.nadji_bannere([(3, drugi, C)], poznati=['f' * 63 + 'e'])), {3})
         self.assertEqual(T.nadji_bannere([(1, h, A), (2, h, B)], min_parova=3), {})
+        self.assertEqual(set(T.nadji_bannere([(1, h, A), (2, h, B)], min_parova=2)), {1, 2})   # 10.12.: 2 para je dosta
 
 
 if __name__ == '__main__':

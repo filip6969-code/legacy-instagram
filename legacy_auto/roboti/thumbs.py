@@ -493,8 +493,14 @@ def pokreni(px, dn, cfg, argv):
                     json.dump(otisci, f, indent=0, sort_keys=True)
             banneri = nadji_bannere(stavke, bc.get('prag', 6), bc.get('min_parova', 3), bc.get('poznati', []))
             biljeske.append(f"banneri: vlastitih thumbnaila s dvije ekipe {len(stavke)}, novih provjera slike {novih}, čeka provjeru {ceka}, bannera {len(banneri)}")
-            for eid, _, _ in stavke:
+            for eid, h, par in stavke:
                 if eid not in banneri:
+                    # tuđi thumbnail koji nije prepoznat kao banner: samo popis, da se vidi i može dodati u banneri.poznati
+                    a = podaci[eid][0]
+                    isti = [x for x in stavke if razlika(x[1], h) <= bc.get('prag', 6)]
+                    preskoceno.setdefault('tuđi thumbnail, nije prepoznat kao banner (dodaj otisak u banneri.poznati)', []).append(
+                        f"{eid} | {(a.get('startDateTime') or '')[:10]} | {a.get('name')} | slika na {len(isti)} utakmica, "
+                        f"{len({x[2] for x in isti})} par | otisak {h[:16]}")
                     continue
                 a, (mcat, subs, n1, n2, l1, l2), url = podaci[eid]
                 try:

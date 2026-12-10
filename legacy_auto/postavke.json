@@ -50,7 +50,7 @@
     "logo_kategorije": {"ukljucen": true, "polozaj": "naslov", "velicina": 76, "prozirnost": 1.0},
     "zamjene_grbova": "legacy_auto/podaci/grbovi/zamjene.json",
     "zenski_prefiksi": ["ŽNK"],
-    "banneri": {"ukljuceno": true, "mijenjaj": true, "pamti_u_dry": false, "prag": 6, "min_parova": 3, "limit_provjera": 4000, "poznati": [],
+    "banneri": {"ukljuceno": true, "mijenjaj": true, "pamti_u_dry": false, "prag": 6, "min_parova": 2, "limit_provjera": 4000, "poznati": ["4d82dcc08c616b33e6479227160716663b05b269a233e1336933c9e4a5f9c367", "317a346035a8899ec958c31993a298938c918e099addc856d842c9c96ce412e3"],
       "preskoci_main": {"69a60b867bb9fe8374f2f733": "UMAG TROPHY", "69b9da68f7c5f65e13829329": "Umag Trophy U-8", "69f2514fd59e04742ebbaf75": "DALMATINKO CUP",
         "6a0f15ef4d222021d2555ebb": "PREKO TRNJA DO ZVIJEZDA", "6a2589e98a432f596e77fe3f": "TURNIR MARIJO JANKOVIC", "6a57cb9905c548e8b5ecce26": "PRVENSTVO SVITA NA MALE BRANKE",
         "6aad10970207d5e382cb33c2": "TURNIR ĆIRO BLAŽEVIĆ", "6acdecccd84ad7464b57fee9": "PRVI KORACI"}},
