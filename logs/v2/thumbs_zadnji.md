@@ -1,6 +1,6 @@
 # thumbs (apply)
 
-Pregledano 5488 evenata, statusi: {'vod': 4832, 'moving-to-vod': 323, 'deleted': 333}.
+Pregledano 5492 evenata, statusi: {'vod': 4836, 'moving-to-vod': 323, 'deleted': 333}.
 Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 778. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 141, novih provjera slike 0, čeka provjeru 0, bannera 29
 
@@ -51,7 +51,11 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 141, novih provjera slike
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 1
+- Dobermann (svoj stil): 5
+  - 6b1abb03104b2cfe5db3f588 | 2026-12-06 | 2020 A · NK TRNJE A vs NK RUDEŠ
+  - 6b1abad4104b2cfe5db3f1ef | 2026-12-06 | 2017 B1 · NK KOBRE SAMOBOR A vs NK TRNJE A
+  - 6b1aba7486acc10ff6b8ac48 | 2026-12-06 | 2017 B1 · NK MLADOST (B) B vs NK JARUN PLAVI
+  - 6b1aba72104b2cfe5db3ef2f | 2026-12-06 | 2018 B3 · NK ODRA B vs NK KURILOVEC B
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
