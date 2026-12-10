@@ -1,10 +1,30 @@
 # thumbs (apply)
 
-Pregledano 5497 evenata, statusi: {'vod': 4841, 'moving-to-vod': 323, 'deleted': 333}.
-Kategorija: 270. U dnevniku robota postavljenih thumbnaila: 846. Limit: 50.
+Pregledano 5517 evenata, statusi: {'upcoming': 20, 'vod': 4841, 'moving-to-vod': 323, 'deleted': 333}.
+Kategorija: 278. U dnevniku robota postavljenih thumbnaila: 846. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (0)
+## Postavljeno (20)
+- 6b1aec32b1241644304e5027 | upcoming | 2026-12-13 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA STUDENTSKI GRAD | TIKI TAKA vs STUDENTSKI GRAD | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec32bc99bc7a155ef51e | upcoming | 2026-12-13 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA KAMPUS BORONGAJ | TIKI TAKA vs KAMPUS BORONGAJ T1 | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec31104b2cfe5db64731 | upcoming | 2026-12-13 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA KAMPUS BORONGAJ | TIKI TAKA vs KAMPUS BORONGAJ T2 | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec3186acc10ff6bb0989 | upcoming | 2026-12-13 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA TREŠNJEVKA | TIKI TAKA vs TREŠNJEVKA T1 | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec31bc99bc7a155ef501 | upcoming | 2026-12-13 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA RAVNICE | TIKI TAKA vs RAVNICE | grb1=inicijali grb2=da | logo kategorije=ne
+- 6b1aec30bc99bc7a155ef4f0 | upcoming | 2026-12-13 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA TRNJE | TIKI TAKA vs TRNJE | grb1=inicijali grb2=da | logo kategorije=ne
+- 6b1aec30bc99bc7a155ef4df | upcoming | 2026-12-13 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA TRNJE | TIKI TAKA vs TRNJE | grb1=inicijali grb2=da | logo kategorije=ne
+- 6b1aec2fbc99bc7a155ef4c6 | upcoming | 2026-12-13 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA DUBRAVA | TIKI TAKA vs DUBRAVA | grb1=inicijali grb2=da | logo kategorije=ne
+- 6b1aec2fbc99bc7a155ef4b1 | upcoming | 2026-12-13 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA PONIKVE | TIKI TAKA vs PONIKVE | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec2ebc99bc7a155ef4a0 | upcoming | 2026-12-12 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA TRNJE | TIKI TAKA vs TRNJE | grb1=inicijali grb2=da | logo kategorije=ne
+- 6b1aec2e86acc10ff6bb0964 | upcoming | 2026-12-12 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA RAVNICE | TIKI TAKA vs RAVNICE | grb1=inicijali grb2=da | logo kategorije=ne
+- 6b1aec2e86acc10ff6bb094c | upcoming | 2026-12-12 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA RAVNICE | TIKI TAKA vs RAVNICE | grb1=inicijali grb2=da | logo kategorije=ne
+- 6b1aec2d86acc10ff6bb093b | upcoming | 2026-12-12 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA STUDENTSKI GRAD | TIKI TAKA vs STUDENTSKI GRAD | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec2dbc99bc7a155ef3a0 | upcoming | 2026-12-12 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA STUDENTSKI GRAD | TIKI TAKA vs STUDENTSKI GRAD | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec2cbc99bc7a155ef352 | upcoming | 2026-12-12 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA KAMPUS BORONGAJ | TIKI TAKA vs KAMPUS BORONGAJ T2 | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec2c104b2cfe5db646b8 | upcoming | 2026-12-12 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA KAMPUS BORONGAJ | TIKI TAKA vs KAMPUS BORONGAJ T1 | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec2c104b2cfe5db646a0 | upcoming | 2026-12-12 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA PONIKVE | TIKI TAKA vs PONIKVE | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec2b86acc10ff6bb08fd | upcoming | 2026-12-12 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA TREŠNJEVKA | TIKI TAKA vs TREŠNJEVKA T2 | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec2a86acc10ff6bb08df | upcoming | 2026-12-12 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA TREŠNJEVKA | TIKI TAKA vs TREŠNJEVKA T1 | grb1=inicijali grb2=inicijali | logo kategorije=ne
+- 6b1aec1886acc10ff6bb06e6 | upcoming | 2026-12-12 | ZIMSKA LIGA TIKI TAKA 26/27 | TIKI TAKA TREŠNJEVKA | TIKI TAKA vs TREŠNJEVKA T1 | grb1=inicijali grb2=inicijali | logo kategorije=ne
 
 ## Preskočeno
 - isTest: 779
@@ -55,3 +75,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (20 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
