@@ -254,7 +254,8 @@ class Tok(unittest.TestCase):
         with open(self.stari_log, 'w', encoding='utf-8') as f:
             f.write(json.dumps({'id': E_STARI, 'name': 'NK TRNJE vs Kustošija', 'patch': 200}) + '\n')
         self.cfg = postavke.ucitaj()
-        self.cfg['thumbs'] = dict(self.cfg['thumbs'], stari_log=self.stari_log, limit=50, limit_dry_slika=12)
+        self.cfg['thumbs'] = dict(self.cfg['thumbs'], stari_log=self.stari_log, limit=50, limit_dry_slika=12,
+                                  banneri=dict(self.cfg['thumbs']['banneri'], svi_tudji=False))   # testovi bannera; svi_tudji ima svoj test
         self.api = LazniApi(
             eventi={
                 E_NOVI: ev('NK TRNJE vs DINAMO', sub=[K_KAD], t1=T_TRNJE, n=9),          # treba thumbnail; DINAMO nema muški grb
@@ -427,6 +428,17 @@ class Tok(unittest.TestCase):
         n = len(self.api.pisanja())
         self.run_robot('apply')
         self.assertEqual(len(self.api.pisanja()), n)   # drugi put ih ne dira: sad su u dnevniku robota
+
+    def test_svi_tudji_mijenja_i_sliku_jednog_para(self):
+        E_B1, E_B2 = self.s_bannerom()
+        self.api.eventi[E_SVOJ]['gameInfo'] = dict(self.api.eventi[E_B1]['gameInfo'])
+        del self.api.eventi[E_B2]
+        self.cfg['thumbs']['banneri'] = {'ukljuceno': True, 'mijenjaj': True, 'min_parova': 2, 'svi_tudji': True}
+        rc, _, md = self.run_robot('apply')
+        self.assertEqual(rc, 0)
+        for eid in (E_B1, E_SVOJ):
+            self.assertIn(f'/events/{eid}', {p[0] for p in self.patchevi()})
+        self.assertIn('banner (tuđi thumbnail)', md)
 
     def test_banner_ostaje_kad_fali_grb_i_na_turniru(self):
         E_B1, E_B2 = self.s_bannerom()

@@ -6,6 +6,7 @@
 
 Pravila (odluke iste kao tools/thumb_auto/thumb_robot.py):
   - Postojeći vlastiti thumbnail se ne prepisuje. Iznimke: prepravak robotovog vlastitog, po ID-u, i generički banner.
+  - Tuđi thumbnail (Filip 10.12.2026., banneri.svi_tudji): svaki se mijenja našim kad postoje oba grba.
   - Generički banner (Filip 8.12.2026.): ista slika na utakmicama različitih parova ekipa, ili slika s popisa
     banneri.poznati. Tuđi eventi često dobiju takav banner ("2. NL KADETI I JUNIORI"); robot ga zamijeni slikom
     grb vs grb, ali samo kad ima oba grba; turniri (banneri.preskoci_main) se ne diraju. Slika se prepoznaje po otisku (dHash), otisci se pamte u thumbs_otisci.json. Dok je
@@ -494,6 +495,10 @@ def pokreni(px, dn, cfg, argv):
                 with open(put_o, 'w', encoding='utf-8') as f:
                     json.dump(otisci, f, indent=0, sort_keys=True)
             banneri = nadji_bannere(stavke, bc.get('prag', 6), bc.get('min_parova', 3), bc.get('poznati', []))
+            if bc.get('svi_tudji'):
+                # Filip 10.12.2026.: svaki tuđi thumbnail ide na naš (grb vs grb), da je cijela stranica ista
+                for eid, _, _ in stavke:
+                    banneri.setdefault(eid, 'tuđi thumbnail')
             biljeske.append(f"banneri: vlastitih thumbnaila s dvije ekipe {len(stavke)}, novih provjera slike {novih}, čeka provjeru {ceka}, bannera {len(banneri)}")
             for eid, h, par in stavke:
                 if eid not in banneri:
