@@ -1,10 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5530 evenata, statusi: {'vod': 4844, 'upcoming': 29, 'deleted': 334, 'moving-to-vod': 323}.
+Pregledano 5531 evenata, statusi: {'vod': 4845, 'upcoming': 29, 'deleted': 334, 'moving-to-vod': 323}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 869. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (0)
+## Postavljeno (1)
+- 6b1c6b05ce7345b8cd4ec67d | vod | 2026-10-25 | 2. NL KADETI I JUNIORI |  | NK INKER vs NK ZAGREB | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 782
@@ -62,3 +63,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
