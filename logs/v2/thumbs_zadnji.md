@@ -1,10 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5518 evenata, statusi: {'vod': 4842, 'upcoming': 20, 'moving-to-vod': 323, 'deleted': 333}.
+Pregledano 5519 evenata, statusi: {'vod': 4843, 'upcoming': 20, 'moving-to-vod': 323, 'deleted': 333}.
 Kategorija: 278. U dnevniku robota postavljenih thumbnaila: 866. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (0)
+## Postavljeno (1)
+- 6b1ba5fece7345b8cd4662a5 | vod | 2026-12-09 | 2. NL KADETI I JUNIORI |  | NK KARLOVAC 1919 vs GORICA | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 780
@@ -55,3 +56,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
