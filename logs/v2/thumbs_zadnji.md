@@ -1,10 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5525 evenata, statusi: {'upcoming': 26, 'vod': 4843, 'moving-to-vod': 323, 'deleted': 333}.
+Pregledano 5528 evenata, statusi: {'upcoming': 28, 'deleted': 334, 'vod': 4843, 'moving-to-vod': 323}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 867. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (0)
+## Postavljeno (1)
+- 6b1c3e6a8ee920c1bd091476 | upcoming | 2026-12-12 | NK TRNJE | KADETI 1 | GNK DINAMO ZAGREB vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 780
@@ -51,13 +52,16 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 7
+- Dobermann (svoj stil): 8
+  - 6b1c444cff2a76609ff53dba | 2026-12-13 | 2018 B1 · NK KRKA NM vs NK ODRA A
+  - 6b1c444cff2a76609ff53d9f | 2026-12-12 | 2019 B1 · ŽNK DINAMO vs NK POSAVJE KRŠKO
   - 6b1c1e0c2baf69591962fae3 | 2026-12-13 | 2018 A · NK MLADOST (B) A vs NK ZAGOREC VT
   - 6b1c1e0c2baf69591962fa87 | 2026-12-13 | 2018 B2 · NK MATIJA GUBEC vs NK TRNOVČICA
   - 6b1c1e0ba7b019b68cd77cd3 | 2026-12-13 | 2017 B1 · NK MLADOST (B) B vs NK BLATO
   - 6b1c1e0b2baf69591962fa13 | 2026-12-12 | 2019 A · NK RUDEŠ A vs NK TREŠNJEVKA A
-  - 6b1c1e0ace7345b8cd4b785a | 2026-12-12 | 2020 B · NK KUSTOŠIJA B vs NK VELIKA MLAKA | T2: NK GORICA B vs NK JARUN
   - 6b1c1e09a7b019b68cd77b90 | 2026-12-12 | 2017 B2 · NK JARUN BIJELI vs NK RUDEŠ B
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
