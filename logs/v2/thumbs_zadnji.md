@@ -1,11 +1,12 @@
 # thumbs (apply)
 
-Pregledano 5542 evenata, statusi: {'vod': 4869, 'upcoming': 13, 'moving-to-vod': 325, 'live': 1, 'deleted': 334}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 879. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 1, čeka provjeru 0, bannera 44
+Pregledano 5544 evenata, statusi: {'vod': 4871, 'upcoming': 13, 'moving-to-vod': 325, 'live': 1, 'deleted': 334}.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 880. Limit: 50.
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (1)
-- banner (tuđi thumbnail): 6b1d668ce70b7d8ebed11cd6 | vod | 2026-12-12 | GOŠK DUBROVNIK | GOŠK KADETI 1  ·  GOŠK JUNIORI 1 | NK GOŠK-DUBROVNIK vs NK KAMEN PODBABLJE | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (2)
+- 6b1d983af7e0fd40e12a9efd | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK JARUN 2019 vs ŠN KOZJAK 2019 | grb1=inicijali grb2=inicijali | logo kategorije=da
+- 6b1d972ca6de405c7df45252 | vod | 2026-11-29 | 2. NL KADETI I JUNIORI |  | NK SAMOBOR vs NK ZAGREB | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 785
@@ -61,4 +62,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
