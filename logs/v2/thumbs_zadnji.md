@@ -1,10 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5544 evenata, statusi: {'vod': 4871, 'upcoming': 13, 'moving-to-vod': 325, 'live': 1, 'deleted': 334}.
+Pregledano 5545 evenata, statusi: {'vod': 4873, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 882. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (0)
+## Postavljeno (1)
+- 6b1da84962490f1efccf977d | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK UTRINA 2019 vs OLIMP A 2019 | grb1=inicijali grb2=inicijali | logo kategorije=da
 
 ## Preskočeno
 - isTest: 785
@@ -51,11 +52,14 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 5
+- Dobermann (svoj stil): 6
   - 6b1c444cff2a76609ff53d9f | 2026-12-12 | 2020 B · NK KUSTOŠIJA B vs NK DINAMO (OO)
   - 6b1c1e0c2baf69591962fa87 | 2026-12-13 | 2018 B2 · NK MATIJA GUBEC vs NK TRNOVČICA
   - 6b1c1e0ba7b019b68cd77cd3 | 2026-12-13 | 2017 B1 · NK MLADOST (B) B vs NK BLATO
+  - 6b1c1e0b2baf69591962fa13 | 2026-12-12 | 2017 B1 · NK ODRA A vs NK DUGO SELO
   - 6b1c1e09a7b019b68cd77b90 | 2026-12-12 | 2019 B1 · NK KRKA NM vs NK POSAVJE KRŠKO
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
