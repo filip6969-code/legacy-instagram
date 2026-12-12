@@ -1,14 +1,10 @@
 # thumbs (apply)
 
 Pregledano 5580 evenata, statusi: {'vod': 4907, 'upcoming': 14, 'moving-to-vod': 325, 'deleted': 334}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 913. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 1, čeka provjeru 0, bannera 44
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 917. Limit: 50.
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 0, čeka provjeru 0, bannera 44
 
-## Postavljeno (4)
-- 6b1dd5808ee920c1bd1cc217 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD A | grb1=da grb2=da | logo kategorije=da
-- 6b1dd3058ee920c1bd1caee2 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD B | grb1=da grb2=da | logo kategorije=da
-- 6b1dcfe088ba426533cace9b | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK RUGVICA vs NK STUDENTSKI GRAD B | grb1=da grb2=da | logo kategorije=da
-- 6b1dcfd868e5d1fd1f805538 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠKOLA NOGOMETA MM vs NK NOVI JEDIKOVEC BIJELI | grb1=da grb2=inicijali | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 785
@@ -64,5 +60,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
-
-Pregled (4 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
