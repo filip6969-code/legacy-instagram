@@ -1,12 +1,10 @@
 # thumbs (apply)
 
 Pregledano 5544 evenata, statusi: {'vod': 4871, 'upcoming': 13, 'moving-to-vod': 325, 'live': 1, 'deleted': 334}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 880. Limit: 50.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 882. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (2)
-- 6b1d983af7e0fd40e12a9efd | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK JARUN 2019 vs ŠN KOZJAK 2019 | grb1=inicijali grb2=inicijali | logo kategorije=da
-- 6b1d972ca6de405c7df45252 | vod | 2026-11-29 | 2. NL KADETI I JUNIORI |  | NK SAMOBOR vs NK ZAGREB | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 785
@@ -61,5 +59,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
-
-Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
