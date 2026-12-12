@@ -87,11 +87,14 @@ def api(method, path, body=None):
     return s, d
 
 
+REF = os.environ.get('GITHUB_REF_NAME') or 'main'  # grana s koje je robot pokrenut (robot.json i ponovno pokretanje)
+
+
 def load_cfg():
     """robot.json čita svježe s GitHuba (da 'kasnimo' djeluje odmah), a ako ne ide, lokalno."""
     repo, gh = os.environ.get('GITHUB_REPOSITORY'), os.environ.get('GITHUB_TOKEN')
     if repo and gh:
-        s, d = http('GET', f'https://api.github.com/repos/{repo}/contents/robot/robot.json?ref=main',
+        s, d = http('GET', f'https://api.github.com/repos/{repo}/contents/robot/robot.json?ref={REF}',
                     headers={'Authorization': f'Bearer {gh}', 'Accept': 'application/vnd.github.raw+json'})
         if s == 200 and isinstance(d, dict) and 'events' in d:
             return d
@@ -106,10 +109,14 @@ def schedule():
     return sorted(M, key=lambda m: m['t'])
 
 
-def current_match(M, cfg, now):
+def current_match(M, cfg, now, eid=None):
+    """Trenutna tekma. Tekme s 'eventId' idu samo na svoj event (više lokacija u isto vrijeme);
+    ako danas nijedna tekma nema eventId, sve idu na jedini aktivni event (stari način, Dobermann)."""
     shift = dt.timedelta(minutes=cfg.get('offset_min', 5) + cfg.get('delay_min', 0))
     day = now.astimezone(TZ).date().isoformat()
     todays = [m for m in M if m['day'] == day]
+    if any(m.get('eventId') for m in todays):
+        todays = [m for m in todays if m.get('eventId') == eid]
     cur = None
     for m in todays:
         if now >= m['t'] + shift:
@@ -119,16 +126,16 @@ def current_match(M, cfg, now):
     return cur, todays
 
 
-def active_event(cfg, now):
-    """Event koji je sad u tijeku, ili prvi idući danas (da se ekipe postave prije starta)."""
+def active_events(cfg, now):
+    """Eventi koji su sad u tijeku (ili kreću za 20 min). Može ih biti više (više kamera/lokacija)."""
     evs = [e for e in cfg.get('events', []) if e.get('id')]
+    out = []
     for e in evs:
         e['_s'] = dt.datetime.fromisoformat(e['start'].replace('Z', '+00:00'))
         e['_e'] = dt.datetime.fromisoformat(e['end'].replace('Z', '+00:00'))
-    for e in evs:
         if e['_s'] - dt.timedelta(minutes=20) <= now < e['_e']:
-            return e
-    return None
+            out.append(e)
+    return out
 
 
 def event_state(eid):
@@ -171,7 +178,12 @@ GROUPS = {'2017 B1': '6b0604922143c4abda346c63', '2017 B2': '6b0604936b3807bf16c
 
 
 def title(m):
-    return f"{m['group']} · {m['home']} vs {m['away']}"
+    return m.get('name') or f"{m['group']} · {m['home']} vs {m['away']}"
+
+
+def name_only(m):
+    """Tekma bez Pixellot ekipa (npr. Tika Taka): mijenja se samo naslov."""
+    return not (m.get('homeId') and m.get('awayId'))
 
 
 def sjelo(eid, m, s, full):
@@ -180,13 +192,18 @@ def sjelo(eid, m, s, full):
         return False
     time.sleep(1)
     a, s2 = event_state(eid)
-    ok = a is not None and teams_of(a) == (m['homeId'], m['awayId']) and (not full or a.get('name') == title(m))
+    ok = a is not None and (name_only(m) or teams_of(a) == (m['homeId'], m['awayId'])) and (not full or a.get('name') == title(m))
     if not ok:
         log(f'NIJE SJELO (GET {s2}): u eventu je', repr(a and a.get('name')), teams_of(a))
     return ok
 
 
 def set_teams(eid, m):
+    if name_only(m):
+        s, d = api('PATCH', f'/events/{eid}', {'name': title(m)})
+        ok = sjelo(eid, m, s, True)
+        log(f"PATCH {s} {'OK' if ok else 'NIJE SJELO'} {eid}: {title(m)}" + ('' if s < 300 else f' {json.dumps(d)[:200]}'))
+        return ok
     body = {'name': title(m), 'gameInfo': {'team1Id': m['homeId'], 'team2Id': m['awayId']}}
     if m['group'] in GROUPS:  # live se pojavi na stranici skupine koja trenutno igra
         body['categories'] = [{'main': MAIN_CAT, 'sub': [SEASON, GROUPS[m['group']]]}]
@@ -217,6 +234,19 @@ def check():
         a = d['data']['attributes']
         g = a.get('gameInfo') or {}
         print(eid, a['name'], a['startDateTime'], '-', a['endDateTime'], a['status'], '|', g.get('team1'), 'vs', g.get('team2'))
+    # svi eventi koji danas počinju ili su sad live (da se vidi je li ručni Go live napravio novi event)
+    day = dt.datetime.now(TZ).date().isoformat()
+    s, d = api('GET', '/events?sort=-createdAt&limit=100&offset=0')
+    print('--- danas / live ---', s)
+    for r in (d.get('data') or []) if isinstance(d, dict) else []:
+        a = r.get('attributes') or {}
+        st = a.get('startDateTime') or ''
+        try:
+            dan = dt.datetime.fromisoformat(st.replace('Z', '+00:00')).astimezone(TZ).date().isoformat()
+        except Exception:
+            dan = ''
+        if dan == day or a.get('status') == 'live':
+            print(r['id'], a.get('status'), st, a.get('endDateTime'), (a.get('system') or {}).get('id') if isinstance(a.get('system'), dict) else a.get('system'), a.get('name'))
 
 
 def redispatch():
@@ -224,7 +254,7 @@ def redispatch():
     if not (repo and gh):
         return
     s, d = http('POST', f'https://api.github.com/repos/{repo}/actions/workflows/robot.yml/dispatches',
-                {'ref': 'main', 'inputs': {'mode': 'run'}}, {'Authorization': f'Bearer {gh}'})
+                {'ref': REF, 'inputs': {'mode': 'run'}}, {'Authorization': f'Bearer {gh}'})
     log('ponovno pokretanje robota:', s)
 
 
@@ -237,18 +267,20 @@ def run():
         now = dt.datetime.now(dt.timezone.utc)
         try:
             cfg = load_cfg()
-            cur, todays = current_match(M, cfg, now)
-            ev = active_event(cfg, now)
-            eid = ev['id'] if ev else None
-            if cur and eid:
-                key = (eid, cur['homeId'], cur['awayId'])
+            for ev in active_events(cfg, now):  # više kamera/lokacija u isto vrijeme
+                eid = ev['id']
+                cur, todays = current_match(M, cfg, now, eid)
+                if not cur:
+                    continue
+                key = (eid, cur.get('homeId'), cur.get('awayId'), title(cur))
                 if applied.get(eid) != key:
                     a, s = event_state(eid)
                     ok = None
                     if a is None:  # bez svježeg stanja nema PATCH-a: ne znamo je li event live ili vod
                         log(f'GET eventa {eid} -> {s}, ne šaljem ništa, probam za 20 s')
                         ok = False
-                    elif teams_of(a) == (cur['homeId'], cur['awayId']):
+                    elif (name_only(cur) and a.get('name') == title(cur)) or \
+                            (not name_only(cur) and teams_of(a) == (cur['homeId'], cur['awayId'])):
                         applied[eid] = key
                     elif a.get('status') in ('upcoming', 'initializing', 'live'):
                         zapisi_staro(eid, a, cur)
