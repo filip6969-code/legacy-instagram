@@ -1,11 +1,10 @@
 # thumbs (apply)
 
-Pregledano 5535 evenata, statusi: {'live': 7, 'vod': 4851, 'upcoming': 18, 'moving-to-vod': 325, 'deleted': 334}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 872. Limit: 50.
+Pregledano 5535 evenata, statusi: {'live': 7, 'vod': 4852, 'upcoming': 17, 'moving-to-vod': 325, 'deleted': 334}.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 873. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (1)
-- 6b1d249e8ee920c1bd143eb0 | vod | 2026-12-12 | NK ADRIATIC | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK GOŠK vs NK ADRIATIC | grb1=inicijali grb2=da | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 782
@@ -62,5 +61,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
-
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
