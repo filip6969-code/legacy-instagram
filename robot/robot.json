@@ -117,10 +117,11 @@
    "lok": "TREŠNJEVKA T1"
   },
   {
-   "id": "6b1aec2b86acc10ff6bb08fd",
-   "start": "2026-12-12T08:05:00Z",
+   "id": "6b1d042cce7345b8cd57146a",
+   "start": "2026-12-12T08:25:00Z",
    "end": "2026-12-12T10:35:00Z",
-   "lok": "TREŠNJEVKA T2"
+   "lok": "TREŠNJEVKA T2",
+   "kamera": "85"
   },
   {
    "id": "6b1aec2c104b2cfe5db646a0",
