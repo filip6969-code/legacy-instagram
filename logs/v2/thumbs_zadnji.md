@@ -1,13 +1,14 @@
 # thumbs (apply)
 
-Pregledano 5539 evenata, statusi: {'live': 5, 'vod': 4861, 'upcoming': 14, 'moving-to-vod': 325, 'deleted': 334}.
+Pregledano 5540 evenata, statusi: {'vod': 4862, 'live': 6, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 876. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
 ## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 784
+- isTest: 785
+  - 6b1d788362490f1efccce5c7 | 2026-12-12 | HŠK POSUŠJE vs Žnk inter
   - 6b1c61b68ee920c1bd0a6611 | 2026-12-11 | HŠK POSUŠJE vs Msjuniori
   - 6b1c444cff2a76609ff53dba | 2026-12-13 | 2018 B1 · NK KRKA NM vs NK ODRA A
   - 6b1c1e0c2baf69591962fae3 | 2026-12-13 | 2018 A · NK MLADOST (B) A vs NK ZAGOREC VT
@@ -17,7 +18,6 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b19a90c86acc10ff6ad61f4 | 2026-12-08 | HŠK POSUŠJE vs Žnk Inter
   - 6b172300bdabc3252d743062 | 2026-12-07 | HŠK POSUŠJE vs MsJuniori
   - 6b12f1c9a06da8c80d8d66e5 | 2026-12-02 | NK GOŠK-DUBROVNIK vs NK ABECEDA
-  - 6b0e9c845c2687b7a3f05684 | 2026-11-29 | NK TRNJE vs NK SESVETE
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
@@ -51,11 +51,10 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 6
+- Dobermann (svoj stil): 5
   - 6b1c444cff2a76609ff53d9f | 2026-12-12 | 2020 B · NK KUSTOŠIJA B vs NK DINAMO (OO)
   - 6b1c1e0c2baf69591962fa87 | 2026-12-13 | 2018 B2 · NK MATIJA GUBEC vs NK TRNOVČICA
   - 6b1c1e0ba7b019b68cd77cd3 | 2026-12-13 | 2017 B1 · NK MLADOST (B) B vs NK BLATO
-  - 6b1c1e0b2baf69591962fa13 | 2026-12-12 | 2019 A · NK RUDEŠ A vs NK TREŠNJEVKA A
   - 6b1c1e09a7b019b68cd77b90 | 2026-12-12 | 2019 B1 · NK KRKA NM vs NK POSAVJE KRŠKO
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
