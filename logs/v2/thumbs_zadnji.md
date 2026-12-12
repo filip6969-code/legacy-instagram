@@ -1,21 +1,15 @@
 # thumbs (apply)
 
-Pregledano 5566 evenata, statusi: {'vod': 4894, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 893. Limit: 50.
+Pregledano 5571 evenata, statusi: {'vod': 4899, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 904. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (11)
-- 6b1dc0a188ba426533ca2e23 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC | grb1=da grb2=inicijali | logo kategorije=da
-- 6b1dc03a88ba426533ca29d4 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC | grb1=da grb2=inicijali | logo kategorije=da
-- 6b1dbfc888ba426533ca2727 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠKOLA NOGOMETA MM vs NK NOVI JEDIKOVEC BIJELI | grb1=da grb2=inicijali | logo kategorije=da
-- 6b1dbfab62490f1efcd07d25 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SEGESTA vs NK ZAGREB CITY 2018 | grb1=da grb2=da | logo kategorije=da
-- 6b1dbf7f62490f1efcd07c9d | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC | grb1=da grb2=inicijali | logo kategorije=da
-- 6b1dbf4762490f1efcd07ae0 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC | grb1=da grb2=inicijali | logo kategorije=da
-- 6b1dbf1588ba426533ca1def | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK CONCORDIA vs NK SAVICA CC | grb1=da grb2=da | logo kategorije=da
-- 6b1dbd988ee920c1bd1be44c | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD A vs ŠKOLA NOGOMETA MM | grb1=da grb2=da | logo kategorije=da
-- 6b1dbcd2a6de405c7df60803 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK UTRINA 2019 vs OLIMP A 2019 | grb1=inicijali grb2=inicijali | logo kategorije=da
-- 6b1dbb0b62490f1efcd059ec | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK RAVNICE B vs NK SAVICA CC | grb1=da grb2=da | logo kategorije=da
-- 6b1dba1688ba426533c9e9e8 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD 2017 VK vs NK SEGESTA | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (5)
+- 6b1dc60768e5d1fd1f7ff15f | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SAVIC CC vs NK RAVNICE 2014 | grb1=inicijali grb2=da | logo kategorije=da
+- 6b1dc4d868e5d1fd1f7feac1 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC | grb1=da grb2=inicijali | logo kategorije=da
+- 6b1dc2bf68e5d1fd1f7fd717 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK CONCORDIA VK 2015 vs NK RAVNICE 2015 | grb1=inicijali grb2=da | logo kategorije=da
+- 6b1dc1e688ba426533ca4206 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD A vs ŠKOLA NOGOMETA MM | grb1=da grb2=da | logo kategorije=da
+- 6b1dc1b688ba426533ca3f8c | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC | grb1=da grb2=inicijali | logo kategorije=da
 
 ## Preskočeno
 - isTest: 785
@@ -72,4 +66,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (11 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (5 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
