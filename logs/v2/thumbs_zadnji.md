@@ -1,11 +1,10 @@
 # thumbs (apply)
 
-Pregledano 5542 evenata, statusi: {'vod': 4866, 'live': 4, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 878. Limit: 50.
+Pregledano 5542 evenata, statusi: {'vod': 4868, 'live': 2, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 879. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (1)
-- 6b1d83678ee920c1bd18dfd6 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | HNK SEGESTA 2015 vs NK STUDENTSKI GRAD A 2015 | grb1=inicijali grb2=inicijali | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 785
@@ -60,5 +59,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
-
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
