@@ -1,24 +1,23 @@
 # thumbs (apply)
 
-Pregledano 5537 evenata, statusi: {'vod': 4856, 'upcoming': 16, 'moving-to-vod': 326, 'deleted': 334, 'live': 5}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 875. Limit: 50.
+Pregledano 5537 evenata, statusi: {'vod': 4858, 'upcoming': 14, 'moving-to-vod': 325, 'deleted': 334, 'live': 6}.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 876. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (1)
-- 6b1d5790bc91ab24165f8b0e | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | HNK SEGESTA 2015 vs NK KURILOVEC 2015 | grb1=inicijali grb2=da | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 784
+- isTest: 783
   - 6b1c61b68ee920c1bd0a6611 | 2026-12-11 | HŠK POSUŠJE vs Msjuniori
   - 6b1c444cff2a76609ff53dba | 2026-12-13 | 2018 B1 · NK KRKA NM vs NK ODRA A
   - 6b1c1e0c2baf69591962fae3 | 2026-12-13 | 2018 A · NK MLADOST (B) A vs NK ZAGOREC VT
   - 6b1b149086acc10ff6bcbb67 | 2026-12-10 | HŠK POSUŠJE vs Inter  3
-  - 6b1aec2e86acc10ff6bb0964 | 2026-12-12 | TIKA TAKA · RAVNICE · SUB 12.12. · 2012, 2013
   - 6b19c36fb12416443041cf27 | 2026-12-09 | HŠK POSUŠJE vs Kova
   - 6b19a90c86acc10ff6ad61f4 | 2026-12-08 | HŠK POSUŠJE vs Žnk Inter
   - 6b172300bdabc3252d743062 | 2026-12-07 | HŠK POSUŠJE vs MsJuniori
   - 6b12f1c9a06da8c80d8d66e5 | 2026-12-02 | NK GOŠK-DUBROVNIK vs NK ABECEDA
   - 6b0e9c845c2687b7a3f05684 | 2026-11-29 | NK TRNJE vs NK SESVETE
+  - 6b0e89fb3340fadac4deb973 | 2026-11-29 | NK TRNJE vs NK SESVETE
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
@@ -61,5 +60,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
-
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
