@@ -1,10 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5533 evenata, statusi: {'live': 7, 'vod': 4846, 'upcoming': 22, 'deleted': 334, 'moving-to-vod': 324}.
+Pregledano 5534 evenata, statusi: {'initializing': 1, 'live': 7, 'vod': 4847, 'upcoming': 21, 'deleted': 334, 'moving-to-vod': 324}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 871. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 1, čeka provjeru 0, bannera 44
 
-## Postavljeno (0)
+## Postavljeno (1)
+- banner (tuđi thumbnail): 6b1d042cce7345b8cd57146a | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 | NK BOTINEC  ·  NK JARUN | NK UTRINA vs OLIMP A | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 782
@@ -61,3 +62,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
