@@ -1,12 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5536 evenata, statusi: {'vod': 4855, 'upcoming': 16, 'moving-to-vod': 325, 'deleted': 334, 'live': 6}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 873. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 1, čeka provjeru 0, bannera 44
+Pregledano 5537 evenata, statusi: {'vod': 4856, 'upcoming': 16, 'moving-to-vod': 326, 'deleted': 334, 'live': 5}.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 875. Limit: 50.
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (2)
-- 6b1d51288ee920c1bd161905 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ODRA 2014 vs NK MOST VK 2014 | grb1=inicijali grb2=inicijali | logo kategorije=da
-- banner (tuđi thumbnail): 6b1d317ae70b7d8ebeceac9c | vod | 2026-12-12 | NK TRNJE | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK TRNJE vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (1)
+- 6b1d5790bc91ab24165f8b0e | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | HNK SEGESTA 2015 vs NK KURILOVEC 2015 | grb1=inicijali grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 784
@@ -63,4 +62,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
