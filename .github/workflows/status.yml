@@ -17,4 +17,4 @@ jobs:
           IDS_IN: ${{ github.event.inputs.ids }}
         run: |
           [[ "$IDS_IN" =~ ^[0-9a-f,]*$ ]] || { echo "ids su hex id-evi odvojeni zarezom"; exit 1; }
-          pip install -q numpy requests && cd robot && python status.py "$IDS_IN"
+          (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) && pip install -q numpy requests pillow && cd robot && python status.py "$IDS_IN"
