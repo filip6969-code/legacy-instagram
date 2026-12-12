@@ -1,10 +1,12 @@
 # thumbs (apply)
 
-Pregledano 5540 evenata, statusi: {'vod': 4862, 'live': 6, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
+Pregledano 5541 evenata, statusi: {'vod': 4864, 'live': 5, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 876. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 1, čeka provjeru 0, bannera 44
 
-## Postavljeno (0)
+## Postavljeno (2)
+- 6b1d7ca462490f1efccd2b95 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK MEĐIMURJE 2014 vs NK KURILOVEC 2014 | grb1=inicijali grb2=inicijali | logo kategorije=da
+- banner (tuđi thumbnail): 6b1d707d8ee920c1bd17defb | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 | ŽNK SIGET | NK RAVNICE B vs NK SAVICA CC | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 785
@@ -59,3 +61,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
