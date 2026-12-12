@@ -700,5 +700,1219 @@
   "homeId": "6b06072f5c2687b7a3b16a04",
   "awayId": "6b0607332143c4abda3489be",
   "oldEventId": null
+ },
+ {
+  "start": "2026-12-12T07:15:00Z",
+  "eventId": "6b1c1e09a7b019b68cd77b90",
+  "group": "2017 B2",
+  "home": "NK JARUN BIJELI",
+  "away": "NK RUDEŠ B",
+  "homeId": "6b06071e5c2687b7a3b168ee",
+  "awayId": "6b06072b5c2687b7a3b169ca"
+ },
+ {
+  "start": "2026-12-12T07:50:00Z",
+  "eventId": "6b1c1e09a7b019b68cd77b90",
+  "group": "2017 B1",
+  "home": "NK TRNJE A",
+  "away": "NK JARUN PLAVI",
+  "homeId": "6b06072d5c2687b7a3b169e2",
+  "awayId": "6b06071f6b3807bf16c10a4a"
+ },
+ {
+  "start": "2026-12-12T08:25:00Z",
+  "eventId": "6b1c1e09a7b019b68cd77b90",
+  "group": "2019 B1",
+  "home": "NK KRKA NM",
+  "away": "ŽNK DINAMO",
+  "homeId": "6b0607212143c4abda348859",
+  "awayId": "6b0607355c2687b7a3b16a93"
+ },
+ {
+  "start": "2026-12-12T09:00:00Z",
+  "eventId": "6b1c1e09a7b019b68cd77b90",
+  "group": "2019 B1",
+  "home": "NK KRKA NM",
+  "away": "NK POSAVJE KRŠKO",
+  "homeId": "6b0607212143c4abda348859",
+  "awayId": "6b0607290c8e9b9501ec086a"
+ },
+ {
+  "start": "2026-12-12T09:35:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2019 B1",
+  "home": "ŽNK DINAMO",
+  "away": "NK POSAVJE KRŠKO",
+  "homeId": "6b0607355c2687b7a3b16a93",
+  "awayId": "6b0607290c8e9b9501ec086a"
+ },
+ {
+  "start": "2026-12-12T10:10:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2018 B1",
+  "home": "NK KURILOVEC A",
+  "away": "NK TRNJE",
+  "homeId": "6b0607226b3807bf16c10a5d",
+  "awayId": "69e37b237a103c99b7130fb9"
+ },
+ {
+  "start": "2026-12-12T10:45:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2017 B2",
+  "home": "NK TRNJE B",
+  "away": "NK HAŠK B",
+  "homeId": "6b06072e5c2687b7a3b169ea",
+  "awayId": "6b06071e6b3807bf16c10a12"
+ },
+ {
+  "start": "2026-12-12T11:20:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2017 B2",
+  "home": "NK VELIKA MLAKA",
+  "away": "NK HAŠK B",
+  "homeId": "6b0607306b3807bf16c10b78",
+  "awayId": "6b06071e6b3807bf16c10a12"
+ },
+ {
+  "start": "2026-12-12T11:55:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2018 B3",
+  "home": "NK KURILOVEC B",
+  "away": "NK HAŠK B",
+  "homeId": "6b0607220c8e9b9501ec07dd",
+  "awayId": "6b06071e6b3807bf16c10a12"
+ },
+ {
+  "start": "2026-12-12T12:30:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2020 B",
+  "home": "NK KUSTOŠIJA B",
+  "away": "NK VELIKA MLAKA",
+  "homeId": "6b0607236b3807bf16c10a6b",
+  "awayId": "6b0607306b3807bf16c10b78"
+ },
+ {
+  "start": "2026-12-12T13:05:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2020 B",
+  "home": "NK KUSTOŠIJA B",
+  "away": "NK DINAMO (OO)",
+  "homeId": "6b0607236b3807bf16c10a6b",
+  "awayId": "6b06071a5c2687b7a3b1684f"
+ },
+ {
+  "start": "2026-12-12T17:00:00Z",
+  "eventId": "6b1c1e0b2baf69591962fa13",
+  "group": "2019 A",
+  "home": "NK RUDEŠ A",
+  "away": "NK TREŠNJEVKA A",
+  "homeId": "6b06072a5c2687b7a3b169c4",
+  "awayId": "6b06072c6b3807bf16c10b34"
+ },
+ {
+  "start": "2026-12-12T17:35:00Z",
+  "eventId": "6b1c1e0b2baf69591962fa13",
+  "group": "2019 B2",
+  "home": "NK TREŠNJEVKA B",
+  "away": "NK VELIKA MLAKA",
+  "homeId": "6b06072d0c8e9b9501ec0889",
+  "awayId": "6b0607306b3807bf16c10b78"
+ },
+ {
+  "start": "2026-12-12T18:10:00Z",
+  "eventId": "6b1c1e0b2baf69591962fa13",
+  "group": "2017 B1",
+  "home": "NK KOBRE SAMOBOR A",
+  "away": "NK POLET (SK)",
+  "homeId": "6b0607202143c4abda348851",
+  "awayId": "6b19687ebc99bc7a154e842c"
+ },
+ {
+  "start": "2026-12-12T18:45:00Z",
+  "eventId": "6b1c1e0b2baf69591962fa13",
+  "group": "2017 B1",
+  "home": "NK DUGO SELO",
+  "away": "NK POLET (SK)",
+  "homeId": "6b06071a2143c4abda3487a0",
+  "awayId": "6b19687ebc99bc7a154e842c"
+ },
+ {
+  "start": "2026-12-12T19:20:00Z",
+  "eventId": "6b1c1e0b2baf69591962fa13",
+  "group": "2017 B1",
+  "home": "NK ODRA A",
+  "away": "NK DUGO SELO",
+  "homeId": "6b0607276b3807bf16c10ad5",
+  "awayId": "6b06071a2143c4abda3487a0"
+ },
+ {
+  "start": "2026-12-13T07:15:00Z",
+  "eventId": "6b1c1e0ba7b019b68cd77cd3",
+  "group": "2017 B1",
+  "home": "NK MLADOST (B) B",
+  "away": "NK BLATO",
+  "homeId": "6b0607252143c4abda34889c",
+  "awayId": "6b0607170c8e9b9501ec06fd"
+ },
+ {
+  "start": "2026-12-13T07:50:00Z",
+  "eventId": "6b1c1e0ba7b019b68cd77cd3",
+  "group": "2017 B2",
+  "home": "NK LUČKO B",
+  "away": "NK ZAPRUĐE",
+  "homeId": "6b0607240c8e9b9501ec07e5",
+  "awayId": "6b0607332143c4abda3489be"
+ },
+ {
+  "start": "2026-12-13T08:25:00Z",
+  "eventId": "6b1c1e0ba7b019b68cd77cd3",
+  "group": "2019 B1",
+  "home": "NK ZELENGAJ A",
+  "away": "NK BLATO",
+  "homeId": "6b0607340c8e9b9501ec0931",
+  "awayId": "6b0607170c8e9b9501ec06fd"
+ },
+ {
+  "start": "2026-12-13T09:00:00Z",
+  "eventId": "6b1c1e0ba7b019b68cd77cd3",
+  "group": "2018 B1",
+  "home": "NK KRKA NM",
+  "away": "NK ZELENGAJ A",
+  "homeId": "6b0607212143c4abda348859",
+  "awayId": "6b0607340c8e9b9501ec0931"
+ },
+ {
+  "start": "2026-12-13T09:35:00Z",
+  "eventId": "6b1c444cff2a76609ff53dba",
+  "group": "2018 B1",
+  "home": "NK KRKA NM",
+  "away": "NK ODRA A",
+  "homeId": "6b0607212143c4abda348859",
+  "awayId": "6b0607276b3807bf16c10ad5"
+ },
+ {
+  "start": "2026-12-13T10:10:00Z",
+  "eventId": "6b1c444cff2a76609ff53dba",
+  "group": "2019 A",
+  "home": "NK ZAGREB A",
+  "away": "NK JARUN",
+  "homeId": "6b0607326b3807bf16c10ba5",
+  "awayId": "6af6d2f5edb17ccfdbef51f3"
+ },
+ {
+  "start": "2026-12-13T10:45:00Z",
+  "eventId": "6b1c444cff2a76609ff53dba",
+  "group": "2018 A",
+  "home": "NK JARUN",
+  "away": "NK GORICA A",
+  "homeId": "6af6d2f5edb17ccfdbef51f3",
+  "awayId": "6b06071c5c2687b7a3b168a7"
+ },
+ {
+  "start": "2026-12-13T11:20:00Z",
+  "eventId": "6b1c444cff2a76609ff53dba",
+  "group": "2018 B2",
+  "home": "NK MATIJA GUBEC",
+  "away": "NK SAVA STRMEC",
+  "homeId": "6b0607240c8e9b9501ec07e9",
+  "awayId": "6b06072b2143c4abda34891f"
+ },
+ {
+  "start": "2026-12-13T11:55:00Z",
+  "eventId": "6b1c444cff2a76609ff53dba",
+  "group": "2019 B1",
+  "home": "NK SAVA STRMEC",
+  "away": "NK ZAGOREC B",
+  "homeId": "6b06072b2143c4abda34891f",
+  "awayId": "6b0607310c8e9b9501ec08f4"
+ },
+ {
+  "start": "2026-12-13T12:30:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2018 B2",
+  "home": "NK MATIJA GUBEC",
+  "away": "NK TRNOVČICA",
+  "homeId": "6b0607240c8e9b9501ec07e9",
+  "awayId": "6b06072f5c2687b7a3b16a04"
+ },
+ {
+  "start": "2026-12-13T13:05:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 B1",
+  "home": "NK SAMOBOR",
+  "away": "NK ZAGOREC B",
+  "homeId": "6aaf8bcecaf1e2a1c452ec8e",
+  "awayId": "6b0607310c8e9b9501ec08f4"
+ },
+ {
+  "start": "2026-12-13T13:40:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 B1",
+  "home": "NK SAMOBOR",
+  "away": "NK SAVA STRMEC",
+  "homeId": "6aaf8bcecaf1e2a1c452ec8e",
+  "awayId": "6b06072b2143c4abda34891f"
+ },
+ {
+  "start": "2026-12-13T14:15:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 B2",
+  "home": "NK HAŠK B",
+  "away": "NK TRNOVČICA",
+  "homeId": "6b06071e6b3807bf16c10a12",
+  "awayId": "6b06072f5c2687b7a3b16a04"
+ },
+ {
+  "start": "2026-12-13T14:50:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 A",
+  "home": "NK KOBRE SAMOBOR",
+  "away": "NK GORICA A",
+  "homeId": "6b0607206b3807bf16c10a51",
+  "awayId": "6b06071c5c2687b7a3b168a7"
+ },
+ {
+  "start": "2026-12-13T15:25:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 A",
+  "home": "NK ZAGOREC A",
+  "away": "NK GORICA A",
+  "homeId": "6b0607312143c4abda34898a",
+  "awayId": "6b06071c5c2687b7a3b168a7"
+ },
+ {
+  "start": "2026-12-13T16:00:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 A",
+  "home": "NK ZAGOREC A",
+  "away": "NK KOBRE SAMOBOR",
+  "homeId": "6b0607312143c4abda34898a",
+  "awayId": "6b0607206b3807bf16c10a51"
+ },
+ {
+  "start": "2026-12-13T16:35:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2018 A",
+  "home": "NK ZAGREB A",
+  "away": "NK MLADOST (B) A",
+  "homeId": "6b0607326b3807bf16c10ba5",
+  "awayId": "6b0607256b3807bf16c10a7b"
+ },
+ {
+  "start": "2026-12-13T17:10:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2018 A",
+  "home": "NK ZAGREB A",
+  "away": "NK ZAGOREC VT",
+  "homeId": "6b0607326b3807bf16c10ba5",
+  "awayId": "6b0607322143c4abda34899c"
+ },
+ {
+  "start": "2026-12-13T17:45:00Z",
+  "eventId": "6b1c1e0c2baf69591962fae3",
+  "group": "2018 A",
+  "home": "NK MLADOST (B) A",
+  "away": "NK ZAGOREC VT",
+  "homeId": "6b0607256b3807bf16c10a7b",
+  "awayId": "6b0607322143c4abda34899c"
+ },
+ {
+  "start": "2026-12-13T18:20:00Z",
+  "eventId": "6b1c1e0c2baf69591962fae3",
+  "group": "2018 B2",
+  "home": "NK MLADOST (B) B",
+  "away": "NK VATROGASAC (K)",
+  "homeId": "6b0607252143c4abda34889c",
+  "awayId": "6b0607302143c4abda34894f"
+ },
+ {
+  "start": "2026-12-12T11:00:00Z",
+  "eventId": "6b1aec2c104b2cfe5db646b8",
+  "group": "TIKA TAKA 2016",
+  "home": "NK ZAGREB CITY 2017.",
+  "away": "NK STUDENTSKI GRAD A",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2016 · NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD A",
+  "homeId": "6b1d00abce7345b8cd56ee9e",
+  "awayId": "6b1d00a4394da937c165dfd1"
+ },
+ {
+  "start": "2026-12-12T11:45:00Z",
+  "eventId": "6b1aec2c104b2cfe5db646b8",
+  "group": "TIKA TAKA 2016",
+  "home": "NK ZAGREB CITY 2017.",
+  "away": "NK STUDENTSKI GRAD B",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2016 · NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD B",
+  "homeId": "6b1d00abce7345b8cd56ee9e",
+  "awayId": "6b1d00a5394da937c165dfe7"
+ },
+ {
+  "start": "2026-12-12T12:30:00Z",
+  "eventId": "6b1aec2c104b2cfe5db646b8",
+  "group": "TIKA TAKA 2017",
+  "home": "NK RUGVICA",
+  "away": "NK STUDENTSKI GRAD B",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2017 · NK RUGVICA vs NK STUDENTSKI GRAD B",
+  "homeId": "6b1d00c2e70b7d8ebeccb2d6",
+  "awayId": "6b1d00a5394da937c165dfe7"
+ },
+ {
+  "start": "2026-12-12T13:15:00Z",
+  "eventId": "6b1aec2c104b2cfe5db646b8",
+  "group": "TIKA TAKA 2016",
+  "home": "NK SAVA JAKUŠEVEC 2016.",
+  "away": "NK NOVI JELKOVEC BIJELI",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2016 · NK SAVA JAKUŠEVEC 2016. vs NK NOVI JELKOVEC BIJELI",
+  "homeId": "6b1d009ae70b7d8ebeccb103",
+  "awayId": "6b1d008c394da937c165de9b"
+ },
+ {
+  "start": "2026-12-12T14:00:00Z",
+  "eventId": "6b1aec2c104b2cfe5db646b8",
+  "group": "TIKA TAKA 2017",
+  "home": "NK STUDENTSKI GRAD B",
+  "away": "NK ZAGREB CITY 2018.",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2017 · NK STUDENTSKI GRAD B vs NK ZAGREB CITY 2018.",
+  "homeId": "6b1d00a5394da937c165dfe7",
+  "awayId": "6b1d00ac394da937c165e0a4"
+ },
+ {
+  "start": "2026-12-12T14:45:00Z",
+  "eventId": "6b1aec2c104b2cfe5db646b8",
+  "group": "TIKA TAKA 2016",
+  "home": "NK STUDENTSKI GRAD A (2017.)",
+  "away": "NK NOVI JELKOVEC ŽUTI",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2016 · NK STUDENTSKI GRAD A (2017.) vs NK NOVI JELKOVEC ŽUTI",
+  "homeId": "6b1d00a4394da937c165dfe2",
+  "awayId": "6b1d008cce7345b8cd56ecd1"
+ },
+ {
+  "start": "2026-12-13T12:30:00Z",
+  "eventId": "6b1aec32bc99bc7a155ef51e",
+  "group": "TIKA TAKA 2017",
+  "home": "NK ZAGREB CITY 2017.",
+  "away": "NK SAVA JAKUŠEVEC B",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2017 · NK ZAGREB CITY 2017. vs NK SAVA JAKUŠEVEC B",
+  "homeId": "6b1d00abce7345b8cd56ee9e",
+  "awayId": "6b1d009a394da937c165df6a"
+ },
+ {
+  "start": "2026-12-13T13:15:00Z",
+  "eventId": "6b1aec32bc99bc7a155ef51e",
+  "group": "TIKA TAKA 2017",
+  "home": "NK SEGESTA",
+  "away": "NK CROATIA 98",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2017 · NK SEGESTA vs NK CROATIA 98",
+  "homeId": "6b1d00c5ce7345b8cd56ef89",
+  "awayId": "6b1d0081e70b7d8ebeccafd3"
+ },
+ {
+  "start": "2026-12-13T14:00:00Z",
+  "eventId": "6b1aec32bc99bc7a155ef51e",
+  "group": "TIKA TAKA 2017",
+  "home": "NK ZAGREB CITY 2017.",
+  "away": "NK SEGESTA",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2017 · NK ZAGREB CITY 2017. vs NK SEGESTA",
+  "homeId": "6b1d00abce7345b8cd56ee9e",
+  "awayId": "6b1d00c5ce7345b8cd56ef89"
+ },
+ {
+  "start": "2026-12-12T11:00:00Z",
+  "eventId": "6b1aec2cbc99bc7a155ef352",
+  "group": "TIKA TAKA 2019",
+  "home": "NK STUDENTSKI GRAD A",
+  "away": "ŠKOLA NOGOMETA MM",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2019 · NK STUDENTSKI GRAD A vs ŠKOLA NOGOMETA MM",
+  "homeId": "6b1d00a4394da937c165dfd1",
+  "awayId": "6b1d00bc8ee920c1bd12d54d"
+ },
+ {
+  "start": "2026-12-12T11:45:00Z",
+  "eventId": "6b1aec2cbc99bc7a155ef352",
+  "group": "TIKA TAKA 2019",
+  "home": "NK STUDENTSKI GRAD B",
+  "away": "NK NOVI JELKOVEC",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2019 · NK STUDENTSKI GRAD B vs NK NOVI JELKOVEC",
+  "homeId": "6b1d00a5394da937c165dfe7",
+  "awayId": "6b1d008ae70b7d8ebeccb031"
+ },
+ {
+  "start": "2026-12-12T12:30:00Z",
+  "eventId": "6b1aec2cbc99bc7a155ef352",
+  "group": "TIKA TAKA 2018",
+  "home": "NK SEGESTA",
+  "away": "NK ZAGREB CITY 2018.",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2018 · NK SEGESTA vs NK ZAGREB CITY 2018.",
+  "homeId": "6b1d00c5ce7345b8cd56ef89",
+  "awayId": "6b1d00ac394da937c165e0a4"
+ },
+ {
+  "start": "2026-12-12T13:15:00Z",
+  "eventId": "6b1aec2cbc99bc7a155ef352",
+  "group": "TIKA TAKA 2018",
+  "home": "NK STUDENTSKI GRAD 2017 VK",
+  "away": "NK SEGESTA",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2018 · NK STUDENTSKI GRAD 2017 VK vs NK SEGESTA",
+  "homeId": "6b1d00a3394da937c165dfc3",
+  "awayId": "6b1d00c5ce7345b8cd56ef89"
+ },
+ {
+  "start": "2026-12-12T14:00:00Z",
+  "eventId": "6b1aec2cbc99bc7a155ef352",
+  "group": "TIKA TAKA 2018",
+  "home": "ŠKOLA NOGOMETA MM",
+  "away": "NK NOVI JELKOVEC ŽUTI",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2018 · ŠKOLA NOGOMETA MM vs NK NOVI JELKOVEC ŽUTI",
+  "homeId": "6b1d00bc8ee920c1bd12d54d",
+  "awayId": "6b1d008cce7345b8cd56ecd1"
+ },
+ {
+  "start": "2026-12-12T14:45:00Z",
+  "eventId": "6b1aec2cbc99bc7a155ef352",
+  "group": "TIKA TAKA 2018",
+  "home": "ŠKOLA NOGOMETA MM",
+  "away": "NK NOVI JELKOVEC BIJELI",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2018 · ŠKOLA NOGOMETA MM vs NK NOVI JELKOVEC BIJELI",
+  "homeId": "6b1d00bc8ee920c1bd12d54d",
+  "awayId": "6b1d008c394da937c165de9b"
+ },
+ {
+  "start": "2026-12-13T11:00:00Z",
+  "eventId": "6b1aec31104b2cfe5db64731",
+  "group": "TIKA TAKA 2019",
+  "home": "NK ZAGREB CITY 2018. VK",
+  "away": "NK DUBRAVA",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2019 · NK ZAGREB CITY 2018. VK vs NK DUBRAVA",
+  "homeId": "6b1d00ad394da937c165e0a9",
+  "awayId": "69e48c250c01ddaa2e3f0547"
+ },
+ {
+  "start": "2026-12-13T11:45:00Z",
+  "eventId": "6b1aec31104b2cfe5db64731",
+  "group": "TIKA TAKA 2019",
+  "home": "NK CROATIA 98",
+  "away": "NK NOVI JELKOVEC",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2019 · NK CROATIA 98 vs NK NOVI JELKOVEC",
+  "homeId": "6b1d0081e70b7d8ebeccafd3",
+  "awayId": "6b1d008ae70b7d8ebeccb031"
+ },
+ {
+  "start": "2026-12-13T12:30:00Z",
+  "eventId": "6b1aec31104b2cfe5db64731",
+  "group": "TIKA TAKA 2018",
+  "home": "NK DUBRAVA",
+  "away": "NK NOVI JELKOVEC BIJELI",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2018 · NK DUBRAVA vs NK NOVI JELKOVEC BIJELI",
+  "homeId": "69e48c250c01ddaa2e3f0547",
+  "awayId": "6b1d008c394da937c165de9b"
+ },
+ {
+  "start": "2026-12-13T13:15:00Z",
+  "eventId": "6b1aec31104b2cfe5db64731",
+  "group": "TIKA TAKA 2020",
+  "home": "ŠKOLA NOGOMETA MM VK",
+  "away": "NK NOVI JELKOVEC ŽUTI",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2020 · ŠKOLA NOGOMETA MM VK vs NK NOVI JELKOVEC ŽUTI",
+  "homeId": "6b1d00bde70b7d8ebeccb2ae",
+  "awayId": "6b1d008cce7345b8cd56ecd1"
+ },
+ {
+  "start": "2026-12-13T13:50:00Z",
+  "eventId": "6b1aec31104b2cfe5db64731",
+  "group": "TIKA TAKA 2020",
+  "home": "ŠKOLA NOGOMETA MM VK",
+  "away": "NK NOVI JELKOVEC BIJELI",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2020 · ŠKOLA NOGOMETA MM VK vs NK NOVI JELKOVEC BIJELI",
+  "homeId": "6b1d00bde70b7d8ebeccb2ae",
+  "awayId": "6b1d008c394da937c165de9b"
+ },
+ {
+  "start": "2026-12-13T14:25:00Z",
+  "eventId": "6b1aec31104b2cfe5db64731",
+  "group": "TIKA TAKA 2020",
+  "home": "NK NOVI JELKOVEC ŽUTI",
+  "away": "NK NOVI JELKOVEC BIJELI",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2020 · NK NOVI JELKOVEC ŽUTI vs NK NOVI JELKOVEC BIJELI",
+  "homeId": "6b1d008cce7345b8cd56ecd1",
+  "awayId": "6b1d008c394da937c165de9b"
+ },
+ {
+  "start": "2026-12-12T08:00:00Z",
+  "eventId": "6b1aec1886acc10ff6bb06e6",
+  "group": "TIKA TAKA 2018",
+  "home": "NK KUSTOŠIJA OŠ",
+  "away": "NK UTRINA A",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK KUSTOŠIJA OŠ vs NK UTRINA A",
+  "homeId": "6b1d0087394da937c165de5b",
+  "awayId": "6b1d00a9394da937c165e088"
+ },
+ {
+  "start": "2026-12-12T08:45:00Z",
+  "eventId": "6b1aec1886acc10ff6bb06e6",
+  "group": "TIKA TAKA 2018",
+  "home": "OLIMP 17 VK",
+  "away": "NK SAVA ZAGREB PLAVI",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · OLIMP 17 VK vs NK SAVA ZAGREB PLAVI",
+  "homeId": "6b1d00b3ce7345b8cd56eeeb",
+  "awayId": "6b1d009e394da937c165df9b"
+ },
+ {
+  "start": "2026-12-12T09:30:00Z",
+  "eventId": "6b1aec1886acc10ff6bb06e6",
+  "group": "TIKA TAKA 2018",
+  "home": "NK SAVA ZAGREB BIJELI",
+  "away": "OLIMP 17 VK",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK SAVA ZAGREB BIJELI vs OLIMP 17 VK",
+  "homeId": "6b1d009dce7345b8cd56edad",
+  "awayId": "6b1d00b3ce7345b8cd56eeeb"
+ },
+ {
+  "start": "2026-12-12T10:15:00Z",
+  "eventId": "6b1aec1886acc10ff6bb06e6",
+  "group": "TIKA TAKA 2018",
+  "home": "NK ŠPANSKO",
+  "away": "OLIMP 18",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK ŠPANSKO vs OLIMP 18",
+  "homeId": "6aecb69f53b264ce99f18bcd",
+  "awayId": "6b1d00b4394da937c165e0fe"
+ },
+ {
+  "start": "2026-12-12T11:00:00Z",
+  "eventId": "6b1aec1886acc10ff6bb06e6",
+  "group": "TIKA TAKA 2018",
+  "home": "NK NUR ZAGIĆI",
+  "away": "ŠN KOZJAK",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK NUR ZAGIĆI vs ŠN KOZJAK",
+  "homeId": "6b1d008fe70b7d8ebeccb063",
+  "awayId": "6b1d00be394da937c165e148"
+ },
+ {
+  "start": "2026-12-12T11:45:00Z",
+  "eventId": "6b1aec1886acc10ff6bb06e6",
+  "group": "TIKA TAKA 2018",
+  "home": "NK NUR ZAGIĆI",
+  "away": "NK ŠPANSKO",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK NUR ZAGIĆI vs NK ŠPANSKO",
+  "homeId": "6b1d008fe70b7d8ebeccb063",
+  "awayId": "6aecb69f53b264ce99f18bcd"
+ },
+ {
+  "start": "2026-12-12T12:45:00Z",
+  "eventId": "6b1aec2a86acc10ff6bb08df",
+  "group": "TIKA TAKA 2016",
+  "home": "NK JEDINSTVO BIHAĆ",
+  "away": "GNK TIGAR SVETA NEDJELJA",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · NK JEDINSTVO BIHAĆ vs GNK TIGAR SVETA NEDJELJA",
+  "homeId": "6b1d00c08ee920c1bd12d567",
+  "awayId": "6b1d007a8ee920c1bd12d248"
+ },
+ {
+  "start": "2026-12-12T13:30:00Z",
+  "eventId": "6b1aec2a86acc10ff6bb08df",
+  "group": "TIKA TAKA 2017",
+  "home": "NK INKER",
+  "away": "OLIMP 17",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2017 · NK INKER vs OLIMP 17",
+  "homeId": "6aecd522fb98644e666d6ce5",
+  "awayId": "6b1d00b2394da937c165e0e6"
+ },
+ {
+  "start": "2026-12-12T14:15:00Z",
+  "eventId": "6b1aec2a86acc10ff6bb08df",
+  "group": "TIKA TAKA 2016",
+  "home": "NK JEDINSTVO BIHAĆ",
+  "away": "NK KURILOVEC",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · NK JEDINSTVO BIHAĆ vs NK KURILOVEC",
+  "homeId": "6b1d00c08ee920c1bd12d567",
+  "awayId": "6b0026f5822f8e6fa5330f3e"
+ },
+ {
+  "start": "2026-12-12T15:00:00Z",
+  "eventId": "6b1aec2a86acc10ff6bb08df",
+  "group": "TIKA TAKA 2017",
+  "home": "ŠN KOZJAK",
+  "away": "NK PONIKVE DODIG",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2017 · ŠN KOZJAK vs NK PONIKVE DODIG",
+  "homeId": "6b1d00be394da937c165e148",
+  "awayId": "6b1d0093ce7345b8cd56ed1f"
+ },
+ {
+  "start": "2026-12-12T15:45:00Z",
+  "eventId": "6b1aec2a86acc10ff6bb08df",
+  "group": "TIKA TAKA 2016",
+  "home": "NK KRŠKO POSAVJE",
+  "away": "NK JEDINSTVO BIHAĆ",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · NK KRŠKO POSAVJE vs NK JEDINSTVO BIHAĆ",
+  "homeId": "69b2c68ef913e73402f0d8aa",
+  "awayId": "6b1d00c08ee920c1bd12d567"
+ },
+ {
+  "start": "2026-12-12T16:30:00Z",
+  "eventId": "6b1aec2a86acc10ff6bb08df",
+  "group": "TIKA TAKA 2016",
+  "home": "NK KRŠKO POSAVJE",
+  "away": "ŠN KOZJAK",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · NK KRŠKO POSAVJE vs ŠN KOZJAK",
+  "homeId": "69b2c68ef913e73402f0d8aa",
+  "awayId": "6b1d00be394da937c165e148"
+ },
+ {
+  "start": "2026-12-12T08:15:00Z",
+  "eventId": "6b1aec2b86acc10ff6bb08fd",
+  "group": "TIKA TAKA 2019",
+  "home": "NK BOTINEC",
+  "away": "OLIMP A",
+  "name": "TIKA TAKA · TREŠNJEVKA T2 · 2019 · NK BOTINEC vs OLIMP A",
+  "homeId": "6b1d007e8ee920c1bd12d270",
+  "awayId": "6b1d00b5e70b7d8ebeccb27a"
+ },
+ {
+  "start": "2026-12-12T09:00:00Z",
+  "eventId": "6b1aec2b86acc10ff6bb08fd",
+  "group": "TIKA TAKA 2019",
+  "home": "NK JARUN",
+  "away": "ŠN KOZJAK",
+  "name": "TIKA TAKA · TREŠNJEVKA T2 · 2019 · NK JARUN vs ŠN KOZJAK",
+  "homeId": "6af6d2f5edb17ccfdbef51f3",
+  "awayId": "6b1d00be394da937c165e148"
+ },
+ {
+  "start": "2026-12-12T09:45:00Z",
+  "eventId": "6b1aec2b86acc10ff6bb08fd",
+  "group": "TIKA TAKA 2019",
+  "home": "NK UTRINA",
+  "away": "OLIMP A",
+  "name": "TIKA TAKA · TREŠNJEVKA T2 · 2019 · NK UTRINA vs OLIMP A",
+  "homeId": "6b1d00a8ce7345b8cd56ee0c",
+  "awayId": "6b1d00b5e70b7d8ebeccb27a"
+ },
+ {
+  "start": "2026-12-13T10:50:00Z",
+  "eventId": "6b1aec3186acc10ff6bb0989",
+  "group": "TIKA TAKA 2020",
+  "home": "NK OLIMP ZAPREŠIĆ B",
+  "away": "NK TREŠNJEVKA A",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2020 · NK OLIMP ZAPREŠIĆ B vs NK TREŠNJEVKA A",
+  "homeId": "6b1d0091e70b7d8ebeccb07e",
+  "awayId": "6b06072c6b3807bf16c10b34"
+ },
+ {
+  "start": "2026-12-13T11:25:00Z",
+  "eventId": "6b1aec3186acc10ff6bb0989",
+  "group": "TIKA TAKA 2020",
+  "home": "NK OLIMP ZAPREŠIĆ B",
+  "away": "NK PODSUSED",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2020 · NK OLIMP ZAPREŠIĆ B vs NK PODSUSED",
+  "homeId": "6b1d0091e70b7d8ebeccb07e",
+  "awayId": "6b1d0092394da937c165def1"
+ },
+ {
+  "start": "2026-12-13T12:00:00Z",
+  "eventId": "6b1aec3186acc10ff6bb0989",
+  "group": "TIKA TAKA 2018",
+  "home": "NK ILOVAC",
+  "away": "NK JARUN",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK ILOVAC vs NK JARUN",
+  "homeId": "6b1d00848ee920c1bd12d2aa",
+  "awayId": "6af6d2f5edb17ccfdbef51f3"
+ },
+ {
+  "start": "2026-12-13T13:00:00Z",
+  "eventId": "6b1aec3186acc10ff6bb0989",
+  "group": "TIKA TAKA 2016",
+  "home": "OLIMP 16",
+  "away": "NK SAVA JAKUŠEVAC 2017.",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · OLIMP 16 vs NK SAVA JAKUŠEVAC 2017.",
+  "homeId": "6b1d00afce7345b8cd56eebf",
+  "awayId": "6b1d00c4ce7345b8cd56ef79"
+ },
+ {
+  "start": "2026-12-13T13:45:00Z",
+  "eventId": "6b1aec3186acc10ff6bb0989",
+  "group": "TIKA TAKA 2016",
+  "home": "OLIMP 16",
+  "away": "NK SAVICA CC ŠLIBAR",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · OLIMP 16 vs NK SAVICA CC ŠLIBAR",
+  "homeId": "6b1d00afce7345b8cd56eebf",
+  "awayId": "6b1d00a1ce7345b8cd56edca"
+ },
+ {
+  "start": "2026-12-13T14:30:00Z",
+  "eventId": "6b1aec3186acc10ff6bb0989",
+  "group": "TIKA TAKA 2017",
+  "home": "OLIMP 16 VK",
+  "away": "NK SAVA JAKUŠEVAC A",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2017 · OLIMP 16 VK vs NK SAVA JAKUŠEVAC A",
+  "homeId": "6b1d00b1e70b7d8ebeccb24e",
+  "awayId": "6b1d00c4ce7345b8cd56ef84"
+ },
+ {
+  "start": "2026-12-13T15:15:00Z",
+  "eventId": "6b1aec3186acc10ff6bb0989",
+  "group": "TIKA TAKA 2017",
+  "home": "OLIMP 16 VK",
+  "away": "NK SAVICA CC PETROVIĆ",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2017 · OLIMP 16 VK vs NK SAVICA CC PETROVIĆ",
+  "homeId": "6b1d00b1e70b7d8ebeccb24e",
+  "awayId": "6b1d00a1394da937c165dfa4"
+ },
+ {
+  "start": "2026-12-12T11:00:00Z",
+  "eventId": "6b1aec2dbc99bc7a155ef3a0",
+  "group": "TIKA TAKA 2012",
+  "home": "NK ODRA",
+  "away": "NK TREŠNJEVKA B",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2012 · NK ODRA vs NK TREŠNJEVKA B",
+  "homeId": "6b1d008f394da937c165decf",
+  "awayId": "6b06072d0c8e9b9501ec0889"
+ },
+ {
+  "start": "2026-12-12T12:00:00Z",
+  "eventId": "6b1aec2dbc99bc7a155ef3a0",
+  "group": "TIKA TAKA 2012",
+  "home": "AKADEMIJA JEDINSTVO BIHAĆ",
+  "away": "NK TREŠNJEVKA A",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2012 · AKADEMIJA JEDINSTVO BIHAĆ vs NK TREŠNJEVKA A",
+  "homeId": "6b1d0076ce7345b8cd56eb0b",
+  "awayId": "6b06072c6b3807bf16c10b34"
+ },
+ {
+  "start": "2026-12-12T13:00:00Z",
+  "eventId": "6b1aec2dbc99bc7a155ef3a0",
+  "group": "TIKA TAKA 2014",
+  "home": "AKADEMIJA JEDINSTVO BIHAĆ",
+  "away": "OFŠ KRAJINA CAZIN",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2014 · AKADEMIJA JEDINSTVO BIHAĆ vs OFŠ KRAJINA CAZIN",
+  "homeId": "6b1d0076ce7345b8cd56eb0b",
+  "awayId": "6b1d00ae394da937c165e0b6"
+ },
+ {
+  "start": "2026-12-12T14:00:00Z",
+  "eventId": "6b1aec2dbc99bc7a155ef3a0",
+  "group": "TIKA TAKA 2012",
+  "home": "AKADEMIJA JEDINSTVO BIHAĆ",
+  "away": "NK RAVNICE A",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2012 · AKADEMIJA JEDINSTVO BIHAĆ vs NK RAVNICE A",
+  "homeId": "6b1d0076ce7345b8cd56eb0b",
+  "awayId": "6b1d0097e70b7d8ebeccb0cd"
+ },
+ {
+  "start": "2026-12-12T15:00:00Z",
+  "eventId": "6b1aec2d86acc10ff6bb093b",
+  "group": "TIKA TAKA 2014",
+  "home": "HNK SEGESTA",
+  "away": "AKADEMIJA JEDINSTVO BIHAĆ",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2014 · HNK SEGESTA vs AKADEMIJA JEDINSTVO BIHAĆ",
+  "homeId": "6b1d0050e70b7d8ebeccae24",
+  "awayId": "6b1d0076ce7345b8cd56eb0b"
+ },
+ {
+  "start": "2026-12-12T16:00:00Z",
+  "eventId": "6b1aec2d86acc10ff6bb093b",
+  "group": "TIKA TAKA 2014",
+  "home": "OFŠ KRAJINA CAZIN",
+  "away": "HNK SEGESTA",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2014 · OFŠ KRAJINA CAZIN vs HNK SEGESTA",
+  "homeId": "6b1d00ae394da937c165e0b6",
+  "awayId": "6b1d0050e70b7d8ebeccae24"
+ },
+ {
+  "start": "2026-12-12T17:00:00Z",
+  "eventId": "6b1aec2d86acc10ff6bb093b",
+  "group": "TIKA TAKA 2013",
+  "home": "NK ZAGREB CITY",
+  "away": "ZAGOREC KRAPINA",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2013 · NK ZAGREB CITY vs ZAGOREC KRAPINA",
+  "homeId": "6aaedfa0c4716784dd63c0bd",
+  "awayId": "6b1d00bbce7345b8cd56ef2f"
+ },
+ {
+  "start": "2026-12-13T12:30:00Z",
+  "eventId": "6b1aec32b1241644304e5027",
+  "group": "TIKA TAKA 2012",
+  "home": "NK KURILOVEC",
+  "away": "NK STUDENTSKI GRAD A",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2012 · NK KURILOVEC vs NK STUDENTSKI GRAD A",
+  "homeId": "6b0026f5822f8e6fa5330f3e",
+  "awayId": "6b1d00a4394da937c165dfd1"
+ },
+ {
+  "start": "2026-12-13T13:30:00Z",
+  "eventId": "6b1aec32b1241644304e5027",
+  "group": "TIKA TAKA 2012",
+  "home": "NK CONCORDIA",
+  "away": "BREŽICE 1919",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2012 · NK CONCORDIA vs BREŽICE 1919",
+  "homeId": "6b1d007f394da937c165de0d",
+  "awayId": "6b1d00788ee920c1bd12d22d"
+ },
+ {
+  "start": "2026-12-13T14:30:00Z",
+  "eventId": "6b1aec32b1241644304e5027",
+  "group": "TIKA TAKA 2007-2009",
+  "home": "NK NUR",
+  "away": "NK STUDENTSKI GRAD",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2007-2009 · NK NUR vs NK STUDENTSKI GRAD",
+  "homeId": "6b1d008e8ee920c1bd12d309",
+  "awayId": "6b1d00a28ee920c1bd12d3fa"
+ },
+ {
+  "start": "2026-12-13T15:35:00Z",
+  "eventId": "6b1aec32b1241644304e5027",
+  "group": "TIKA TAKA 2013",
+  "home": "NK CONCORDIA VK",
+  "away": "OŠTRC",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2013 · NK CONCORDIA VK vs OŠTRC",
+  "homeId": "6b1d00808ee920c1bd12d287",
+  "awayId": "6b1d00b88ee920c1bd12d53b"
+ },
+ {
+  "start": "2026-12-12T08:00:00Z",
+  "eventId": "6b1aec2c104b2cfe5db646a0",
+  "group": "TIKA TAKA 2015",
+  "home": "HNK SEGESTA",
+  "away": "NK STUDENTSKI GRAD A",
+  "name": "TIKA TAKA · PONIKVE · 2015 · HNK SEGESTA vs NK STUDENTSKI GRAD A",
+  "homeId": "6b1d0050e70b7d8ebeccae24",
+  "awayId": "6b1d00a4394da937c165dfd1"
+ },
+ {
+  "start": "2026-12-12T09:00:00Z",
+  "eventId": "6b1aec2c104b2cfe5db646a0",
+  "group": "TIKA TAKA 2014",
+  "home": "NK MEĐIMURJE",
+  "away": "NK KURILOVEC",
+  "name": "TIKA TAKA · PONIKVE · 2014 · NK MEĐIMURJE vs NK KURILOVEC",
+  "homeId": "6b1d0089ce7345b8cd56ec99",
+  "awayId": "6b0026f5822f8e6fa5330f3e"
+ },
+ {
+  "start": "2026-12-12T10:00:00Z",
+  "eventId": "6b1aec2c104b2cfe5db646a0",
+  "group": "TIKA TAKA 2015",
+  "home": "HNK SEGESTA",
+  "away": "NK KURILOVEC",
+  "name": "TIKA TAKA · PONIKVE · 2015 · HNK SEGESTA vs NK KURILOVEC",
+  "homeId": "6b1d0050e70b7d8ebeccae24",
+  "awayId": "6b0026f5822f8e6fa5330f3e"
+ },
+ {
+  "start": "2026-12-12T11:00:00Z",
+  "eventId": "6b1aec2c104b2cfe5db646a0",
+  "group": "TIKA TAKA 2014",
+  "home": "NK ODRA",
+  "away": "NK MOST VK",
+  "name": "TIKA TAKA · PONIKVE · 2014 · NK ODRA vs NK MOST VK",
+  "homeId": "6b1d008f394da937c165decf",
+  "awayId": "6b1d008a394da937c165de8c"
+ },
+ {
+  "start": "2026-12-13T08:00:00Z",
+  "eventId": "6b1aec2fbc99bc7a155ef4b1",
+  "group": "TIKA TAKA 2014",
+  "home": "NK KUSTOŠIJA OŠ VK",
+  "away": "NK GRADIĆI",
+  "name": "TIKA TAKA · PONIKVE · 2014 · NK KUSTOŠIJA OŠ VK vs NK GRADIĆI",
+  "homeId": "6b1d0088394da937c165de67",
+  "awayId": "6b1d0083ce7345b8cd56eb7c"
+ },
+ {
+  "start": "2026-12-13T09:00:00Z",
+  "eventId": "6b1aec2fbc99bc7a155ef4b1",
+  "group": "TIKA TAKA 2014",
+  "home": "NK KUSTOŠIJA OŠ VK",
+  "away": "NK SAVA ZAGREB",
+  "name": "TIKA TAKA · PONIKVE · 2014 · NK KUSTOŠIJA OŠ VK vs NK SAVA ZAGREB",
+  "homeId": "6b1d0088394da937c165de67",
+  "awayId": "6b1d009be70b7d8ebeccb119"
+ },
+ {
+  "start": "2026-12-13T10:00:00Z",
+  "eventId": "6b1aec2fbc99bc7a155ef4b1",
+  "group": "TIKA TAKA 2014",
+  "home": "NK KURILOVEC",
+  "away": "NK RAVNICE VERTUŠ",
+  "name": "TIKA TAKA · PONIKVE · 2014 · NK KURILOVEC vs NK RAVNICE VERTUŠ",
+  "homeId": "6b0026f5822f8e6fa5330f3e",
+  "awayId": "6b1d0099e70b7d8ebeccb0f4"
+ },
+ {
+  "start": "2026-12-13T08:00:00Z",
+  "eventId": "6b1aec2fbc99bc7a155ef4c6",
+  "group": "TIKA TAKA 2013",
+  "home": "NK TREŠNJEVKA A",
+  "away": "NK KURILOVEC",
+  "name": "TIKA TAKA · DUBRAVA · 2013 · NK TREŠNJEVKA A vs NK KURILOVEC",
+  "homeId": "6b06072c6b3807bf16c10b34",
+  "awayId": "6b0026f5822f8e6fa5330f3e"
+ },
+ {
+  "start": "2026-12-13T09:00:00Z",
+  "eventId": "6b1aec2fbc99bc7a155ef4c6",
+  "group": "TIKA TAKA 2013",
+  "home": "NK TREŠNJEVKA B",
+  "away": "NK DUBRAVA VK",
+  "name": "TIKA TAKA · DUBRAVA · 2013 · NK TREŠNJEVKA B vs NK DUBRAVA VK",
+  "homeId": "6b06072d0c8e9b9501ec0889",
+  "awayId": "6b1d00828ee920c1bd12d297"
+ },
+ {
+  "start": "2026-12-13T10:00:00Z",
+  "eventId": "6b1aec2fbc99bc7a155ef4c6",
+  "group": "TIKA TAKA 2014",
+  "home": "HRVATSKI DRAGOVOLJAC",
+  "away": "NK DUBRAVA",
+  "name": "TIKA TAKA · DUBRAVA · 2014 · HRVATSKI DRAGOVOLJAC vs NK DUBRAVA",
+  "homeId": "6b1d007be70b7d8ebeccafa0",
+  "awayId": "69e48c250c01ddaa2e3f0547"
+ },
+ {
+  "start": "2026-12-13T11:00:00Z",
+  "eventId": "6b1aec2fbc99bc7a155ef4c6",
+  "group": "TIKA TAKA 2015",
+  "home": "NK TRNJE",
+  "away": "NK DUBRAVA",
+  "name": "TIKA TAKA · DUBRAVA · 2015 · NK TRNJE vs NK DUBRAVA",
+  "homeId": "69e37b237a103c99b7130fb9",
+  "awayId": "69e48c250c01ddaa2e3f0547"
+ },
+ {
+  "start": "2026-12-13T12:00:00Z",
+  "eventId": "6b1aec2fbc99bc7a155ef4c6",
+  "group": "TIKA TAKA 2015",
+  "home": "NK DUBRAVA VK",
+  "away": "NK POLET BUŠEVEC VK",
+  "name": "TIKA TAKA · DUBRAVA · 2015 · NK DUBRAVA VK vs NK POLET BUŠEVEC VK",
+  "homeId": "6b1d00828ee920c1bd12d297",
+  "awayId": "6b1d0093e70b7d8ebeccb099"
+ },
+ {
+  "start": "2026-12-13T13:00:00Z",
+  "eventId": "6b1aec2fbc99bc7a155ef4c6",
+  "group": "TIKA TAKA 2013",
+  "home": "NK POLET BUŠEVEC VK",
+  "away": "NK STUDENTSKI GRAD B",
+  "name": "TIKA TAKA · DUBRAVA · 2013 · NK POLET BUŠEVEC VK vs NK STUDENTSKI GRAD B",
+  "homeId": "6b1d0093e70b7d8ebeccb099",
+  "awayId": "6b1d00a5394da937c165dfe7"
+ },
+ {
+  "start": "2026-12-12T14:00:00Z",
+  "eventId": "6b1aec2ebc99bc7a155ef4a0",
+  "group": "TIKA TAKA 2010/11",
+  "home": "NK ČULINEC",
+  "away": "NK BOTINEC",
+  "name": "TIKA TAKA · TRNJE · 2010/11 · NK ČULINEC vs NK BOTINEC",
+  "homeId": "6b1d00ade70b7d8ebeccb229",
+  "awayId": "6b1d007e8ee920c1bd12d270"
+ },
+ {
+  "start": "2026-12-12T15:00:00Z",
+  "eventId": "6b1aec2ebc99bc7a155ef4a0",
+  "group": "TIKA TAKA 2014",
+  "home": "NK CROATIA 98",
+  "away": "OŠN3E BIHAĆ",
+  "name": "TIKA TAKA · TRNJE · 2014 · NK CROATIA 98 vs OŠN3E BIHAĆ",
+  "homeId": "6b1d0081e70b7d8ebeccafd3",
+  "awayId": "6b1d00b78ee920c1bd12d52e"
+ },
+ {
+  "start": "2026-12-12T16:00:00Z",
+  "eventId": "6b1aec2ebc99bc7a155ef4a0",
+  "group": "TIKA TAKA 2012",
+  "home": "NK CROATIA 98",
+  "away": "NK JEDINSTVO SVETI KRIŽ ZAČRETJE",
+  "name": "TIKA TAKA · TRNJE · 2012 · NK CROATIA 98 vs NK JEDINSTVO SVETI KRIŽ ZAČRETJE",
+  "homeId": "6b1d0081e70b7d8ebeccafd3",
+  "awayId": "6b1d00c18ee920c1bd12d571"
+ },
+ {
+  "start": "2026-12-12T17:05:00Z",
+  "eventId": "6b1aec2ebc99bc7a155ef4a0",
+  "group": "TIKA TAKA 2014",
+  "home": "NK PRIGORJE MARKUŠEVEC",
+  "away": "OŠN3E BIHAĆ",
+  "name": "TIKA TAKA · TRNJE · 2014 · NK PRIGORJE MARKUŠEVEC vs OŠN3E BIHAĆ",
+  "homeId": "6b1d0094ce7345b8cd56ed30",
+  "awayId": "6b1d00b78ee920c1bd12d52e"
+ },
+ {
+  "start": "2026-12-13T08:00:00Z",
+  "eventId": "6b1aec30bc99bc7a155ef4df",
+  "group": "TIKA TAKA 2012",
+  "home": "NK RAVNICE B",
+  "away": "NK BOTINEC",
+  "name": "TIKA TAKA · TRNJE · 2012 · NK RAVNICE B vs NK BOTINEC",
+  "homeId": "6b1d00988ee920c1bd12d399",
+  "awayId": "6b1d007e8ee920c1bd12d270"
+ },
+ {
+  "start": "2026-12-13T09:00:00Z",
+  "eventId": "6b1aec30bc99bc7a155ef4df",
+  "group": "TIKA TAKA 2013",
+  "home": "NK RAVNICE",
+  "away": "NK STUDENTSKI GRAD A",
+  "name": "TIKA TAKA · TRNJE · 2013 · NK RAVNICE vs NK STUDENTSKI GRAD A",
+  "homeId": "6b08276cffeca3a88cee2aad",
+  "awayId": "6b1d00a4394da937c165dfd1"
+ },
+ {
+  "start": "2026-12-13T10:00:00Z",
+  "eventId": "6b1aec30bc99bc7a155ef4df",
+  "group": "TIKA TAKA 2013",
+  "home": "NK INKER ZAPREŠIĆ",
+  "away": "NK DUBRAVA",
+  "name": "TIKA TAKA · TRNJE · 2013 · NK INKER ZAPREŠIĆ vs NK DUBRAVA",
+  "homeId": "6b1d00868ee920c1bd12d2b3",
+  "awayId": "69e48c250c01ddaa2e3f0547"
+ },
+ {
+  "start": "2026-12-13T11:00:00Z",
+  "eventId": "6b1aec30bc99bc7a155ef4df",
+  "group": "TIKA TAKA 2013",
+  "home": "NK INKER ZAPREŠIĆ",
+  "away": "NK TRNJE",
+  "name": "TIKA TAKA · TRNJE · 2013 · NK INKER ZAPREŠIĆ vs NK TRNJE",
+  "homeId": "6b1d00868ee920c1bd12d2b3",
+  "awayId": "69e37b237a103c99b7130fb9"
+ },
+ {
+  "start": "2026-12-13T12:00:00Z",
+  "eventId": "6b1aec30bc99bc7a155ef4f0",
+  "group": "TIKA TAKA 2010/11",
+  "home": "MLADOST BUZIN 2",
+  "away": "NK PODSUSED",
+  "name": "TIKA TAKA · TRNJE · 2010/11 · MLADOST BUZIN 2 vs NK PODSUSED",
+  "homeId": "6b1d007c8ee920c1bd12d256",
+  "awayId": "6b1d0092394da937c165def1"
+ },
+ {
+  "start": "2026-12-13T13:05:00Z",
+  "eventId": "6b1aec30bc99bc7a155ef4f0",
+  "group": "TIKA TAKA 2010/11",
+  "home": "NK VRHNIKA",
+  "away": "NK TRNJE PLAVI",
+  "name": "TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs NK TRNJE PLAVI",
+  "homeId": "6b1d00aa394da937c165e08d",
+  "awayId": "6b1d00a7ce7345b8cd56edf8"
+ },
+ {
+  "start": "2026-12-13T14:10:00Z",
+  "eventId": "6b1aec30bc99bc7a155ef4f0",
+  "group": "TIKA TAKA 2010/11",
+  "home": "NK TRNJE BIJELI",
+  "away": "BSK BRDOVEC",
+  "name": "TIKA TAKA · TRNJE · 2010/11 · NK TRNJE BIJELI vs BSK BRDOVEC",
+  "homeId": "6b1d00a6e70b7d8ebeccb172",
+  "awayId": "6b1d0079e70b7d8ebeccaf88"
+ },
+ {
+  "start": "2026-12-13T15:15:00Z",
+  "eventId": "6b1aec30bc99bc7a155ef4f0",
+  "group": "TIKA TAKA 2010/11",
+  "home": "NK VRHNIKA",
+  "away": "BAN JELAČIĆ VUKOVINA",
+  "name": "TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs BAN JELAČIĆ VUKOVINA",
+  "homeId": "6b1d00aa394da937c165e08d",
+  "awayId": "6b1d0077394da937c165ddc2"
+ },
+ {
+  "start": "2026-12-13T16:20:00Z",
+  "eventId": "6b1aec30bc99bc7a155ef4f0",
+  "group": "TIKA TAKA 2010/11",
+  "home": "NK VRHNIKA",
+  "away": "RUGVICA SAVA",
+  "name": "TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs RUGVICA SAVA",
+  "homeId": "6b1d00aa394da937c165e08d",
+  "awayId": "6b1d00b9ce7345b8cd56ef24"
+ },
+ {
+  "start": "2026-12-12T11:00:00Z",
+  "eventId": "6b1aec2e86acc10ff6bb094c",
+  "group": "TIKA TAKA 2014",
+  "home": "NK SAVICA CC",
+  "away": "NK RAVNICE 2014",
+  "name": "TIKA TAKA · RAVNICE · 2014 · NK SAVICA CC vs NK RAVNICE 2014",
+  "homeId": "6b1d00a0e70b7d8ebeccb143",
+  "awayId": "6b1d0095394da937c165df13"
+ },
+ {
+  "start": "2026-12-12T12:00:00Z",
+  "eventId": "6b1aec2e86acc10ff6bb094c",
+  "group": "TIKA TAKA 2015",
+  "home": "NK CONCORDIA VK",
+  "away": "NK RAVNICE 2015",
+  "name": "TIKA TAKA · RAVNICE · 2015 · NK CONCORDIA VK vs NK RAVNICE 2015",
+  "homeId": "6b1d00808ee920c1bd12d287",
+  "awayId": "6b1d00968ee920c1bd12d37c"
+ },
+ {
+  "start": "2026-12-12T13:00:00Z",
+  "eventId": "6b1aec2e86acc10ff6bb094c",
+  "group": "TIKA TAKA 2014",
+  "home": "NK CONCORDIA",
+  "away": "NK SAVICA CC",
+  "name": "TIKA TAKA · RAVNICE · 2014 · NK CONCORDIA vs NK SAVICA CC",
+  "homeId": "6b1d007f394da937c165de0d",
+  "awayId": "6b1d00a0e70b7d8ebeccb143"
+ },
+ {
+  "start": "2026-12-12T15:00:00Z",
+  "eventId": "6b1aec2e86acc10ff6bb094c",
+  "group": "TIKA TAKA 2013",
+  "home": "NK SAVICA CC",
+  "away": "ŽNK SIGET",
+  "name": "TIKA TAKA · RAVNICE · 2013 · NK SAVICA CC vs ŽNK SIGET",
+  "homeId": "6b1d00a0e70b7d8ebeccb143",
+  "awayId": "6b1d00bf8ee920c1bd12d562"
+ },
+ {
+  "start": "2026-12-12T16:00:00Z",
+  "eventId": "6b1aec2e86acc10ff6bb094c",
+  "group": "TIKA TAKA 2012",
+  "home": "NK RAVNICE B",
+  "away": "NK SAVICA CC",
+  "name": "TIKA TAKA · RAVNICE · 2012 · NK RAVNICE B vs NK SAVICA CC",
+  "homeId": "6b1d00988ee920c1bd12d399",
+  "awayId": "6b1d00a0e70b7d8ebeccb143"
+ },
+ {
+  "start": "2026-12-13T09:00:00Z",
+  "eventId": "6b1aec31bc99bc7a155ef501",
+  "group": "TIKA TAKA 2014",
+  "home": "NK TRNJE B",
+  "away": "BREŽICE 1919",
+  "name": "TIKA TAKA · RAVNICE · 2014 · NK TRNJE B vs BREŽICE 1919",
+  "homeId": "6b06072e5c2687b7a3b169ea",
+  "awayId": "6b1d00788ee920c1bd12d22d"
+ },
+ {
+  "start": "2026-12-13T10:00:00Z",
+  "eventId": "6b1aec31bc99bc7a155ef501",
+  "group": "TIKA TAKA 2014",
+  "home": "MLADOST ZABOK",
+  "away": "NK NOVI JELKOVEC",
+  "name": "TIKA TAKA · RAVNICE · 2014 · MLADOST ZABOK vs NK NOVI JELKOVEC",
+  "homeId": "6b1d007de70b7d8ebeccafac",
+  "awayId": "6b1d008ae70b7d8ebeccb031"
+ },
+ {
+  "start": "2026-12-13T11:00:00Z",
+  "eventId": "6b1aec31bc99bc7a155ef501",
+  "group": "TIKA TAKA 2014",
+  "home": "MLADOST ZABOK",
+  "away": "NK STUDENTSKI GRAD B",
+  "name": "TIKA TAKA · RAVNICE · 2014 · MLADOST ZABOK vs NK STUDENTSKI GRAD B",
+  "homeId": "6b1d007de70b7d8ebeccafac",
+  "awayId": "6b1d00a5394da937c165dfe7"
+ },
+ {
+  "start": "2026-12-13T12:00:00Z",
+  "eventId": "6b1aec31bc99bc7a155ef501",
+  "group": "TIKA TAKA 2015",
+  "home": "NK NOVI JELKOVEC",
+  "away": "NK SAVICA CC",
+  "name": "TIKA TAKA · RAVNICE · 2015 · NK NOVI JELKOVEC vs NK SAVICA CC",
+  "homeId": "6b1d008ae70b7d8ebeccb031",
+  "awayId": "6b1d00a0e70b7d8ebeccb143"
  }
 ]
