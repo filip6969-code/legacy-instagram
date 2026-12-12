@@ -702,6 +702,330 @@
   "oldEventId": null
  },
  {
+  "start": "2026-12-12T07:15:00Z",
+  "eventId": "6b1c1e09a7b019b68cd77b90",
+  "group": "2017 B2",
+  "home": "NK JARUN BIJELI",
+  "away": "NK RUDEŠ B",
+  "homeId": "6b06071e5c2687b7a3b168ee",
+  "awayId": "6b06072b5c2687b7a3b169ca"
+ },
+ {
+  "start": "2026-12-12T07:50:00Z",
+  "eventId": "6b1c1e09a7b019b68cd77b90",
+  "group": "2017 B1",
+  "home": "NK TRNJE A",
+  "away": "NK JARUN PLAVI",
+  "homeId": "6b06072d5c2687b7a3b169e2",
+  "awayId": "6b06071f6b3807bf16c10a4a"
+ },
+ {
+  "start": "2026-12-12T08:25:00Z",
+  "eventId": "6b1c1e09a7b019b68cd77b90",
+  "group": "2019 B1",
+  "home": "NK KRKA NM",
+  "away": "ŽNK DINAMO",
+  "homeId": "6b0607212143c4abda348859",
+  "awayId": "6b0607355c2687b7a3b16a93"
+ },
+ {
+  "start": "2026-12-12T09:00:00Z",
+  "eventId": "6b1c1e09a7b019b68cd77b90",
+  "group": "2019 B1",
+  "home": "NK KRKA NM",
+  "away": "NK POSAVJE KRŠKO",
+  "homeId": "6b0607212143c4abda348859",
+  "awayId": "6b0607290c8e9b9501ec086a"
+ },
+ {
+  "start": "2026-12-12T09:35:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2019 B1",
+  "home": "ŽNK DINAMO",
+  "away": "NK POSAVJE KRŠKO",
+  "homeId": "6b0607355c2687b7a3b16a93",
+  "awayId": "6b0607290c8e9b9501ec086a"
+ },
+ {
+  "start": "2026-12-12T10:10:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2018 B1",
+  "home": "NK KURILOVEC A",
+  "away": "NK TRNJE",
+  "homeId": "6b0607226b3807bf16c10a5d",
+  "awayId": "69e37b237a103c99b7130fb9"
+ },
+ {
+  "start": "2026-12-12T10:45:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2017 B2",
+  "home": "NK TRNJE B",
+  "away": "NK HAŠK B",
+  "homeId": "6b06072e5c2687b7a3b169ea",
+  "awayId": "6b06071e6b3807bf16c10a12"
+ },
+ {
+  "start": "2026-12-12T11:20:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2017 B2",
+  "home": "NK VELIKA MLAKA",
+  "away": "NK HAŠK B",
+  "homeId": "6b0607306b3807bf16c10b78",
+  "awayId": "6b06071e6b3807bf16c10a12"
+ },
+ {
+  "start": "2026-12-12T11:55:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2018 B3",
+  "home": "NK KURILOVEC B",
+  "away": "NK HAŠK B",
+  "homeId": "6b0607220c8e9b9501ec07dd",
+  "awayId": "6b06071e6b3807bf16c10a12"
+ },
+ {
+  "start": "2026-12-12T12:30:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2020 B",
+  "home": "NK KUSTOŠIJA B",
+  "away": "NK VELIKA MLAKA",
+  "homeId": "6b0607236b3807bf16c10a6b",
+  "awayId": "6b0607306b3807bf16c10b78"
+ },
+ {
+  "start": "2026-12-12T13:05:00Z",
+  "eventId": "6b1c444cff2a76609ff53d9f",
+  "group": "2020 B",
+  "home": "NK KUSTOŠIJA B",
+  "away": "NK DINAMO (OO)",
+  "homeId": "6b0607236b3807bf16c10a6b",
+  "awayId": "6b06071a5c2687b7a3b1684f"
+ },
+ {
+  "start": "2026-12-12T17:00:00Z",
+  "eventId": "6b1c1e0b2baf69591962fa13",
+  "group": "2019 A",
+  "home": "NK RUDEŠ A",
+  "away": "NK TREŠNJEVKA A",
+  "homeId": "6b06072a5c2687b7a3b169c4",
+  "awayId": "6b06072c6b3807bf16c10b34"
+ },
+ {
+  "start": "2026-12-12T17:35:00Z",
+  "eventId": "6b1c1e0b2baf69591962fa13",
+  "group": "2019 B2",
+  "home": "NK TREŠNJEVKA B",
+  "away": "NK VELIKA MLAKA",
+  "homeId": "6b06072d0c8e9b9501ec0889",
+  "awayId": "6b0607306b3807bf16c10b78"
+ },
+ {
+  "start": "2026-12-12T18:10:00Z",
+  "eventId": "6b1c1e0b2baf69591962fa13",
+  "group": "2017 B1",
+  "home": "NK KOBRE SAMOBOR A",
+  "away": "NK POLET (SK)",
+  "homeId": "6b0607202143c4abda348851",
+  "awayId": "6b19687ebc99bc7a154e842c"
+ },
+ {
+  "start": "2026-12-12T18:45:00Z",
+  "eventId": "6b1c1e0b2baf69591962fa13",
+  "group": "2017 B1",
+  "home": "NK DUGO SELO",
+  "away": "NK POLET (SK)",
+  "homeId": "6b06071a2143c4abda3487a0",
+  "awayId": "6b19687ebc99bc7a154e842c"
+ },
+ {
+  "start": "2026-12-12T19:20:00Z",
+  "eventId": "6b1c1e0b2baf69591962fa13",
+  "group": "2017 B1",
+  "home": "NK ODRA A",
+  "away": "NK DUGO SELO",
+  "homeId": "6b0607276b3807bf16c10ad5",
+  "awayId": "6b06071a2143c4abda3487a0"
+ },
+ {
+  "start": "2026-12-13T07:15:00Z",
+  "eventId": "6b1c1e0ba7b019b68cd77cd3",
+  "group": "2017 B1",
+  "home": "NK MLADOST (B) B",
+  "away": "NK BLATO",
+  "homeId": "6b0607252143c4abda34889c",
+  "awayId": "6b0607170c8e9b9501ec06fd"
+ },
+ {
+  "start": "2026-12-13T07:50:00Z",
+  "eventId": "6b1c1e0ba7b019b68cd77cd3",
+  "group": "2017 B2",
+  "home": "NK LUČKO B",
+  "away": "NK ZAPRUĐE",
+  "homeId": "6b0607240c8e9b9501ec07e5",
+  "awayId": "6b0607332143c4abda3489be"
+ },
+ {
+  "start": "2026-12-13T08:25:00Z",
+  "eventId": "6b1c1e0ba7b019b68cd77cd3",
+  "group": "2019 B1",
+  "home": "NK ZELENGAJ A",
+  "away": "NK BLATO",
+  "homeId": "6b0607340c8e9b9501ec0931",
+  "awayId": "6b0607170c8e9b9501ec06fd"
+ },
+ {
+  "start": "2026-12-13T09:00:00Z",
+  "eventId": "6b1c1e0ba7b019b68cd77cd3",
+  "group": "2018 B1",
+  "home": "NK KRKA NM",
+  "away": "NK ZELENGAJ A",
+  "homeId": "6b0607212143c4abda348859",
+  "awayId": "6b0607340c8e9b9501ec0931"
+ },
+ {
+  "start": "2026-12-13T09:35:00Z",
+  "eventId": "6b1c444cff2a76609ff53dba",
+  "group": "2018 B1",
+  "home": "NK KRKA NM",
+  "away": "NK ODRA A",
+  "homeId": "6b0607212143c4abda348859",
+  "awayId": "6b0607276b3807bf16c10ad5"
+ },
+ {
+  "start": "2026-12-13T10:10:00Z",
+  "eventId": "6b1c444cff2a76609ff53dba",
+  "group": "2019 A",
+  "home": "NK ZAGREB A",
+  "away": "NK JARUN",
+  "homeId": "6b0607326b3807bf16c10ba5",
+  "awayId": "6af6d2f5edb17ccfdbef51f3"
+ },
+ {
+  "start": "2026-12-13T10:45:00Z",
+  "eventId": "6b1c444cff2a76609ff53dba",
+  "group": "2018 A",
+  "home": "NK JARUN",
+  "away": "NK GORICA A",
+  "homeId": "6af6d2f5edb17ccfdbef51f3",
+  "awayId": "6b06071c5c2687b7a3b168a7"
+ },
+ {
+  "start": "2026-12-13T11:20:00Z",
+  "eventId": "6b1c444cff2a76609ff53dba",
+  "group": "2018 B2",
+  "home": "NK MATIJA GUBEC",
+  "away": "NK SAVA STRMEC",
+  "homeId": "6b0607240c8e9b9501ec07e9",
+  "awayId": "6b06072b2143c4abda34891f"
+ },
+ {
+  "start": "2026-12-13T11:55:00Z",
+  "eventId": "6b1c444cff2a76609ff53dba",
+  "group": "2019 B1",
+  "home": "NK SAVA STRMEC",
+  "away": "NK ZAGOREC B",
+  "homeId": "6b06072b2143c4abda34891f",
+  "awayId": "6b0607310c8e9b9501ec08f4"
+ },
+ {
+  "start": "2026-12-13T12:30:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2018 B2",
+  "home": "NK MATIJA GUBEC",
+  "away": "NK TRNOVČICA",
+  "homeId": "6b0607240c8e9b9501ec07e9",
+  "awayId": "6b06072f5c2687b7a3b16a04"
+ },
+ {
+  "start": "2026-12-13T13:05:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 B1",
+  "home": "NK SAMOBOR",
+  "away": "NK ZAGOREC B",
+  "homeId": "6aaf8bcecaf1e2a1c452ec8e",
+  "awayId": "6b0607310c8e9b9501ec08f4"
+ },
+ {
+  "start": "2026-12-13T13:40:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 B1",
+  "home": "NK SAMOBOR",
+  "away": "NK SAVA STRMEC",
+  "homeId": "6aaf8bcecaf1e2a1c452ec8e",
+  "awayId": "6b06072b2143c4abda34891f"
+ },
+ {
+  "start": "2026-12-13T14:15:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 B2",
+  "home": "NK HAŠK B",
+  "away": "NK TRNOVČICA",
+  "homeId": "6b06071e6b3807bf16c10a12",
+  "awayId": "6b06072f5c2687b7a3b16a04"
+ },
+ {
+  "start": "2026-12-13T14:50:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 A",
+  "home": "NK KOBRE SAMOBOR",
+  "away": "NK GORICA A",
+  "homeId": "6b0607206b3807bf16c10a51",
+  "awayId": "6b06071c5c2687b7a3b168a7"
+ },
+ {
+  "start": "2026-12-13T15:25:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 A",
+  "home": "NK ZAGOREC A",
+  "away": "NK GORICA A",
+  "homeId": "6b0607312143c4abda34898a",
+  "awayId": "6b06071c5c2687b7a3b168a7"
+ },
+ {
+  "start": "2026-12-13T16:00:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2019 A",
+  "home": "NK ZAGOREC A",
+  "away": "NK KOBRE SAMOBOR",
+  "homeId": "6b0607312143c4abda34898a",
+  "awayId": "6b0607206b3807bf16c10a51"
+ },
+ {
+  "start": "2026-12-13T16:35:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2018 A",
+  "home": "NK ZAGREB A",
+  "away": "NK MLADOST (B) A",
+  "homeId": "6b0607326b3807bf16c10ba5",
+  "awayId": "6b0607256b3807bf16c10a7b"
+ },
+ {
+  "start": "2026-12-13T17:10:00Z",
+  "eventId": "6b1c1e0c2baf69591962fa87",
+  "group": "2018 A",
+  "home": "NK ZAGREB A",
+  "away": "NK ZAGOREC VT",
+  "homeId": "6b0607326b3807bf16c10ba5",
+  "awayId": "6b0607322143c4abda34899c"
+ },
+ {
+  "start": "2026-12-13T17:45:00Z",
+  "eventId": "6b1c1e0c2baf69591962fae3",
+  "group": "2018 A",
+  "home": "NK MLADOST (B) A",
+  "away": "NK ZAGOREC VT",
+  "homeId": "6b0607256b3807bf16c10a7b",
+  "awayId": "6b0607322143c4abda34899c"
+ },
+ {
+  "start": "2026-12-13T18:20:00Z",
+  "eventId": "6b1c1e0c2baf69591962fae3",
+  "group": "2018 B2",
+  "home": "NK MLADOST (B) B",
+  "away": "NK VATROGASAC (K)",
+  "homeId": "6b0607252143c4abda34889c",
+  "awayId": "6b0607302143c4abda34894f"
+ },
+ {
   "start": "2026-12-12T11:00:00Z",
   "eventId": "6b1aec2c104b2cfe5db646b8",
   "group": "TIKA TAKA 2016",
@@ -1367,7 +1691,7 @@
  },
  {
   "start": "2026-12-12T15:00:00Z",
-  "eventId": "6b1aec2e86acc10ff6bb0964",
+  "eventId": "6b1aec2e86acc10ff6bb094c",
   "group": "TIKA TAKA 2013",
   "home": "NK SAVICA CC",
   "away": "ŽNK SIGET",
@@ -1375,7 +1699,7 @@
  },
  {
   "start": "2026-12-12T16:00:00Z",
-  "eventId": "6b1aec2e86acc10ff6bb0964",
+  "eventId": "6b1aec2e86acc10ff6bb094c",
   "group": "TIKA TAKA 2012",
   "home": "NK RAVNICE B",
   "away": "NK SAVICA CC",
@@ -1412,329 +1736,5 @@
   "home": "NK NOVI JELKOVEC",
   "away": "NK SAVICA CC",
   "name": "TIKA TAKA · RAVNICE · 2015 · NK NOVI JELKOVEC vs NK SAVICA CC"
- },
- {
-  "start": "2026-12-12T07:15:00Z",
-  "eventId": "6b1c1e09a7b019b68cd77b90",
-  "group": "2017 B2",
-  "home": "NK JARUN BIJELI",
-  "away": "NK RUDEŠ B",
-  "homeId": "6b06071e5c2687b7a3b168ee",
-  "awayId": "6b06072b5c2687b7a3b169ca"
- },
- {
-  "start": "2026-12-12T07:50:00Z",
-  "eventId": "6b1c1e09a7b019b68cd77b90",
-  "group": "2017 B1",
-  "home": "NK TRNJE A",
-  "away": "NK JARUN PLAVI",
-  "homeId": "6b06072d5c2687b7a3b169e2",
-  "awayId": "6b06071f6b3807bf16c10a4a"
- },
- {
-  "start": "2026-12-12T08:25:00Z",
-  "eventId": "6b1c1e09a7b019b68cd77b90",
-  "group": "2019 B1",
-  "home": "NK KRKA NM",
-  "away": "ŽNK DINAMO",
-  "homeId": "6b0607212143c4abda348859",
-  "awayId": "6b0607355c2687b7a3b16a93"
- },
- {
-  "start": "2026-12-12T09:00:00Z",
-  "eventId": "6b1c1e09a7b019b68cd77b90",
-  "group": "2019 B1",
-  "home": "NK KRKA NM",
-  "away": "NK POSAVJE KRŠKO",
-  "homeId": "6b0607212143c4abda348859",
-  "awayId": "6b0607290c8e9b9501ec086a"
- },
- {
-  "start": "2026-12-12T09:35:00Z",
-  "eventId": "6b1c444cff2a76609ff53d9f",
-  "group": "2019 B1",
-  "home": "ŽNK DINAMO",
-  "away": "NK POSAVJE KRŠKO",
-  "homeId": "6b0607355c2687b7a3b16a93",
-  "awayId": "6b0607290c8e9b9501ec086a"
- },
- {
-  "start": "2026-12-12T10:10:00Z",
-  "eventId": "6b1c444cff2a76609ff53d9f",
-  "group": "2018 B1",
-  "home": "NK KURILOVEC A",
-  "away": "NK TRNJE",
-  "homeId": "6b0607226b3807bf16c10a5d",
-  "awayId": "69e37b237a103c99b7130fb9"
- },
- {
-  "start": "2026-12-12T10:45:00Z",
-  "eventId": "6b1c444cff2a76609ff53d9f",
-  "group": "2017 B2",
-  "home": "NK TRNJE B",
-  "away": "NK HAŠK B",
-  "homeId": "6b06072e5c2687b7a3b169ea",
-  "awayId": "6b06071e6b3807bf16c10a12"
- },
- {
-  "start": "2026-12-12T11:20:00Z",
-  "eventId": "6b1c444cff2a76609ff53d9f",
-  "group": "2017 B2",
-  "home": "NK VELIKA MLAKA",
-  "away": "NK HAŠK B",
-  "homeId": "6b0607306b3807bf16c10b78",
-  "awayId": "6b06071e6b3807bf16c10a12"
- },
- {
-  "start": "2026-12-12T11:55:00Z",
-  "eventId": "6b1c444cff2a76609ff53d9f",
-  "group": "2018 B3",
-  "home": "NK KURILOVEC B",
-  "away": "NK HAŠK B",
-  "homeId": "6b0607220c8e9b9501ec07dd",
-  "awayId": "6b06071e6b3807bf16c10a12"
- },
- {
-  "start": "2026-12-12T12:30:00Z",
-  "eventId": "6b1c444cff2a76609ff53d9f",
-  "group": "2020 B",
-  "home": "NK KUSTOŠIJA B",
-  "away": "NK VELIKA MLAKA",
-  "homeId": "6b0607236b3807bf16c10a6b",
-  "awayId": "6b0607306b3807bf16c10b78"
- },
- {
-  "start": "2026-12-12T13:05:00Z",
-  "eventId": "6b1c444cff2a76609ff53d9f",
-  "group": "2020 B",
-  "home": "NK KUSTOŠIJA B",
-  "away": "NK DINAMO (OO)",
-  "homeId": "6b0607236b3807bf16c10a6b",
-  "awayId": "6b06071a5c2687b7a3b1684f"
- },
- {
-  "start": "2026-12-12T17:00:00Z",
-  "eventId": "6b1c1e0b2baf69591962fa13",
-  "group": "2019 A",
-  "home": "NK RUDEŠ A",
-  "away": "NK TREŠNJEVKA A",
-  "homeId": "6b06072a5c2687b7a3b169c4",
-  "awayId": "6b06072c6b3807bf16c10b34"
- },
- {
-  "start": "2026-12-12T17:35:00Z",
-  "eventId": "6b1c1e0b2baf69591962fa13",
-  "group": "2019 B2",
-  "home": "NK TREŠNJEVKA B",
-  "away": "NK VELIKA MLAKA",
-  "homeId": "6b06072d0c8e9b9501ec0889",
-  "awayId": "6b0607306b3807bf16c10b78"
- },
- {
-  "start": "2026-12-12T18:10:00Z",
-  "eventId": "6b1c1e0b2baf69591962fa13",
-  "group": "2017 B1",
-  "home": "NK KOBRE SAMOBOR A",
-  "away": "NK POLET (SK)",
-  "homeId": "6b0607202143c4abda348851",
-  "awayId": "6b19687ebc99bc7a154e842c"
- },
- {
-  "start": "2026-12-12T18:45:00Z",
-  "eventId": "6b1c1e0b2baf69591962fa13",
-  "group": "2017 B1",
-  "home": "NK DUGO SELO",
-  "away": "NK POLET (SK)",
-  "homeId": "6b06071a2143c4abda3487a0",
-  "awayId": "6b19687ebc99bc7a154e842c"
- },
- {
-  "start": "2026-12-12T19:20:00Z",
-  "eventId": "6b1c1e0b2baf69591962fa13",
-  "group": "2017 B1",
-  "home": "NK ODRA A",
-  "away": "NK DUGO SELO",
-  "homeId": "6b0607276b3807bf16c10ad5",
-  "awayId": "6b06071a2143c4abda3487a0"
- },
- {
-  "start": "2026-12-13T07:15:00Z",
-  "eventId": "6b1c1e0ba7b019b68cd77cd3",
-  "group": "2017 B1",
-  "home": "NK MLADOST (B) B",
-  "away": "NK BLATO",
-  "homeId": "6b0607252143c4abda34889c",
-  "awayId": "6b0607170c8e9b9501ec06fd"
- },
- {
-  "start": "2026-12-13T07:50:00Z",
-  "eventId": "6b1c1e0ba7b019b68cd77cd3",
-  "group": "2017 B2",
-  "home": "NK LUČKO B",
-  "away": "NK ZAPRUĐE",
-  "homeId": "6b0607240c8e9b9501ec07e5",
-  "awayId": "6b0607332143c4abda3489be"
- },
- {
-  "start": "2026-12-13T08:25:00Z",
-  "eventId": "6b1c1e0ba7b019b68cd77cd3",
-  "group": "2019 B1",
-  "home": "NK ZELENGAJ A",
-  "away": "NK BLATO",
-  "homeId": "6b0607340c8e9b9501ec0931",
-  "awayId": "6b0607170c8e9b9501ec06fd"
- },
- {
-  "start": "2026-12-13T09:00:00Z",
-  "eventId": "6b1c1e0ba7b019b68cd77cd3",
-  "group": "2018 B1",
-  "home": "NK KRKA NM",
-  "away": "NK ZELENGAJ A",
-  "homeId": "6b0607212143c4abda348859",
-  "awayId": "6b0607340c8e9b9501ec0931"
- },
- {
-  "start": "2026-12-13T09:35:00Z",
-  "eventId": "6b1c444cff2a76609ff53dba",
-  "group": "2018 B1",
-  "home": "NK KRKA NM",
-  "away": "NK ODRA A",
-  "homeId": "6b0607212143c4abda348859",
-  "awayId": "6b0607276b3807bf16c10ad5"
- },
- {
-  "start": "2026-12-13T10:10:00Z",
-  "eventId": "6b1c444cff2a76609ff53dba",
-  "group": "2019 A",
-  "home": "NK ZAGREB A",
-  "away": "NK JARUN",
-  "homeId": "6b0607326b3807bf16c10ba5",
-  "awayId": "6af6d2f5edb17ccfdbef51f3"
- },
- {
-  "start": "2026-12-13T10:45:00Z",
-  "eventId": "6b1c444cff2a76609ff53dba",
-  "group": "2018 A",
-  "home": "NK JARUN",
-  "away": "NK GORICA A",
-  "homeId": "6af6d2f5edb17ccfdbef51f3",
-  "awayId": "6b06071c5c2687b7a3b168a7"
- },
- {
-  "start": "2026-12-13T11:20:00Z",
-  "eventId": "6b1c444cff2a76609ff53dba",
-  "group": "2018 B2",
-  "home": "NK MATIJA GUBEC",
-  "away": "NK SAVA STRMEC",
-  "homeId": "6b0607240c8e9b9501ec07e9",
-  "awayId": "6b06072b2143c4abda34891f"
- },
- {
-  "start": "2026-12-13T11:55:00Z",
-  "eventId": "6b1c444cff2a76609ff53dba",
-  "group": "2019 B1",
-  "home": "NK SAVA STRMEC",
-  "away": "NK ZAGOREC B",
-  "homeId": "6b06072b2143c4abda34891f",
-  "awayId": "6b0607310c8e9b9501ec08f4"
- },
- {
-  "start": "2026-12-13T12:30:00Z",
-  "eventId": "6b1c1e0c2baf69591962fa87",
-  "group": "2018 B2",
-  "home": "NK MATIJA GUBEC",
-  "away": "NK TRNOVČICA",
-  "homeId": "6b0607240c8e9b9501ec07e9",
-  "awayId": "6b06072f5c2687b7a3b16a04"
- },
- {
-  "start": "2026-12-13T13:05:00Z",
-  "eventId": "6b1c1e0c2baf69591962fa87",
-  "group": "2019 B1",
-  "home": "NK SAMOBOR",
-  "away": "NK ZAGOREC B",
-  "homeId": "6aaf8bcecaf1e2a1c452ec8e",
-  "awayId": "6b0607310c8e9b9501ec08f4"
- },
- {
-  "start": "2026-12-13T13:40:00Z",
-  "eventId": "6b1c1e0c2baf69591962fa87",
-  "group": "2019 B1",
-  "home": "NK SAMOBOR",
-  "away": "NK SAVA STRMEC",
-  "homeId": "6aaf8bcecaf1e2a1c452ec8e",
-  "awayId": "6b06072b2143c4abda34891f"
- },
- {
-  "start": "2026-12-13T14:15:00Z",
-  "eventId": "6b1c1e0c2baf69591962fa87",
-  "group": "2019 B2",
-  "home": "NK HAŠK B",
-  "away": "NK TRNOVČICA",
-  "homeId": "6b06071e6b3807bf16c10a12",
-  "awayId": "6b06072f5c2687b7a3b16a04"
- },
- {
-  "start": "2026-12-13T14:50:00Z",
-  "eventId": "6b1c1e0c2baf69591962fa87",
-  "group": "2019 A",
-  "home": "NK KOBRE SAMOBOR",
-  "away": "NK GORICA A",
-  "homeId": "6b0607206b3807bf16c10a51",
-  "awayId": "6b06071c5c2687b7a3b168a7"
- },
- {
-  "start": "2026-12-13T15:25:00Z",
-  "eventId": "6b1c1e0c2baf69591962fa87",
-  "group": "2019 A",
-  "home": "NK ZAGOREC A",
-  "away": "NK GORICA A",
-  "homeId": "6b0607312143c4abda34898a",
-  "awayId": "6b06071c5c2687b7a3b168a7"
- },
- {
-  "start": "2026-12-13T16:00:00Z",
-  "eventId": "6b1c1e0c2baf69591962fa87",
-  "group": "2019 A",
-  "home": "NK ZAGOREC A",
-  "away": "NK KOBRE SAMOBOR",
-  "homeId": "6b0607312143c4abda34898a",
-  "awayId": "6b0607206b3807bf16c10a51"
- },
- {
-  "start": "2026-12-13T16:35:00Z",
-  "eventId": "6b1c1e0c2baf69591962fa87",
-  "group": "2018 A",
-  "home": "NK ZAGREB A",
-  "away": "NK MLADOST (B) A",
-  "homeId": "6b0607326b3807bf16c10ba5",
-  "awayId": "6b0607256b3807bf16c10a7b"
- },
- {
-  "start": "2026-12-13T17:10:00Z",
-  "eventId": "6b1c1e0c2baf69591962fa87",
-  "group": "2018 A",
-  "home": "NK ZAGREB A",
-  "away": "NK ZAGOREC VT",
-  "homeId": "6b0607326b3807bf16c10ba5",
-  "awayId": "6b0607322143c4abda34899c"
- },
- {
-  "start": "2026-12-13T17:45:00Z",
-  "eventId": "6b1c1e0c2baf69591962fae3",
-  "group": "2018 A",
-  "home": "NK MLADOST (B) A",
-  "away": "NK ZAGOREC VT",
-  "homeId": "6b0607256b3807bf16c10a7b",
-  "awayId": "6b0607322143c4abda34899c"
- },
- {
-  "start": "2026-12-13T18:20:00Z",
-  "eventId": "6b1c1e0c2baf69591962fae3",
-  "group": "2018 B2",
-  "home": "NK MLADOST (B) B",
-  "away": "NK VATROGASAC (K)",
-  "homeId": "6b0607252143c4abda34889c",
-  "awayId": "6b0607302143c4abda34894f"
  }
 ]
