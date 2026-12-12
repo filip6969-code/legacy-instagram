@@ -1,14 +1,18 @@
 # thumbs (apply)
 
-Pregledano 5535 evenata, statusi: {'live': 6, 'vod': 4852, 'upcoming': 17, 'moving-to-vod': 326, 'deleted': 334}.
+Pregledano 5536 evenata, statusi: {'vod': 4855, 'upcoming': 16, 'moving-to-vod': 325, 'deleted': 334, 'live': 6}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 873. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 1, čeka provjeru 0, bannera 44
 
-## Postavljeno (0)
+## Postavljeno (2)
+- 6b1d51288ee920c1bd161905 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ODRA 2014 vs NK MOST VK 2014 | grb1=inicijali grb2=inicijali | logo kategorije=da
+- banner (tuđi thumbnail): 6b1d317ae70b7d8ebeceac9c | vod | 2026-12-12 | NK TRNJE | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK TRNJE vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
-- isTest: 782
+- isTest: 784
   - 6b1c61b68ee920c1bd0a6611 | 2026-12-11 | HŠK POSUŠJE vs Msjuniori
+  - 6b1c444cff2a76609ff53dba | 2026-12-13 | 2018 B1 · NK KRKA NM vs NK ODRA A
+  - 6b1c1e0c2baf69591962fae3 | 2026-12-13 | 2018 A · NK MLADOST (B) A vs NK ZAGOREC VT
   - 6b1b149086acc10ff6bcbb67 | 2026-12-10 | HŠK POSUŠJE vs Inter  3
   - 6b1aec2e86acc10ff6bb0964 | 2026-12-12 | TIKA TAKA · RAVNICE · SUB 12.12. · 2012, 2013
   - 6b19c36fb12416443041cf27 | 2026-12-09 | HŠK POSUŠJE vs Kova
@@ -16,8 +20,6 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b172300bdabc3252d743062 | 2026-12-07 | HŠK POSUŠJE vs MsJuniori
   - 6b12f1c9a06da8c80d8d66e5 | 2026-12-02 | NK GOŠK-DUBROVNIK vs NK ABECEDA
   - 6b0e9c845c2687b7a3f05684 | 2026-11-29 | NK TRNJE vs NK SESVETE
-  - 6b0e89fb3340fadac4deb973 | 2026-11-29 | NK TRNJE vs NK SESVETE
-  - 6b0d4d5d4241d7591e4bcda3 | 2026-11-30 | NK Rudeš
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
@@ -51,9 +53,8 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 7
-  - 6b1c444cff2a76609ff53dba | 2026-12-13 | 2018 B1 · NK KRKA NM vs NK ODRA A
-  - 6b1c1e0c2baf69591962fae3 | 2026-12-13 | 2018 A · NK MLADOST (B) A vs NK ZAGOREC VT
+- Dobermann (svoj stil): 6
+  - 6b1c444cff2a76609ff53d9f | 2026-12-12 | 2020 B · NK KUSTOŠIJA B vs NK DINAMO (OO)
   - 6b1c1e0c2baf69591962fa87 | 2026-12-13 | 2018 B2 · NK MATIJA GUBEC vs NK TRNOVČICA
   - 6b1c1e0ba7b019b68cd77cd3 | 2026-12-13 | 2017 B1 · NK MLADOST (B) B vs NK BLATO
   - 6b1c1e0b2baf69591962fa13 | 2026-12-12 | 2019 A · NK RUDEŠ A vs NK TREŠNJEVKA A
@@ -61,3 +62,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
