@@ -1,11 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5545 evenata, statusi: {'vod': 4873, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 882. Limit: 50.
+Pregledano 5546 evenata, statusi: {'vod': 4874, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 883. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
 ## Postavljeno (1)
-- 6b1da84962490f1efccf977d | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK UTRINA 2019 vs OLIMP A 2019 | grb1=inicijali grb2=inicijali | logo kategorije=da
+- 6b1dac01a6de405c7df55d38 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK BOTINEC 2019 vs OLIMP A 2019 | grb1=inicijali grb2=inicijali | logo kategorije=da
 
 ## Preskočeno
 - isTest: 785
