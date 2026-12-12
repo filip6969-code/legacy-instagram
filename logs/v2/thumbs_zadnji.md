@@ -1,6 +1,6 @@
 # thumbs (apply)
 
-Pregledano 5531 evenata, statusi: {'vod': 4845, 'live': 4, 'upcoming': 25, 'deleted': 334, 'moving-to-vod': 323}.
+Pregledano 5532 evenata, statusi: {'live': 5, 'vod': 4845, 'upcoming': 25, 'deleted': 334, 'moving-to-vod': 323}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 870. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
