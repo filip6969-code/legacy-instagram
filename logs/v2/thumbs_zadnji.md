@@ -1,10 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5532 evenata, statusi: {'live': 5, 'vod': 4845, 'upcoming': 25, 'deleted': 334, 'moving-to-vod': 323}.
+Pregledano 5533 evenata, statusi: {'upcoming': 26, 'live': 5, 'vod': 4845, 'deleted': 334, 'moving-to-vod': 323}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 870. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
 
-## Postavljeno (0)
+## Postavljeno (1)
+- 6b1d0b4ed7891302a76c4bc6 | upcoming | 2026-12-12 | HNK ZADAR | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | HNK ZADAR vs NK JUNAK SINJ | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 782
@@ -61,3 +62,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
