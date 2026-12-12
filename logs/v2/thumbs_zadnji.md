@@ -1,13 +1,14 @@
 # thumbs (apply)
 
-Pregledano 5575 evenata, statusi: {'vod': 4903, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 910. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
+Pregledano 5580 evenata, statusi: {'vod': 4907, 'upcoming': 14, 'moving-to-vod': 325, 'deleted': 334}.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 913. Limit: 50.
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 1, čeka provjeru 0, bannera 44
 
-## Postavljeno (3)
-- 6b1dcd489acade32ddbebe07 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠKOLA NOGOMETA MM vs NK NOVI JEDIKOVEC ŽUTI | grb1=da grb2=inicijali | logo kategorije=da
-- 6b1dca809acade32ddbea468 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD 2017 VK vs NK SEGESTA | grb1=da grb2=da | logo kategorije=da
-- 6b1dc99868e5d1fd1f801d7f | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SAVA JAKUŠEVEC 2016 vs NK NOVI JELKOVEC BIJELI 2016 | grb1=da grb2=inicijali | logo kategorije=da
+## Postavljeno (4)
+- 6b1dd5808ee920c1bd1cc217 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD A | grb1=da grb2=da | logo kategorije=da
+- 6b1dd3058ee920c1bd1caee2 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD B | grb1=da grb2=da | logo kategorije=da
+- 6b1dcfe088ba426533cace9b | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK RUGVICA vs NK STUDENTSKI GRAD B | grb1=da grb2=da | logo kategorije=da
+- 6b1dcfd868e5d1fd1f805538 | vod | 2026-12-12 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠKOLA NOGOMETA MM vs NK NOVI JEDIKOVEC BIJELI | grb1=da grb2=inicijali | logo kategorije=da
 
 ## Preskočeno
 - isTest: 785
@@ -32,7 +33,8 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6acb1ac20e3722fc2b81d397 | 2026-09-18 | FC RUKH LVIV vs NK ISTRA 1961
   - 6acb1a420e3722fc2b81d0f5 | 2026-09-18 | NK TROGLAV 1918 vs NK MAKSIMIR
   - 6acb19c60e3722fc2b81cd71 | 2026-09-18 | NK ĆIRO ACADEMY BIJELI  vs NK STUDENTSKI GRAD
-- banner ostaje jer fali grb (inicijali ne idu preko bannera): 43
+- banner ostaje jer fali grb (inicijali ne idu preko bannera): 44
+  - banner (tuđi thumbnail): 6b1dd14f9acade32ddbee817 | upcoming | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OLIMP  ·  NK SAVA JAKUŠEVEC | TIKI TAKA vs TREŠNJEVKA T1 | grb1=inicijali grb2=inicijali | logo kategorije=da
   - banner (ista slika na 5 utakmica (3 različitih parova)): 6b076db05c2687b7a3bc564b | vod | 2026-11-21 | GOŠK DUBROVNIK | GOŠK MLAĐI PIONIRI 1 | NK GOŠK-DUBROVNIK vs PLOČE | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 5 utakmica (3 različitih parova)): 6b07263f5c2687b7a3babd2b | vod | 2026-11-21 | GOŠK DUBROVNIK | GOŠK STARIJI PIONIRI 1 | NK GOŠK-DUBROVNIK vs PLOČE | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 5 utakmica (3 različitih parova)): 6b0599bf32eb601d3735d776 | vod | 2026-11-22 | GOŠK DUBROVNIK | GOŠK KADETI 1 | NK GOŠK-DUBROVNIK vs NK JADRAN LP | grb1=da grb2=inicijali | logo kategorije=da
@@ -42,7 +44,6 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a08b5eb5937fdd06dbc2c60 | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs ZRINJSKI | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a0894a4f5f459a83c3f515f | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs HSK ZRINJSKI | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a084b12f5f459a83c3dab02 | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs FK VELEZ NEVESINJE | grb1=da grb2=inicijali | logo kategorije=da
-  - banner (ista slika na 11 utakmica (8 različitih parova)): 6a00c259a6e8c1862821d4b2 | vod | 2026-05-10 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs FK RUDAR PRIJEDOR | grb1=da grb2=inicijali | logo kategorije=da
 - nisu prepoznate dvije prave ekipe: 15
   - 6aafd8713303db541fbff211 | 2026-09-20 | Pitch 2 vs Teren 2 [PITCH 2 / TEREN 2]
   - 6aafce84008bf65605f456fc | 2026-09-20 | Pitch 1 vs Teren 1 [PITCH 1 / TEREN 1]
@@ -64,4 +65,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (3 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (4 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
