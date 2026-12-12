@@ -1,10 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5542 evenata, statusi: {'vod': 4868, 'live': 2, 'upcoming': 13, 'moving-to-vod': 325, 'deleted': 334}.
+Pregledano 5542 evenata, statusi: {'vod': 4869, 'upcoming': 13, 'moving-to-vod': 325, 'live': 1, 'deleted': 334}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 879. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 0, čeka provjeru 0, bannera 43
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 1, čeka provjeru 0, bannera 44
 
-## Postavljeno (0)
+## Postavljeno (1)
+- banner (tuđi thumbnail): 6b1d668ce70b7d8ebed11cd6 | vod | 2026-12-12 | GOŠK DUBROVNIK | GOŠK KADETI 1  ·  GOŠK JUNIORI 1 | NK GOŠK-DUBROVNIK vs NK KAMEN PODBABLJE | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 785
@@ -59,3 +60,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 43, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
