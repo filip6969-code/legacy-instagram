@@ -1,13 +1,13 @@
 # thumbs (apply)
 
-Pregledano 5630 evenata, statusi: {'vod': 4961, 'live': 7, 'upcoming': 2, 'moving-to-vod': 326, 'deleted': 334}.
+Pregledano 5630 evenata, statusi: {'vod': 4963, 'live': 5, 'upcoming': 2, 'moving-to-vod': 326, 'deleted': 334}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 949. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
 ## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 816
+- isTest: 819
   - 6b1dd5808ee920c1bd1cc217 | 2026-12-12 | NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD A
   - 6b1dd3058ee920c1bd1caee2 | 2026-12-12 | NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD B
   - 6b1dcfe088ba426533cace9b | 2026-12-12 | NK RUGVICA vs NK STUDENTSKI GRAD B
@@ -51,11 +51,8 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 5
-  - 6b1c444cff2a76609ff53d9f | 2026-12-12 | 2020 B · NK KUSTOŠIJA B vs NK DINAMO (OO)
-  - 6b1c1e0ba7b019b68cd77cd3 | 2026-12-13 | 2018 B2 · NK MATIJA GUBEC vs NK TRNOVČICA
-  - 6b1c1e0b2baf69591962fa13 | 2026-12-12 | 2017 B1 · NK ODRA A vs NK DUGO SELO
-  - 6b1c1e09a7b019b68cd77b90 | 2026-12-12 | 2019 B1 · NK KRKA NM vs NK POSAVJE KRŠKO
+- Dobermann (svoj stil): 2
+  - 6b1c1e0ba7b019b68cd77cd3 | 2026-12-13 | DOBERMANN · NED 13.12. · cijeli prijenos 08:06-14:05
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
