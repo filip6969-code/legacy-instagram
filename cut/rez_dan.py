@@ -157,9 +157,13 @@ def main():
             god = t['group'].replace('TIKA TAKA', '').strip()
             subs = []
             for n in (t['home'], t['away']):
-                sid = tt_sub_po_imenu.get(norm(mapa.get(norm(n), '')))
+                cilj = norm(mapa.get(norm(n), ''))
+                sid = tt_sub_po_imenu.get(cilj)
+                if not sid and cilj:
+                    sl_ = [v for k, v in tt_sub_po_imenu.items() if k.startswith(cilj + ' ') or cilj.startswith(k + ' ')]
+                    sid = sl_[0] if len(sl_) == 1 else None
                 if not sid:
-                    p.setdefault('greske', []).append(f'nema klupske potkategorije za {n} ({mapa.get(norm(n))})')
+                    p.setdefault('greske', []).append(f'nema klupske potkategorije za {n} ({mapa.get(norm(n))}); TT potkategorije sa slicnim imenom: ' + ', '.join(k for k in tt_sub_po_imenu if cilj.split(' ')[-1] in k))
                 elif sid not in subs:
                     subs.append(sid)
             p['categories'] = [{'main': TT_MAIN, 'sub': subs}]
