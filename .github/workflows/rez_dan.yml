@@ -1,0 +1,29 @@
+name: rez cijelog dana (rez_dan)
+# cijeli dan u JEDNOM jobu (cut/rez_dan.py), jedno odobrenje okoline pixellot-admin.
+on:
+  workflow_dispatch:
+    inputs:
+      nalog: {required: true, description: 'dan, npr. 2026-12-12'}
+permissions: {contents: read}
+concurrency: {group: 'rez-dan-${{ github.event.inputs.nalog }}'}
+jobs:
+  rez:
+    environment: pixellot-admin   # jedno odobrenje za sve
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) && pip install -q requests pillow numpy
+      - env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          DAN_IN: ${{ github.event.inputs.nalog }}
+          LEGACY_OUT: /tmp/out
+        run: |
+          [[ "$DAN_IN" =~ ^2026-[0-9]{2}-[0-9]{2}$ ]] || { echo "nalog je datum GGGG-MM-DD"; exit 1; }
+          python cut/rez_dan.py --dan "$DAN_IN" --mode apply --paralelno 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: out, path: /tmp/out, if-no-files-found: ignore}
