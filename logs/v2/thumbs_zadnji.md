@@ -1,11 +1,12 @@
 # thumbs (apply)
 
-Pregledano 5631 evenata, statusi: {'vod': 4964, 'live': 5, 'upcoming': 2, 'moving-to-vod': 326, 'deleted': 334}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 949. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
+Pregledano 5632 evenata, statusi: {'vod': 4967, 'upcoming': 2, 'moving-to-vod': 326, 'live': 3, 'deleted': 334}.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 950. Limit: 50.
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 46, novih provjera slike 1, čeka provjeru 0, bannera 46
 
-## Postavljeno (1)
-- 6b1ebb167954560128d83a19 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK KUSTOŠIJA OŠ VK 2014 vs NK SAVA ZAGREB 2014 | grb1=inicijali grb2=inicijali | logo kategorije=da
+## Postavljeno (2)
+- 6b1ec3f77954560128d909e8 | vod | 2026-12-12 | NK ADRIATIC | MLAĐI PIONIRI 1  ·  STARIJI PIONIRI 1 | NK GOŠK vs NK ADRIATIC | grb1=inicijali grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b1e8b167954560128d64e7e | vod | 2026-12-13 | NK RUDEŠ | JUNIORI 1  ·  KADETI 1 | ISTRA 1961 vs NK RUDEŠ | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 819
@@ -58,4 +59,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
