@@ -1,11 +1,12 @@
 # thumbs (apply)
 
-Pregledano 5628 evenata, statusi: {'initializing': 1, 'upcoming': 4, 'moving-to-vod': 327, 'vod': 4954, 'live': 8, 'deleted': 334}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 945. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 1, čeka provjeru 0, bannera 45
+Pregledano 5629 evenata, statusi: {'vod': 4957, 'live': 8, 'initializing': 1, 'upcoming': 3, 'moving-to-vod': 326, 'deleted': 334}.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 946. Limit: 50.
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 46, novih provjera slike 1, čeka provjeru 0, bannera 46
 
-## Postavljeno (1)
-- banner (tuđi thumbnail): 6b1e874e8ee920c1bd234fd8 | upcoming | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OLIMP  ·  NK SAVA JAKUŠEVEC | OLIMP 16 vs NK SAVA JAKUŠEVAC 2017. | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (2)
+- 6b1e8ef5efa6da6b304d9718 | vod | 2026-12-12 | 2. NL KADETI I JUNIORI |  | HNK ZADAR vs JUNAK 2.POL. | grb1=da grb2=inicijali | logo kategorije=da
+- banner (tuđi thumbnail): 6b1dd14f9acade32ddbee817 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OLIMP B  ·  NK PODSUSED | NK ILOVAC vs NK JARUN | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 816
@@ -30,17 +31,17 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6acb1ac20e3722fc2b81d397 | 2026-09-18 | FC RUKH LVIV vs NK ISTRA 1961
   - 6acb1a420e3722fc2b81d0f5 | 2026-09-18 | NK TROGLAV 1918 vs NK MAKSIMIR
   - 6acb19c60e3722fc2b81cd71 | 2026-09-18 | NK ĆIRO ACADEMY BIJELI  vs NK STUDENTSKI GRAD
-- banner ostaje jer fali grb (inicijali ne idu preko bannera): 44
-  - banner (ista slika na 6 utakmica (4 različitih parova)): 6b1e546755cfd35945caa5d8 | vod | 2026-12-13 | GOŠK DUBROVNIK | GOŠK KADETI 1  ·  GOŠK JUNIORI 1 | NK GOŠK-DUBROVNIK vs DALMATINAC | grb1=da grb2=inicijali | logo kategorije=da
-  - banner (ista slika na 6 utakmica (4 različitih parova)): 6b076db05c2687b7a3bc564b | vod | 2026-11-21 | GOŠK DUBROVNIK | GOŠK MLAĐI PIONIRI 1 | NK GOŠK-DUBROVNIK vs PLOČE | grb1=da grb2=inicijali | logo kategorije=da
-  - banner (ista slika na 6 utakmica (4 različitih parova)): 6b07263f5c2687b7a3babd2b | vod | 2026-11-21 | GOŠK DUBROVNIK | GOŠK STARIJI PIONIRI 1 | NK GOŠK-DUBROVNIK vs PLOČE | grb1=da grb2=inicijali | logo kategorije=da
-  - banner (ista slika na 6 utakmica (4 različitih parova)): 6b0599bf32eb601d3735d776 | vod | 2026-11-22 | GOŠK DUBROVNIK | GOŠK KADETI 1 | NK GOŠK-DUBROVNIK vs NK JADRAN LP | grb1=da grb2=inicijali | logo kategorije=da
-  - banner (ista slika na 6 utakmica (4 različitih parova)): 6b0594186c42e594d25875b6 | vod | 2026-11-22 | GOŠK DUBROVNIK | GOŠK JUNIORI 1 | NK GOŠK-DUBROVNIK vs NK JADRAN LP | grb1=da grb2=inicijali | logo kategorije=da
+- banner ostaje jer fali grb (inicijali ne idu preko bannera): 45
+  - banner (ista slika na 7 utakmica (5 različitih parova)): 6b1e602355cfd35945cb20ec | vod | 2026-12-13 | GOŠK DUBROVNIK | GOŠK KADETI 1  ·  GOŠK JUNIORI 1 | NK GOŠK-DUBROVNIK vs HNK DALMATINAC CRNO | grb1=da grb2=inicijali | logo kategorije=da
+  - banner (ista slika na 7 utakmica (5 različitih parova)): 6b1e546755cfd35945caa5d8 | vod | 2026-12-13 | GOŠK DUBROVNIK | GOŠK KADETI 1  ·  GOŠK JUNIORI 1 | NK GOŠK-DUBROVNIK vs DALMATINAC | grb1=da grb2=inicijali | logo kategorije=da
+  - banner (ista slika na 7 utakmica (5 različitih parova)): 6b076db05c2687b7a3bc564b | vod | 2026-11-21 | GOŠK DUBROVNIK | GOŠK MLAĐI PIONIRI 1 | NK GOŠK-DUBROVNIK vs PLOČE | grb1=da grb2=inicijali | logo kategorije=da
+  - banner (ista slika na 7 utakmica (5 različitih parova)): 6b07263f5c2687b7a3babd2b | vod | 2026-11-21 | GOŠK DUBROVNIK | GOŠK STARIJI PIONIRI 1 | NK GOŠK-DUBROVNIK vs PLOČE | grb1=da grb2=inicijali | logo kategorije=da
+  - banner (ista slika na 7 utakmica (5 različitih parova)): 6b0599bf32eb601d3735d776 | vod | 2026-11-22 | GOŠK DUBROVNIK | GOŠK KADETI 1 | NK GOŠK-DUBROVNIK vs NK JADRAN LP | grb1=da grb2=inicijali | logo kategorije=da
+  - banner (ista slika na 7 utakmica (5 različitih parova)): 6b0594186c42e594d25875b6 | vod | 2026-11-22 | GOŠK DUBROVNIK | GOŠK JUNIORI 1 | NK GOŠK-DUBROVNIK vs NK JADRAN LP | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a0df1749753d9eb951327c7 | vod | 2026-05-20 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs BORAC | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a0dd80fecf9bea994bcd6c0 | vod | 2026-05-20 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs BORAC | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a08b5eb5937fdd06dbc2c60 | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs ZRINJSKI | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a0894a4f5f459a83c3f515f | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs HSK ZRINJSKI | grb1=da grb2=inicijali | logo kategorije=da
-  - banner (ista slika na 11 utakmica (8 različitih parova)): 6a084b12f5f459a83c3dab02 | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs FK VELEZ NEVESINJE | grb1=da grb2=inicijali | logo kategorije=da
 - nisu prepoznate dvije prave ekipe: 15
   - 6aafd8713303db541fbff211 | 2026-09-20 | Pitch 2 vs Teren 2 [PITCH 2 / TEREN 2]
   - 6aafce84008bf65605f456fc | 2026-09-20 | Pitch 1 vs Teren 1 [PITCH 1 / TEREN 1]
@@ -61,4 +62,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
