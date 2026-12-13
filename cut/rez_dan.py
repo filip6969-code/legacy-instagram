@@ -100,8 +100,10 @@ def main():
             evs.append(a)
     byid = {a['id']: a for a in evs}
     cats = {c['id']: atributi(c) for c in px.sve('/categories')}
-    s, d = px.api('GET', f'/subscriptions/{TT_PAKET}')
-    tt_subs = (atributi(d.get('data') or {}).get('access') or {}).get('sub') or []
+    # klupske potkategorije = vidljive potkategorije glavne TT kategorije (paket od 13.12. ima access.main, ne popis)
+    tt_subs = [cid for cid, c in cats.items() if TT_MAIN in (c.get('relations') or {}) and not c.get('isHidden')
+               and 'CIJELI' not in (c.get('name') or '').upper()]
+    print('TT klupskih potkategorija:', len(tt_subs), flush=True)
     tt_sub_po_imenu = {norm(cats[x]['name']): x for x in tt_subs if x in cats}
     mapa = json.load(open(os.path.join(ROOT, 'cut', 'tikataka_ekipe_mapa.json'), encoding='utf-8'))
     mapa = {norm(k): v for k, v in mapa.items()}
