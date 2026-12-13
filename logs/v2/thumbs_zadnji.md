@@ -1,13 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5646 evenata, statusi: {'vod': 4984, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 963. Limit: 50.
+Pregledano 5647 evenata, statusi: {'vod': 4985, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 966. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (3)
-- 6b1ef5c155cfd35945d21deb | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SEGESTA vs NK CROATIA 98 | grb1=da grb2=da | logo kategorije=da
-- 6b1ef56318cdaf9a961cc900 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK NUR vs NK STUDENTSKI GRAD | grb1=da grb2=da | logo kategorije=da
-- 6b1eef7b55cfd35945d1d77c | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK CONCORDIA vs BREŽICE 1919 | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (1)
+- 6b1ef90a55cfd35945d23f13 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK CONCORDIA vs OŠTRC | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 803
@@ -64,4 +62,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (3 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
