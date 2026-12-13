@@ -129,8 +129,16 @@ def main():
     for t in tekme:
         ev = byid.get(t.get('eventId')) or {}
         t['sys'] = (ev.get('system') or {}).get('id')
+        t['cam'] = ((ev.get('system') or {}).get('name') or '')[-2:]
         t['tt'] = 'TIKA' in t['group']
         t['od'] = t_(t['start'])
+    # kamere koje se taj dan ne diraju (cut/izuzmi.json {"GGGG-MM-DD": ["63", ...]}): ni rez ni uploadi
+    izf = os.path.join(ROOT, 'cut', 'izuzmi.json')
+    izuzmi = set((json.load(open(izf, encoding='utf-8')) if os.path.exists(izf) else {}).get(D, []))
+    if izuzmi:
+        van = [t for t in tekme if t['cam'] in izuzmi]
+        print('IZUZETE KAMERE', sorted(izuzmi), '-> preskačem', len(van), 'tekmi:', ', '.join(f"{t['start'][11:16]}Z {t['home']} vs {t['away']}" for t in van), flush=True)
+        tekme = [t for t in tekme if t['cam'] not in izuzmi]
     for t in tekme:
         isti = sorted(x['od'] for x in tekme if x['sys'] == t['sys'] and x['od'] > t['od'])
         if not t['tt']:
