@@ -177,6 +177,76 @@ GROUPS = {'2017 B1': '6b0604922143c4abda346c63', '2017 B2': '6b0604936b3807bf16c
           '2020 A': '6b06049d5c2687b7a3b14ee6', '2020 B': '6b06049e6b3807bf16c0ee83'}
 
 
+# Nakon kraja livea (Filip 13.12.): dugi live postaje "cijeli prijenos" i ide SAMO u kategoriju cijelih prijenosa,
+# s ekipama "<liga> vs CIJELI PRIJENOS". U klubove/skupine idu samo izrezane tekme (rez_dan).
+DOB_CLUB, TT_CLUB = '6b012effa0008c882924d9cd', '6b1aebf7b1241644304e4e5a'
+TEAM_CIJELI = '6b0dab1c5c2687b7a3e7c996'
+CIJELI = {
+    DOB_CLUB: {'prefix': 'DOBERMANN', 'main': MAIN_CAT, 'sub': '6b0da97ef6d34768b62f8419', 'team1': '6b0dab19f6d34768b62f9911'},
+    TT_CLUB: {'prefix': 'TIKA TAKA', 'main': '6b1aeb1fb1241644304e4696', 'sub': '6b1ee84e18cdaf9a961c2220', 'team1': '6b1ee85b3135fea17fac4d4a'},
+}
+DANI = ['PON', 'UTO', 'SRI', 'ČET', 'PET', 'SUB', 'NED']
+
+
+def _t(x):
+    return dt.datetime.fromisoformat(x.replace('Z', '+00:00')).astimezone(TZ)
+
+
+def cijeli_naziv(a, c):
+    """'TIKA TAKA · TRNJE · NED 13.12. · cijeli prijenos 08:50-12:54' (lokacija iz naslova, ako je ima)."""
+    s, e = _t(a['startDateTime']), _t(a['endDateTime'])
+    dio = (a.get('name') or '').split(' · ')
+    lok = dio[1] if c['prefix'] == 'TIKA TAKA' and len(dio) > 2 and dio[0] == 'TIKA TAKA' else None
+    pre = ' · '.join(x for x in (c['prefix'], lok) if x)
+    return f"{pre} · {DANI[s.weekday()]} {s.day}.{s.month}. · cijeli prijenos {s:%H:%M}-{e:%H:%M}"
+
+
+def je_cijeli(a, c):
+    return any(c['sub'] in (k.get('sub') or []) for k in (a.get('categories') or []))
+
+
+def zavrsi_live(eid, a):
+    """Event je završio (nije više upcoming/initializing/live): naslov, kategorija i ekipe cijelog prijenosa.
+    Vraća True kad je gotovo ili nema što raditi, False ako treba probati opet."""
+    c = CIJELI.get(a.get('clubId'))
+    if not c or je_cijeli(a, c):
+        return True
+    body = {'name': cijeli_naziv(a, c), 'categories': [{'main': c['main'], 'sub': [c['sub']]}],
+            'gameInfo': {'team1Id': c['team1'], 'team2Id': TEAM_CIJELI}}
+    zapisi_staro(eid, a, {'name': body['name']})
+    s, d = api('PATCH', f'/events/{eid}', body)
+    time.sleep(1)
+    b, s2 = event_state(eid)
+    ok = s < 300 and b is not None and je_cijeli(b, c) and b.get('name') == body['name']
+    log(f"CIJELI PRIJENOS {s} {'OK' if ok else 'NIJE SJELO'} {eid}: {body['name']}" + ('' if s < 300 else f' {json.dumps(d)[:200]}'))
+    return ok
+
+
+def zavrseni(cfg, now, gotovo):
+    """Eventi iz robot.json kojima je planirani kraj prošao u zadnjih 12 h, a još nisu sređeni kao cijeli prijenos.
+    Vraća koliko ih još čeka (live koji se produžio čeka dok ne završi)."""
+    ceka = 0
+    for e in cfg.get('events', []):
+        eid = e.get('id')
+        if not eid or eid in gotovo:
+            continue
+        kraj = dt.datetime.fromisoformat(e['end'].replace('Z', '+00:00'))
+        if not (now - dt.timedelta(hours=12) <= kraj <= now):
+            continue
+        a, s = event_state(eid)
+        if a is None:
+            ceka += 1
+            continue
+        if a.get('status') in ('upcoming', 'initializing', 'live'):
+            ceka += 1  # još traje (produžen ili kasni), probamo idući krug
+            continue
+        if a.get('status') == 'deleted' or zavrsi_live(eid, a):
+            gotovo.add(eid)
+        else:
+            ceka += 1
+    return ceka
+
+
 def title(m):
     return m.get('name') or f"{m['group']} · {m['home']} vs {m['away']}"
 
@@ -262,7 +332,8 @@ def run():
     start = time.time()
     M = schedule()
     login(force=True)
-    applied, fails, said = {}, {}, {}
+    applied, fails, said, gotovo = {}, {}, {}, set()
+    ceka = 0
     while True:
         now = dt.datetime.now(dt.timezone.utc)
         try:
@@ -298,9 +369,13 @@ def run():
                         fails.pop(eid, None)
         except Exception as x:  # jedan loš krug ne smije ugasiti robota usred prijenosa
             log('GREŠKA u krugu:', type(x).__name__, x)
-        # kraj: nakon zadnjeg dana i zadnje utakmice
+        try:
+            ceka = zavrseni(cfg, now, gotovo)
+        except Exception as x:
+            log('GREŠKA kod cijelih prijenosa:', type(x).__name__, x)
+        # kraj: nakon zadnjeg dana i zadnje utakmice, i kad su današnji eventi sređeni kao cijeli prijenosi (najviše 3 h čekanja)
         last = M[-1]['t'] + dt.timedelta(minutes=60)
-        if now > last:
+        if now > last and (not ceka or now > last + dt.timedelta(hours=3)):
             log('raspored gotov, kraj')
             return
         if time.time() - start > MAX_RUN:
