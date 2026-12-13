@@ -1,11 +1,10 @@
 # thumbs (apply)
 
 Pregledano 5633 evenata, statusi: {'vod': 4969, 'upcoming': 2, 'moving-to-vod': 326, 'live': 2, 'deleted': 334}.
-Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 952. Limit: 50.
+Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 953. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (1)
-- 6b1ec9537954560128d95543 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK KURILOVEC 2014 vs NK RAVNICE VERTUŠ 2014 | grb1=inicijali grb2=inicijali | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 819
@@ -57,5 +56,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
-
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
