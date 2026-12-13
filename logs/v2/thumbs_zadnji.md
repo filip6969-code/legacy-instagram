@@ -1,10 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5626 evenata, statusi: {'live': 8, 'vod': 4953, 'upcoming': 5, 'moving-to-vod': 326, 'deleted': 334}.
+Pregledano 5628 evenata, statusi: {'initializing': 1, 'upcoming': 4, 'moving-to-vod': 327, 'vod': 4954, 'live': 8, 'deleted': 334}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 945. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 0, čeka provjeru 0, bannera 44
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 1, čeka provjeru 0, bannera 45
 
-## Postavljeno (0)
+## Postavljeno (1)
+- banner (tuđi thumbnail): 6b1e874e8ee920c1bd234fd8 | upcoming | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OLIMP  ·  NK SAVA JAKUŠEVEC | OLIMP 16 vs NK SAVA JAKUŠEVAC 2017. | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 816
@@ -59,3 +60,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
