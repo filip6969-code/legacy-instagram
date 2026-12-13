@@ -18,7 +18,7 @@ jobs:
           LEGACY_OUT: /tmp/out
         run: |
           pip install -q requests pillow numpy
-          python cut/rez_dan.py --dan 2026-12-12 --mode dry
+          python robot/provjera_rez.py
           python -c "
           import base64,io,os
           from PIL import Image

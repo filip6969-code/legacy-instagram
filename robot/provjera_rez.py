@@ -1,0 +1,11 @@
+import json, sys, os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from legacy_auto.pixellot import Pixellot, atributi
+px = Pixellot('dry')
+for eid in "6b1de9019acade32ddbfcbd9,6b1de9119acade32ddbfcc17,6b1de9138ee920c1bd1d7bdc,6b1de95a55cfd35945c6da69,6b1de9899acade32ddbfce20,6b1de99868e5d1fd1f815b21,6b1de9df8ee920c1bd1d7fdc,6b1dea079acade32ddbfd204,6b1dea179acade32ddbfd3f6,6b1dea5d9acade32ddbfd489,6b1dea7a8ee920c1bd1d8342,6b1dea8f55cfd35945c6e50a,6b1dead48ee920c1bd1d85ed,6b1deaf155cfd35945c6ea21,6b1deb0c68e5d1fd1f8168ee,6b1deb318ee920c1bd1d87be,6b1deb6c55cfd35945c6ed9d,6b1deba655cfd35945c6f072,6b1debca68e5d1fd1f817700,6b1dec0a55cfd35945c6f874,6b1dec2355cfd35945c6f964,6b1dec6355cfd35945c6fb32,6b1decba456b345ffb62e566,6b1decd78ee920c1bd1d9bb1,6b1decd768e5d1fd1f8185ae,6b1ded7055cfd35945c701b4,6b1ded828ee920c1bd1d9f02,6b1ded968ee920c1bd1da021,6b1dee16456b345ffb62eed2,6b1dee3668e5d1fd1f81900b,6b1dee3d8ee920c1bd1da542,6b1deecb68e5d1fd1f819cba,6b1deee755cfd35945c713cd,6b1deef6456b345ffb62fdbd,6b1def66456b345ffb62ffa4,6b1defaa68e5d1fd1f81a3e3,6b1defc0456b345ffb630182,6b1df009456b345ffb63026b,6b1df07c68e5d1fd1f81a779,6b1df09668e5d1fd1f81a7eb,6b1df0a28ee920c1bd1db747,6b1df136456b345ffb630cd4,6b1df1558ee920c1bd1dbac4,6b1d83678ee920c1bd18dfd6,6b1dac01a6de405c7df55d38,6b1d983af7e0fd40e12a9efd,6b1d7ca462490f1efccd2b95,6b1dbcd2a6de405c7df60803,6b1d5790bc91ab24165f8b0e,6b1dc1e688ba426533ca4206,6b1d51288ee920c1bd161905,6b1dc60768e5d1fd1f7ff15f,6b1dc4d868e5d1fd1f7feac1,6b1dc2bf68e5d1fd1f7fd717,6b1dc7b49acade32ddbe8b8d,6b1dbf1588ba426533ca1def,6b1dc99868e5d1fd1f801d7f,6b1dca809acade32ddbea468,6b1db75262490f1efcd03316,6b1dcd489acade32ddbebe07,6b1db53d62490f1efcd01b25,6b1dbb0b62490f1efcd059ec".split(','):
+    a, s = px.event(eid)
+    if not a: print('P', eid, 'GET', s); continue
+    g = a.get('gameInfo') or {}
+    print('P', eid, a.get('status'), a.get('isTest'), a.get('commerceType'), a.get('vodCommerceType'), a['startDateTime'][11:16], a['endDateTime'][11:16],
+          '|', a.get('name'), '|', json.dumps(a.get('categories')), '|', g.get('team1Id'), g.get('team2Id'), bool(g.get('team1Logo')), bool(g.get('team2Logo')),
+          '|', '/thumbnails/' in ((a.get('thumbnails') or {}).get('hd') or ''), '|', 'hd' in (a.get('urls') or {}))
