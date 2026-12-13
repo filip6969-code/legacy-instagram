@@ -1,15 +1,13 @@
 # thumbs (apply)
 
-Pregledano 5643 evenata, statusi: {'vod': 4981, 'initializing': 2, 'moving-to-vod': 326, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 958. Limit: 50.
+Pregledano 5646 evenata, statusi: {'vod': 4984, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 963. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (5)
-- 6b1eebc355cfd35945d1adb9 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK KURILOVEC vs NK STUDENTSKI GRAD A | grb1=da grb2=da | logo kategorije=da
-- 6b1eeb0c55cfd35945d1a2bd | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK NOVI JELKOVEC 2015 vs NK SAVICA CC 2015 | grb1=inicijali grb2=inicijali | logo kategorije=da
-- 6b1eeab6efa6da6b30520cd4 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK MLADOST ZABOK 2014 vs NK SUDENTSKI GRAD B 2014 | grb1=inicijali grb2=inicijali | logo kategorije=da
-- 6b1eea9118cdaf9a961c3bba | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK NOVI JELKOVEC 2015 vs NK SAVICA CC 2015 | grb1=inicijali grb2=inicijali | logo kategorije=da
-- 6b1eea653135fea17fac643b | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK NOVI JELKOVEC 2015 vs NK SAVICA CC 2015 | grb1=inicijali grb2=inicijali | logo kategorije=da
+## Postavljeno (3)
+- 6b1ef5c155cfd35945d21deb | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SEGESTA vs NK CROATIA 98 | grb1=da grb2=da | logo kategorije=da
+- 6b1ef56318cdaf9a961cc900 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK NUR vs NK STUDENTSKI GRAD | grb1=da grb2=da | logo kategorije=da
+- 6b1eef7b55cfd35945d1d77c | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK CONCORDIA vs BREŽICE 1919 | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 803
@@ -66,4 +64,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (5 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (3 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
