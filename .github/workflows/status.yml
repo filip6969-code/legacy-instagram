@@ -19,7 +19,7 @@ jobs:
         run: |
           pip install -q requests pillow numpy
           sudo apt-get -qq install -y ffmpeg >/dev/null 2>&1 || true
-          python cut/rez_dan.py --dan 2026-12-13 --mode dry
+          python robot/skini_logo.py https://d36t7dxy4sauub.cloudfront.net/teams/6aaf8bcecaf1e2a1c452ec8e/logo.25d070fec9f83943f0ae9068034dd57be3126048e3b0b284-480x-1.png https://d36t7dxy4sauub.cloudfront.net/teams/6af6d2f5edb17ccfdbef51f3/logo.3bb556e902dc11ae97b72273107cb85c30d03d700b298b43-480x-1.png https://d36t7dxy4sauub.cloudfront.net/teams/6b0607310c8e9b9501ec08f4/logo.48c19f271dc44469f2cb6262c6a5844405c02239cc090c87-480x-1.png https://d36t7dxy4sauub.cloudfront.net/teams/6b0607302143c4abda34894f/logo.ce67514fcca044a0c62da857945d3af2731c7c79f018da23-480x-1.png
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: out, path: /tmp/out, if-no-files-found: ignore}
