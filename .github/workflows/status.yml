@@ -14,7 +14,11 @@ jobs:
       - env:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
-          IDS_IN: ${{ github.event.inputs.ids }}
+          LEGACY_SAMO_DRY: '1'
+          LEGACY_OUT: /tmp/out
         run: |
-          [[ "$IDS_IN" =~ ^[0-9a-f,]*$ ]] || { echo "ids su hex id-evi odvojeni zarezom"; exit 1; }
-          (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) && pip install -q numpy requests pillow && cd robot && python status.py "$IDS_IN"
+          pip install -q requests pillow numpy
+          python cut/rez_dan.py --dan 2026-12-12 --mode dry
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: out, path: /tmp/out, if-no-files-found: ignore}
