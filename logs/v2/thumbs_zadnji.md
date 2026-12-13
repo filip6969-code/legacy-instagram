@@ -1,10 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5629 evenata, statusi: {'vod': 4959, 'live': 8, 'upcoming': 2, 'moving-to-vod': 326, 'deleted': 334}.
+Pregledano 5630 evenata, statusi: {'vod': 4961, 'live': 7, 'upcoming': 2, 'moving-to-vod': 326, 'deleted': 334}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 948. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (0)
+## Postavljeno (1)
+- 6b1ea4957954560128d74944 | vod | 2026-12-12 | 2. NL KADETI I JUNIORI |  | HNK ZADAR vs NK JUNAK SINJ MP | grb1=da grb2=inicijali | logo kategorije=da
 
 ## Preskočeno
 - isTest: 816
@@ -59,3 +60,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
