@@ -1,11 +1,10 @@
 # thumbs (apply)
 
 Pregledano 5647 evenata, statusi: {'vod': 4985, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 966. Limit: 50.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 967. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (1)
-- 6b1ef90a55cfd35945d23f13 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK CONCORDIA vs OŠTRC | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 803
@@ -61,5 +60,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
-
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
