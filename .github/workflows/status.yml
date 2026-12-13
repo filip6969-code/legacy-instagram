@@ -18,7 +18,8 @@ jobs:
           LEGACY_OUT: /tmp/out
         run: |
           pip install -q requests pillow numpy
-          python robot/tt_thumbs_novi.py 6b1d00b5e70b7d8ebeccb27a,6b1d00b4394da937c165e0fe,6b1d00b3ce7345b8cd56eeeb,6b1d00b2394da937c165e0e6,6b1d00b1e70b7d8ebeccb24e,6b1d00afce7345b8cd56eebf,6b1d0091e70b7d8ebeccb07e,6b1d00be394da937c165e148,6b1d00b78ee920c1bd12d52e,6b1d008a394da937c165de8c
+          sudo apt-get -qq install -y ffmpeg >/dev/null 2>&1 || true
+          python cut/rez_dan.py --dan 2026-12-13 --mode dry
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: out, path: /tmp/out, if-no-files-found: ignore}
