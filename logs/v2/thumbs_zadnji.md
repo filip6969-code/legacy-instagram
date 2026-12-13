@@ -1,23 +1,23 @@
 # thumbs (apply)
 
-Pregledano 5580 evenata, statusi: {'vod': 4907, 'upcoming': 14, 'moving-to-vod': 325, 'deleted': 334}.
+Pregledano 5595 evenata, statusi: {'vod': 4922, 'upcoming': 14, 'moving-to-vod': 325, 'deleted': 334}.
 Kategorija: 346. U dnevniku robota postavljenih thumbnaila: 917. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 44, novih provjera slike 0, čeka provjeru 0, bannera 44
 
 ## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 785
-  - 6b1d788362490f1efccce5c7 | 2026-12-12 | HŠK POSUŠJE vs Žnk inter
-  - 6b1c61b68ee920c1bd0a6611 | 2026-12-11 | HŠK POSUŠJE vs Msjuniori
-  - 6b1c444cff2a76609ff53dba | 2026-12-13 | 2018 B1 · NK KRKA NM vs NK ODRA A
-  - 6b1c1e0c2baf69591962fae3 | 2026-12-13 | 2018 A · NK MLADOST (B) A vs NK ZAGOREC VT
-  - 6b1b149086acc10ff6bcbb67 | 2026-12-10 | HŠK POSUŠJE vs Inter  3
-  - 6b1aec2e86acc10ff6bb0964 | 2026-12-12 | TIKA TAKA · RAVNICE · SUB 12.12. · 2012, 2013
-  - 6b19c36fb12416443041cf27 | 2026-12-09 | HŠK POSUŠJE vs Kova
-  - 6b19a90c86acc10ff6ad61f4 | 2026-12-08 | HŠK POSUŠJE vs Žnk Inter
-  - 6b172300bdabc3252d743062 | 2026-12-07 | HŠK POSUŠJE vs MsJuniori
-  - 6b12f1c9a06da8c80d8d66e5 | 2026-12-02 | NK GOŠK-DUBROVNIK vs NK ABECEDA
+- isTest: 805
+  - 6b1dd5808ee920c1bd1cc217 | 2026-12-12 | NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD A
+  - 6b1dd3058ee920c1bd1caee2 | 2026-12-12 | NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD B
+  - 6b1dcfe088ba426533cace9b | 2026-12-12 | NK RUGVICA vs NK STUDENTSKI GRAD B
+  - 6b1dcfd868e5d1fd1f805538 | 2026-12-12 | ŠKOLA NOGOMETA MM vs NK NOVI JEDIKOVEC BIJELI
+  - 6b1dc1b688ba426533ca3f8c | 2026-12-12 | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC
+  - 6b1dc0a188ba426533ca2e23 | 2026-12-12 | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC
+  - 6b1dc03a88ba426533ca29d4 | 2026-12-12 | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC
+  - 6b1dbfc888ba426533ca2727 | 2026-12-12 | ŠKOLA NOGOMETA MM vs NK NOVI JEDIKOVEC BIJELI
+  - 6b1dbfab62490f1efcd07d25 | 2026-12-12 | NK SEGESTA vs NK ZAGREB CITY 2018
+  - 6b1dbf7f62490f1efcd07c9d | 2026-12-12 | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
