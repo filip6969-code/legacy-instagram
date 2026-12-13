@@ -147,6 +147,7 @@ def main():
 
     # ---------- plan ----------
     plan, uzeti_uploadi = [], set()
+    postoji = {a['name']: a['id'] for a in evs if a.get('streamType') == 'vod' and not a.get('isTest')}
     for t in sorted(tekme, key=lambda x: (x['tt'], x['od'])):
         if samo and t['kljuc'] not in samo:
             continue
@@ -193,6 +194,9 @@ def main():
             if not gid:
                 p.setdefault('greske', []).append(f"nepoznata skupina {t['group']}")
             p['categories'] = [{'main': DOB_MAIN, 'sub': [DOB_SEZONA] + ([gid] if gid else [])}]
+        if p['name'] in postoji:
+            p.update(tip='vec_postoji', id=postoji[p['name']])
+            plan.append(p); continue
         # rez iz clouda: dugi live na istoj kameri s najviše pokrivanja
         naj, pok = None, 0
         for g in duge.values():
@@ -223,7 +227,7 @@ def main():
     os.makedirs(os.path.join(OUT, 'thumbs'), exist_ok=True)
     tt_main = cats.get(TT_MAIN, {})
     for p in plan:
-        if p['tip'] == 'preskoci':
+        if p['tip'] in ('preskoci', 'vec_postoji'):
             continue
         out = os.path.join(OUT, 'thumbs', p['kljuc'] + '.jpg')
         if p['liga'] == 'DOB':
