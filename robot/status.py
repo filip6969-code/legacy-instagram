@@ -19,16 +19,18 @@ for name, cu, seq, uu, ust in PAIRS:
     t_real = d.datetime.fromisoformat(ust) + d.timedelta(seconds=up_at)
     c0 = T0 + d.timedelta(seconds=seq * 6)       # pocetak clouda bez pomaka
     base = (t_real - c0).total_seconds()         # offset u cloudu ako je pomak 0
-    U = frames(uu, up_at, 8)
-    lo = int(base) - 120
-    C = frames(cu, max(0, lo), 600)               # pokriva pomak -120 .. +480 s
+    U = frames(uu, up_at, 90)
+    lo = max(0, int(base) - 700)
+    C = frames(cu, lo, 1400)
+    mu = lambda X: np.abs(np.diff(X, axis=0)).mean(axis=(1, 2))
+    mU, mC = mu(U), mu(C)
+    mU = (mU - mU.mean()) / (mU.std() + 1e-6)
     print(name, 'U', U.shape, 'C', C.shape, 'base', base, flush=True)
-    best = []
-    for k in range(0, C.shape[0] - U.shape[0]):
-        e = float(np.mean((C[k:k + U.shape[0]] - U) ** 2))
-        best.append((e, k))
-    best.sort()
-    for e, k in best[:5]:
-        pomak = (max(0, lo) + k) - base
-        print('  MSE', round(e, 1), 'cloud offset', max(0, lo) + k, '=> cloud kasni za', pomak, 's (seq*6 +', -pomak, ')')
-    print('  median MSE', round(float(np.median([b[0] for b in best])), 1))
+    sc = []
+    for k in range(0, len(mC) - len(mU)):
+        w = mC[k:k + len(mU)]; w = (w - w.mean()) / (w.std() + 1e-6)
+        sc.append((float(np.mean(w * mU)), k))
+    sc.sort(reverse=True)
+    for c, k in sc[:5]:
+        print('  KOR', round(c, 3), 'cloud offset', lo + k, '=> cloud_start = seq*6 +', base - (lo + k), 's')
+    print('  median', round(float(np.median([x[0] for x in sc])), 3))
