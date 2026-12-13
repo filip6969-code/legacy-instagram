@@ -19,6 +19,14 @@ jobs:
         run: |
           pip install -q requests pillow numpy
           python cut/rez_dan.py --dan 2026-12-12 --mode dry
+          python -c "
+          import base64,io,os
+          from PIL import Image
+          for f in ['/tmp/out/pregled.jpg','/tmp/out/thumbs/t1100-NKSTUD-SKOLAN.jpg','/tmp/out/thumbs/t1330-NKJEDI-NKKURI.jpg','/tmp/out/thumbs/t1500-NKCROA-OSN3EB.jpg']:
+              if not os.path.exists(f): print('NEMA',f); continue
+              im=Image.open(f); im.thumbnail((1400,1400)); b=io.BytesIO(); im.convert('RGB').save(b,'JPEG',quality=70)
+              print('B64', os.path.basename(f), base64.b64encode(b.getvalue()).decode())
+          "
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: out, path: /tmp/out, if-no-files-found: ignore}
