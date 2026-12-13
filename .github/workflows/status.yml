@@ -17,16 +17,9 @@ jobs:
           LEGACY_SAMO_DRY: '1'
           LEGACY_OUT: /tmp/out
         run: |
-          pip install -q requests pillow numpy
-          python robot/provjera_rez.py
-          python -c "
-          import base64,io,os
-          from PIL import Image
-          for f in ['/tmp/out/pregled.jpg','/tmp/out/thumbs/t1100-NKSTUD-SKOLAN.jpg','/tmp/out/thumbs/t1330-NKJEDI-NKKURI.jpg','/tmp/out/thumbs/t1500-NKCROA-OSN3EB.jpg']:
-              if not os.path.exists(f): print('NEMA',f); continue
-              im=Image.open(f); im.thumbnail((1400,1400)); b=io.BytesIO(); im.convert('RGB').save(b,'JPEG',quality=70)
-              print('B64', os.path.basename(f), base64.b64encode(b.getvalue()).decode())
-          "
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow
+          python robot/kadrovi.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: out, path: /tmp/out, if-no-files-found: ignore}
