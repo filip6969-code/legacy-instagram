@@ -1,15 +1,10 @@
 # thumbs (apply)
 
 Pregledano 5699 evenata, statusi: {'vod': 5037, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 994. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 50, novih provjera slike 5, čeka provjeru 0, bannera 50
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 999. Limit: 50.
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (5)
-- banner (tuđi thumbnail): 6b1fc6030d51b19106b32fac | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK BAN JELAČIĆ VUKOVINA | NK VRHNIKA vs BAN JELAČIĆ VUKOVINA | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fc4c40d51b19106b32250 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK RUGVICA SAVA | NK VRHNIKA vs RUGVICA SAVA | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fc36a0d51b19106b31b0e | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OLIMP | OLIMP 16 VK vs NK SAVICA CC PETROVIĆ | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fc33ed565b39faa7883de | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TRNJE BIJELI vs BSK BRDOVEC | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fc33eae944d801e462959 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OLIMP  ·  NK SAVA JAKUŠEVEC A | OLIMP 16 VK vs NK SAVA JAKUŠEVAC A | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 809
@@ -65,5 +60,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 50, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
-
-Pregled (5 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
