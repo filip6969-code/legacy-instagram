@@ -9,7 +9,7 @@ from .. import postavke
 GHOST = {'2. NL KADETI I JUNIORI': '2. NL|KADETI I JUNIORI', 'MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ': 'MEMORIJAL|ĆIRO BLAŽEVIĆ'}
 GOLD, GOLD_L, GOLD_D = (211, 172, 54), (245, 214, 120), (150, 112, 30)
 W, H = 1920, 1080
-GRB = 440                       # veličina grba ekipe; logo kategorije nikad nije veći
+GRB = 400                       # veličina grba ekipe; logo kategorije nikad nije veći
 ZONA = [0, 840, 640, 1080]      # Pixellot preko kartice lijepi datum; zadano ako ga nema u postavkama
 TZ = zoneinfo.ZoneInfo('Europe/Zagreb')
 DANI = ['PONEDJELJAK', 'UTORAK', 'SRIJEDA', 'ČETVRTAK', 'PETAK', 'SUBOTA', 'NEDJELJA']
@@ -226,9 +226,9 @@ def background(cat_text, c1, c2, logo=None, logo_xy=None):
     return img
 
 
-def name_font(name, maxw=640):
-    size = 72
-    while anton(size).getlength(name) > maxw and size > 40:
+def name_font(name, maxw=780):
+    size = 104
+    while anton(size).getlength(name) > maxw and size > 56:
         size -= 3
     return anton(size)
 
@@ -265,7 +265,7 @@ def slozi(ev, cfg=None):
     L2 = safe_logo(ev.get('logo2')) or initials_crest(t2)
     c1, c2 = dominant(L1), dominant(L2)
     g = {}
-    cy = 520
+    cy = 515
     # logo kategorije: mala značka lijevo uz naziv kategorije na vrhu (polozaj "naslov", zadano)
     # ili stari način, proziran na sredini iza VS (polozaj "sredina")
     lk = c.get('logo_kategorije') or {}
@@ -278,8 +278,8 @@ def slozi(ev, cfg=None):
         alfa = float(lk.get('prozirnost', 0.22 if sredina else 1.0))
         if alfa < 1:
             K.putalpha(K.getchannel('A').point(lambda a: int(a * alfa)))
-    fn = font('BarlowCondensed-SemiBold', 48)
-    tw, gap = spaced_w(main, fn, 10), 24
+    fn = font('BarlowCondensed-Bold', 64)
+    tw, gap = spaced_w(main, fn, 8), 24
     tcx = W // 2
     if K and sredina:
         kxy = (W // 2 - K.size[0] // 2, cy - K.size[1] // 2)
@@ -294,13 +294,13 @@ def slozi(ev, cfg=None):
         img.alpha_composite(K, kxy)
     d = ImageDraw.Draw(img)
     # vrh: puno ime kategorije + generacija
-    spaced(d, tcx, 62, main, fn, (235, 235, 235), 10)
+    spaced(d, tcx, 50, main, fn, (245, 245, 245), 8)
     if label:
-        f = font('BarlowCondensed-Bold', 46)
-        tw = spaced_w(label, f, 5)
-        g['oznaka'] = (round(W / 2 - tw / 2 - 40), 136, round(W / 2 + tw / 2 + 40), 204)
-        d.rounded_rectangle(g['oznaka'], 34, fill=GOLD)
-        spaced(d, W // 2, 141, label, f, (10, 18, 40), 5)
+        f = font('BarlowCondensed-Bold', 72)
+        tw = spaced_w(label, f, 4)
+        g['oznaka'] = (round(W / 2 - tw / 2 - 44), 140, round(W / 2 + tw / 2 + 44), 238)
+        d.rounded_rectangle(g['oznaka'], 49, fill=GOLD)
+        spaced(d, W // 2, 144, label, f, (10, 18, 40), 4)
     # grbovi
     for k, L, cx, col in (('grb1', L1, 470, c1), ('grb2', L2, W - 470, c2)):
         C = fit(L, GRB, GRB)
@@ -312,15 +312,15 @@ def slozi(ev, cfg=None):
     d = ImageDraw.Draw(img)
     # imena: ime domaćina mora ostati iznad zone datuma, pa se oba dižu koliko treba
     f1, f2 = name_font(t1), name_font(t2)
-    y = cy + GRB // 2 + 75
+    y = cy + GRB // 2 + 80
     y -= max(0, d.textbbox((470, y), t1, font=f1, anchor='mm')[3] + 4 - (zona[1] - 3))
     g['ime1'] = name_text(d, 470, y, t1, f1)
     g['ime2'] = name_text(d, W - 470, y, t2, f2)
     # dno: datum centriran, a kad bi ušao u zonu, pomakne se udesno od nje
     s = ev['start'].astimezone(TZ)
     txt = f"{DANI[s.weekday()]}  ·  {s.day}.{s.month}.{s.year}."
-    f = font('BarlowCondensed-Bold', 50)
-    g['datum'] = spaced(d, max(W // 2, zona[2] + 20 + spaced_w(txt, f, 8) / 2), H - 96, txt, f, (220, 196, 130), 8)
+    f = font('BarlowCondensed-Bold', 70)
+    g['datum'] = spaced(d, max(W // 2, zona[2] + 20 + spaced_w(txt, f, 8) / 2), H - 112, txt, f, (235, 210, 140), 6)
     LS = fit(load_logo(os.path.join(ASSETS, 'legacy.png')), 110, 110)
     img.alpha_composite(LS, (W - LS.size[0] - 54, H - LS.size[1] - 46))
     return img.convert('RGB'), g
