@@ -1,323 +1,617 @@
 [
  {
+  "id": "6b1fc6030d51b19106b32fac",
+  "name": "TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs BAN JELAČIĆ VUKOVINA",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fc6030d51b19106b32fac/thumbnails/06d7df5f6bc572912f45ac51d375024a546ae84b8c66ab76.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fc4c40d51b19106b32250",
+  "name": "TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs RUGVICA SAVA",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fc4c40d51b19106b32250/thumbnails/e62a4af327f25574df30cd42dc403b42e7e332f48645eeda.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fc36a0d51b19106b31b0e",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2017 · OLIMP 16 VK vs NK SAVICA CC PETROVIĆ",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fc36a0d51b19106b31b0e/thumbnails/3af994bb4425f82a4ba6c0d367fede964373173712658709.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fc33ed565b39faa7883de",
+  "name": "TIKA TAKA · TRNJE · 2010/11 · NK TRNJE BIJELI vs BSK BRDOVEC",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fc33ed565b39faa7883de/thumbnails/c562682ad32bb5f310e2d91f821ac4abf6ee7febefde7f8b.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fc33eae944d801e462959",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2017 · OLIMP 16 VK vs NK SAVA JAKUŠEVAC A",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fc33eae944d801e462959/thumbnails/0339416d522bcc548152864200b2bc787d0517e7a429e44a.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fc20801b24870ee5765b9",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2020 · NK NOVI JELKOVEC ŽUTI vs NK NOVI JELKOVEC BIJELI",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fc20801b24870ee5765b9/thumbnails/d28fd288772726820cbdac5114f94c05cdf262e8ed0900c7.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fc14a01b24870ee575cb9",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2020 · ŠKOLA NOGOMETA MM VK vs NK NOVI JELKOVEC BIJELI",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fc14a01b24870ee575cb9/thumbnails/0a7d8ffa7c345b307847ae2a107cc42699fd99c838e1a34d.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fc0680d51b19106b2fc86",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · OLIMP 16 vs NK SAVICA CC ŠLIBAR",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fc0680d51b19106b2fc86/thumbnails/5e054aa4c6189ebd475215364f644cafba60f09ae6a9db96.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fc06701b24870ee574dcb",
+  "name": "TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs NK TRNJE PLAVI",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fc06701b24870ee574dcb/thumbnails/692eb7542ac9b8f8b1f2c68f2294df820f9d6066734ac2f9.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fbfb7d565b39faa785908",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2020 · ŠKOLA NOGOMETA MM VK vs NK NOVI JELKOVEC ŽUTI",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fbfb7d565b39faa785908/thumbnails/c38bb704124f18a63c3e703895030d3a7647d0dc3118972b.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fbe6101b24870ee573333",
+  "name": "TIKA TAKA · DUBRAVA · 2013 · NK POLET BUŠEVEC VK vs NK STUDENTSKI GRAD B",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fbe6101b24870ee573333/thumbnails/39cc66cd541743dccbf05d7d192171bd8c91e0250d9b26a0.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fbe1c0d51b19106b2cfa5",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · OLIMP 16 vs NK SAVA JAKUŠEVAC 2017.",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fbe1c0d51b19106b2cfa5/thumbnails/e3552d70d288b035313a32c55def622c1eaaff802a39cdc8.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fbd79d565b39faa7822f7",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2018 · NK DUBRAVA vs NK NOVI JELKOVEC BIJELI",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fbd79d565b39faa7822f7/thumbnails/6daf1a7c0ea22eb356b87de5f7c5115bad9052ee980b29fb.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fbc73d565b39faa7814dd",
+  "name": "TIKA TAKA · TRNJE · 2010/11 · MLADOST BUZIN 2 vs NK PODSUSED",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fbc73d565b39faa7814dd/thumbnails/17686db8a9126d8a77b4c028b9918cc8c66e64d314665f2e.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fbc0301b24870ee57052c",
+  "name": "TIKA TAKA · RAVNICE · 2015 · NK NOVI JELKOVEC vs NK SAVICA CC",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fbc0301b24870ee57052c/thumbnails/4941250b9149eac13617c12ac2ebe6ef91986b3fcef9915f.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fbb690d51b19106b2a484",
+  "name": "TIKA TAKA · DUBRAVA · 2015 · NK DUBRAVA VK vs NK POLET BUŠEVEC VK",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fbb690d51b19106b2a484/thumbnails/d96ee8a61e94feb9c355e54081beff616f585b9b333de075.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb9b1d565b39faa77f482",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK ILOVAC vs NK JARUN",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb9b1d565b39faa77f482/thumbnails/7187dd84b2eb989da58ffa40a8080cf26b8f5b7066d5e18e.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb9790d51b19106b28eeb",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2019 · NK CROATIA 98 vs NK NOVI JELKOVEC",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb9790d51b19106b28eeb/thumbnails/2b0f5b2c27243778d99f4699203659dcf54eb2b0bf074f7e.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb8bcae944d801e4584bb",
+  "name": "TIKA TAKA · RAVNICE · 2014 · MLADOST ZABOK vs NK STUDENTSKI GRAD B",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb8bcae944d801e4584bb/thumbnails/6b1b3d5904522abb7b7151fc87976d69a08d4c9ae868acf6.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb8460d51b19106b28474",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2020 · NK OLIMP ZAPREŠIĆ B vs NK PODSUSED",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb8460d51b19106b28474/thumbnails/d36927046cc92e14d43aec05bd2afac275a866627747d10b.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb7750d51b19106b27996",
+  "name": "TIKA TAKA · TRNJE · 2013 · NK INKER ZAPREŠIĆ vs NK TRNJE",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb7750d51b19106b27996/thumbnails/0dd8c827a5a6fbdb53fa1a354780461988153cfd24616670.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb6a4ae944d801e456ce2",
+  "name": "TIKA TAKA · DUBRAVA · 2015 · NK TRNJE vs NK DUBRAVA",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb6a4ae944d801e456ce2/thumbnails/807aa4eac02e1722f085379dbdb6f2d04261372cff62bc33.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb5f40d51b19106b26b32",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2019 · NK ZAGREB CITY 2018. VK vs NK DUBRAVA",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb5f40d51b19106b26b32/thumbnails/d253f3b2ca530676bac3b56e3f651f1dd3151510ade031f5.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb551e10094bd4b41cb68",
+  "name": "TIKA TAKA · TREŠNJEVKA T1 · 2020 · NK OLIMP ZAPREŠIĆ B vs NK TREŠNJEVKA A",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb551e10094bd4b41cb68/thumbnails/135dbb053637e82e305c759652d9a1d2651b50fa97212bd2.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb408ae944d801e455456",
+  "name": "TIKA TAKA · TRNJE · 2013 · NK INKER ZAPREŠIĆ vs NK DUBRAVA",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb408ae944d801e455456/thumbnails/81cd14a5dae0a4ba4046aee0c0ff5e97b973f6e6a0df49f6.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb3dd0d51b19106b2530d",
+  "name": "TIKA TAKA · DUBRAVA · 2014 · HRVATSKI DRAGOVOLJAC vs NK DUBRAVA",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb3dd0d51b19106b2530d/thumbnails/7ca250d187d42720ceded789a79f007625d4951aa1689a73.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb3bfe10094bd4b41ba03",
+  "name": "TIKA TAKA · TRNJE · 2013 · NK RAVNICE vs NK STUDENTSKI GRAD A",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb3bfe10094bd4b41ba03/thumbnails/90b88ab081cc6eb7ce51dca3b9b1346643444f9f18dfcd80.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb1420d51b19106b23618",
+  "name": "TIKA TAKA · DUBRAVA · 2013 · NK TREŠNJEVKA B vs NK DUBRAVA VK",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb1420d51b19106b23618/thumbnails/8d4de0c655170bba4fd4ab2605c095edc1876cdb4a4498e3.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb139ae944d801e453d62",
+  "name": "TIKA TAKA · TRNJE · 2012 · NK RAVNICE B vs NK BOTINEC",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb139ae944d801e453d62/thumbnails/04ba2134766cd2efc16ab92a67fa47de23c949bd14246e00.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1fb129d565b39faa77a632",
+  "name": "TIKA TAKA · DUBRAVA · 2013 · NK TREŠNJEVKA A vs NK KURILOVEC",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1fb129d565b39faa77a632/thumbnails/6f34d0b4dd539eb4416100acdfcb0e9c1a2e81015a39f826.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1f06db1e918623ec3609db",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2017 · NK ZAGREB CITY 2017. vs NK SEGESTA",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1f06db1e918623ec3609db/thumbnails/593841016c7e283c1ddd398ac0b961d5d0a221a14c494088.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1ef90a55cfd35945d23f13",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2013 · NK CONCORDIA VK vs OŠTRC",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ef90a55cfd35945d23f13/thumbnails/f413d3ed4a11a9f626d3df7afb13fe3ceb07c1037199a189.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1ef5c155cfd35945d21deb",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2017 · NK SEGESTA vs NK CROATIA 98",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ef5c155cfd35945d21deb/thumbnails/2aa10d30107b803e3410c14b22cd190f9b143b0ac7ccc4b0.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1ef56318cdaf9a961cc900",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2007-2009 · NK NUR vs NK STUDENTSKI GRAD",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ef56318cdaf9a961cc900/thumbnails/e0961570bddc6303f1bd7ab86a3d76312155531ad0386898.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1eef7b55cfd35945d1d77c",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2012 · NK CONCORDIA vs BREŽICE 1919",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1eef7b55cfd35945d1d77c/thumbnails/b5a2bf53a49e1f48819d38a59ebe4190bdb9727356c5c665.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1ee83755cfd35945d17f4d",
+  "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2017 · NK ZAGREB CITY 2017. vs NK SAVA JAKUŠEVEC B",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ee83755cfd35945d17f4d/thumbnails/64415a09e45fa3e1af1b0805dda7497fb4198a5517e9e2ea.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1ee7f055cfd35945d17ce6",
+  "name": "TIKA TAKA · RAVNICE · 2014 · MLADOST ZABOK vs NK NOVI JELKOVEC",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ee7f055cfd35945d17ce6/thumbnails/cf5d30be10e6df39cee8deef1e952002dbbc195ba5d69598.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1ee3513135fea17fac13de",
+  "name": "TIKA TAKA · STUDENTSKI GRAD · 2012 · NK KURILOVEC vs NK STUDENTSKI GRAD A",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ee3513135fea17fac13de/thumbnails/bef414500d56baa97b37896072471b72fa203ad6cf703dbf.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1ee342efa6da6b3051addc",
+  "name": "TIKA TAKA · RAVNICE · 2014 · NK TRNJE B vs BREŽICE 1919",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ee342efa6da6b3051addc/thumbnails/26b3fb3962dda581c6da39c9d350bdc91958be313246aae4.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1eda4518cdaf9a961b57ee",
+  "name": "TIKA TAKA · PONIKVE · 2014 · NK KUSTOŠIJA OŠ VK vs NK GRADIĆI",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1eda4518cdaf9a961b57ee/thumbnails/c175d7c3d1d991bc16706b251b381e175f859efc77d8300a.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1ec9537954560128d95543",
+  "name": "TIKA TAKA · PONIKVE · 2014 · NK KURILOVEC vs NK RAVNICE VERTUŠ",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ec9537954560128d95543/thumbnails/6dc6a196de34795a166fd30c08c3622506bdd78ab102a6e1.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
+  "id": "6b1ebb167954560128d83a19",
+  "name": "TIKA TAKA · PONIKVE · 2014 · NK KUSTOŠIJA OŠ VK vs NK SAVA ZAGREB",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ebb167954560128d83a19/thumbnails/3b7c7771c658b1dc2f77ff325063a8057ba59a4c74e1b464.jpeg",
+  "grb1": true,
+  "grb2": true
+ },
+ {
   "id": "6b1df1558ee920c1bd1dbac4",
   "name": "TIKA TAKA · TRNJE · 2014 · NK PRIGORJE MARKUŠEVEC vs OŠN3E BIHAĆ",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df1558ee920c1bd1dbac4/thumbnails/b583056103d86e7bc0908f574547aba21333b5a57a022c42.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df1558ee920c1bd1dbac4/thumbnails/55d62ebac8025809a980bffcda05043f59d49bcd4418c133.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1df136456b345ffb630cd4",
   "name": "TIKA TAKA · STUDENTSKI GRAD · 2013 · NK ZAGREB CITY vs ZAGOREC KRAPINA",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df136456b345ffb630cd4/thumbnails/cf526459d45562bfd6971d2a069173300931064df40532e2.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df136456b345ffb630cd4/thumbnails/84af31dee56046bb3503f3ab3d291b5eeeb7aa447d9c3ea3.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1df0a28ee920c1bd1db747",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · NK KRŠKO POSAVJE vs ŠN KOZJAK",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df0a28ee920c1bd1db747/thumbnails/8b9e225afceb2c56f7ed1bac18aa94e9afc5657232ae68e0.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df0a28ee920c1bd1db747/thumbnails/72b121a92d3697c7ea7dd507f41ec511a54f89cca7c06654.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1df09668e5d1fd1f81a7eb",
   "name": "TIKA TAKA · TRNJE · 2012 · NK CROATIA 98 vs NK JEDINSTVO SVETI KRIŽ ZAČRETJE",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df09668e5d1fd1f81a7eb/thumbnails/13c7b38ef3fcdcb29f61d84889c5696c0fd660a8e72e173f.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df09668e5d1fd1f81a7eb/thumbnails/def5914395e4a3d1cb5c82e604737bcff297fa067da8c544.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1df07c68e5d1fd1f81a779",
   "name": "TIKA TAKA · STUDENTSKI GRAD · 2014 · OFŠ KRAJINA CAZIN vs HNK SEGESTA",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df07c68e5d1fd1f81a779/thumbnails/e089fafd0ffd6fde12cc1edcdcdba8cec733a13f02b73e15.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df07c68e5d1fd1f81a779/thumbnails/ee6d1ec82738b14f8a2367d83e0c2b588db350a438e749f8.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1df009456b345ffb63026b",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · NK KRŠKO POSAVJE vs NK JEDINSTVO BIHAĆ",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df009456b345ffb63026b/thumbnails/06dfb8bbcf72ff3c570b13ca32af53da8e9d9976acfb18e0.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1df009456b345ffb63026b/thumbnails/c84151e0383e897fc4b574e905c438e6bdead7025a300e58.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1defc0456b345ffb630182",
   "name": "TIKA TAKA · TRNJE · 2014 · NK CROATIA 98 vs OŠN3E BIHAĆ",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1defc0456b345ffb630182/thumbnails/cb4f7ad9fe8052a776798712fc01d96cb7c3e7d65728cec1.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1defc0456b345ffb630182/thumbnails/e5bdf02729932060c77897d03469b8867630af470f879ffe.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1defaa68e5d1fd1f81a3e3",
   "name": "TIKA TAKA · STUDENTSKI GRAD · 2014 · HNK SEGESTA vs AKADEMIJA JEDINSTVO BIHAĆ",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1defaa68e5d1fd1f81a3e3/thumbnails/a5d03021fa3f253dc00cdf39bdc80df661f4fc28a174767a.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1defaa68e5d1fd1f81a3e3/thumbnails/bdfcff4588d9608514498b2b8bf9fbc563f341ec30a6eb2d.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1def66456b345ffb62ffa4",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2017 · ŠN KOZJAK vs NK PONIKVE DODIG",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1def66456b345ffb62ffa4/thumbnails/2c7168c791b243a7b512dca925e7ba50b4444c60652706ff.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1def66456b345ffb62ffa4/thumbnails/a57588675cb9a4bc30c59e13d42d7a3845f9adf9ec243277.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1deef6456b345ffb62fdbd",
   "name": "TIKA TAKA · TRNJE · 2010/11 · NK ČULINEC vs NK BOTINEC",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1deef6456b345ffb62fdbd/thumbnails/6e96e0b82e67a52f8d09288edb339056d7addb17735c21b2.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1deef6456b345ffb62fdbd/thumbnails/0200a577f340e94edc9b6d21c99ba917fe83e34f93927a1e.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1deee755cfd35945c713cd",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · NK JEDINSTVO BIHAĆ vs NK KURILOVEC",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1deee755cfd35945c713cd/thumbnails/d8d63d2e8bdfcc4cfc69ba78433f854a9f7e16aedc83838f.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1deee755cfd35945c713cd/thumbnails/f7dcdc93eaea5734950776a8a571972a634fbfbaef313c77.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1deecb68e5d1fd1f819cba",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2018 · ŠKOLA NOGOMETA MM vs NK NOVI JELKOVEC BIJELI",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1deecb68e5d1fd1f819cba/thumbnails/4066754b74984549b6ec53b548ccf85ab2fdb0f6b65ebdbb.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1deecb68e5d1fd1f819cba/thumbnails/852afea60c675f46c0e2af20bbf20f627a0583a15fd19ef7.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dee3d8ee920c1bd1da542",
   "name": "TIKA TAKA · STUDENTSKI GRAD · 2012 · AKADEMIJA JEDINSTVO BIHAĆ vs NK RAVNICE A",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dee3d8ee920c1bd1da542/thumbnails/cad9d44f7d520c8678e759dd25a899eb3b506060c452c93d.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dee3d8ee920c1bd1da542/thumbnails/4eeebf5a89370d97a677b78a0dd40ccfe6ab3ff2e11b7965.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dee3668e5d1fd1f81900b",
   "name": "TIKA TAKA · STUDENTSKI GRAD · 2014 · AKADEMIJA JEDINSTVO BIHAĆ vs OFŠ KRAJINA CAZIN",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dee3668e5d1fd1f81900b/thumbnails/145e7af9a2c864458da83c0aad000403fd7aadd6dfc84ad0.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dee3668e5d1fd1f81900b/thumbnails/25fe2aecdceb60cfeecaa54b023431334108e08392ac4b41.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dee16456b345ffb62eed2",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2017 · NK INKER vs OLIMP 17",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dee16456b345ffb62eed2/thumbnails/17cc06ddb1a95fc9a59edb1c4b8a0ae540f24f25dcf12a10.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dee16456b345ffb62eed2/thumbnails/67288daf48b4ce5754139c9671ec57c8803d793889d7ebe0.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1ded968ee920c1bd1da021",
   "name": "TIKA TAKA · STUDENTSKI GRAD · 2012 · AKADEMIJA JEDINSTVO BIHAĆ vs NK TREŠNJEVKA A",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ded968ee920c1bd1da021/thumbnails/4d8b8b88d391c5ef5fa70b69988be82aa4ec7ac1df97c484.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ded968ee920c1bd1da021/thumbnails/ef65d25d99d7a3b88361b936fa538660b6cd63654d28a3d3.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1ded828ee920c1bd1d9f02",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2017 · NK RUGVICA vs NK STUDENTSKI GRAD B",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ded828ee920c1bd1d9f02/thumbnails/5742928c911e76b790631c83defe4df8d3162f81f3f16f30.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ded828ee920c1bd1d9f02/thumbnails/9e20901019208f1998b64cb725cfbb63dd93ffc24f257bae.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1ded7055cfd35945c701b4",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2016 · NK JEDINSTVO BIHAĆ vs GNK TIGAR SVETA NEDJELJA",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ded7055cfd35945c701b4/thumbnails/c981b86d631d56d1ae496b9737578623e1be3a0926757c15.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1ded7055cfd35945c701b4/thumbnails/57170774c20e84d34225b6bb6cad2f20d5e839fca800ebf5.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1decd768e5d1fd1f8185ae",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK NUR ZAGIĆI vs NK ŠPANSKO",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1decd768e5d1fd1f8185ae/thumbnails/4b238638ebdfbce269a4d3c10685055009dd042a59da6c55.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1decd768e5d1fd1f8185ae/thumbnails/653109539423cc05491912a95872ebf18021b779069c6f9e.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1decd78ee920c1bd1d9bb1",
   "name": "TIKA TAKA · STUDENTSKI GRAD · 2012 · NK ODRA vs NK TREŠNJEVKA B",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1decd78ee920c1bd1d9bb1/thumbnails/7d6ab86805bc405171181186df5b57146916331a8320c4e0.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1decd78ee920c1bd1d9bb1/thumbnails/3bcdfeab9a573353d2f38eab7ccd31d12649bdfcd17dd2ec.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1decba456b345ffb62e566",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2016 · NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD B",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1decba456b345ffb62e566/thumbnails/343af22a33064d6bb9dd639f705763ec6ed21f898867d41f.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1decba456b345ffb62e566/thumbnails/5a94c093859ebe41eda7a3e34dbe6f2580763f961ff5faad.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dec6355cfd35945c6fb32",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK NUR ZAGIĆI vs ŠN KOZJAK",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dec6355cfd35945c6fb32/thumbnails/115ab62424e6d13000a77aa951375cc48457a70b9a153770.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dec6355cfd35945c6fb32/thumbnails/d04529276dc09dc3ad78981810c016fa3eba0ac8f93a1b7d.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dec2355cfd35945c6f964",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2016 · NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD A",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dec2355cfd35945c6f964/thumbnails/3887fa4cbfe9f2573914679fe390e174222fe95558785c3c.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dec2355cfd35945c6f964/thumbnails/be19ec21729bdf7fc9e1224e5e86b22902cf0d181b55e6cc.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dec0a55cfd35945c6f874",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK ŠPANSKO vs OLIMP 18",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dec0a55cfd35945c6f874/thumbnails/1a7a5698f1e037f602274b11a04cf87432a23def4afe7771.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dec0a55cfd35945c6f874/thumbnails/b6719d65350bd9091b6485aaa2b1c9e644802b2c19d8020c.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1debca68e5d1fd1f817700",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK SAVA ZAGREB BIJELI vs OLIMP 17 VK",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1debca68e5d1fd1f817700/thumbnails/dd2e8d40a93a1ca405ab9fef557d608d1277a1f0fb96f211.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1debca68e5d1fd1f817700/thumbnails/a684e1798bdb538ac3180f77357a4f1df7741dc970a7b2b4.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1deba655cfd35945c6f072",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · OLIMP 17 VK vs NK SAVA ZAGREB PLAVI",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1deba655cfd35945c6f072/thumbnails/d07eade97f5baa4fe4e9686bfca8a43aae0feb196e0a9727.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1deba655cfd35945c6f072/thumbnails/f79a3126a36291898ac712b83200aa5e78407cefaf0d7415.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1deb6c55cfd35945c6ed9d",
   "name": "TIKA TAKA · TREŠNJEVKA T1 · 2018 · NK KUSTOŠIJA OŠ vs NK UTRINA A",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1deb6c55cfd35945c6ed9d/thumbnails/ce4aabbb1b8458615cb9b362736db137af84232d5a81583a.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1deb6c55cfd35945c6ed9d/thumbnails/e5da72c569a05bc3105dadff669f236fdf51ae18f5f8a87e.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dcd489acade32ddbebe07",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2018 · ŠKOLA NOGOMETA MM vs NK NOVI JELKOVEC ŽUTI",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dcd489acade32ddbebe07/thumbnails/78a3f976801605df6f46ea59c769c06f8dd238b9861372cc.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dcd489acade32ddbebe07/thumbnails/d99610a7f70073b0eab85f1a2a41e4f3e54ec2367fa1ee7b.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dca809acade32ddbea468",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2018 · NK STUDENTSKI GRAD 2017 VK vs NK SEGESTA",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dca809acade32ddbea468/thumbnails/8788ef4b4983762d521dc20734ab075e24f03d5f9f9f5073.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dca809acade32ddbea468/thumbnails/b8ae525c355f8101e028a5a6ac2cbee843f808a7f0916ccb.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dc99868e5d1fd1f801d7f",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2016 · NK SAVA JAKUŠEVEC 2016. vs NK NOVI JELKOVEC BIJELI",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc99868e5d1fd1f801d7f/thumbnails/a78e349717daa3b149a66d9fc901c1767c5ce7c9f77d8b1a.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc99868e5d1fd1f801d7f/thumbnails/e46a4c749fc9bdfb5d82b06bfe3b0441c22be19c36414b72.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dc7b49acade32ddbe8b8d",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2018 · NK SEGESTA vs NK ZAGREB CITY 2018.",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc7b49acade32ddbe8b8d/thumbnails/6d6c9bcd12f7d8979d9de886ba023fd861be76e167f385b6.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc7b49acade32ddbe8b8d/thumbnails/42290f99b537e48440cee4bbef734b2b2cbf94eccfd46974.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dc60768e5d1fd1f7ff15f",
   "name": "TIKA TAKA · RAVNICE · 2014 · NK SAVICA CC vs NK RAVNICE 2014",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc60768e5d1fd1f7ff15f/thumbnails/5342bd8a1b8016a5ae1252820c6d54925bcff292580f72e8.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc60768e5d1fd1f7ff15f/thumbnails/ecd93eab7ba058be1b0aa8834c9cb0a4b99c38417566b971.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dc4d868e5d1fd1f7feac1",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2019 · NK STUDENTSKI GRAD B vs NK NOVI JELKOVEC",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc4d868e5d1fd1f7feac1/thumbnails/fc10cf21f0feaf015f9ca8ace9bcb3579f93a37c3181928f.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc4d868e5d1fd1f7feac1/thumbnails/a3d9232f859710d35ca8ca1514468ef0808c42226cb58e4c.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dc2bf68e5d1fd1f7fd717",
   "name": "TIKA TAKA · RAVNICE · 2015 · NK CONCORDIA VK vs NK RAVNICE 2015",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc2bf68e5d1fd1f7fd717/thumbnails/362c692614535c90c240b3dbd57e1df9c6ab594acf04b0f4.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc2bf68e5d1fd1f7fd717/thumbnails/1f82e45d962d1d108457baf992b65cadac40d7efc7c9deef.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dc1e688ba426533ca4206",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T2 · 2019 · NK STUDENTSKI GRAD A vs ŠKOLA NOGOMETA MM",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc1e688ba426533ca4206/thumbnails/62bd2bd99beeea80a879230544a71a4c5fff9145d119bb11.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dc1e688ba426533ca4206/thumbnails/3efba56f7d7bc680e33b41667df4c090b0ee50046b6490d3.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dbf1588ba426533ca1def",
   "name": "TIKA TAKA · RAVNICE · 2014 · NK CONCORDIA vs NK SAVICA CC",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dbf1588ba426533ca1def/thumbnails/15075baccaf95de834f9cc2398f38f11b36a4e99b9b0b300.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dbf1588ba426533ca1def/thumbnails/ab2eac4b0ca77c6d3e3f93cb8bb4b51ce978b2321bec0ff6.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dbcd2a6de405c7df60803",
   "name": "TIKA TAKA · TREŠNJEVKA T2 · 2019 · NK UTRINA vs OLIMP A",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dbcd2a6de405c7df60803/thumbnails/5799ccb05f632bed49dbc48050bb470cc17b47eff5333151.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dbcd2a6de405c7df60803/thumbnails/faa78fba55942f8f952105eae2c44186c96d4a30c102c869.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dbb0b62490f1efcd059ec",
   "name": "TIKA TAKA · RAVNICE · 2012 · NK RAVNICE B vs NK SAVICA CC",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dbb0b62490f1efcd059ec/thumbnails/702500c7f1cd158b95b4c6f9a6f7a1300919540db57ac98e.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dbb0b62490f1efcd059ec/thumbnails/a594a656617f334bb232c535f03d1230eae5f65ffbe5ece6.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1db75262490f1efcd03316",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2017 · NK STUDENTSKI GRAD B vs NK ZAGREB CITY 2018.",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1db75262490f1efcd03316/thumbnails/16294035909da1a061612ad54184e737571e0ed30dcc3d0c.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1db75262490f1efcd03316/thumbnails/f42621efcfc5e0a8105568bc55aa387b1192d2e1c98a86b9.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1db53d62490f1efcd01b25",
   "name": "TIKA TAKA · KAMPUS BORONGAJ T1 · 2016 · NK STUDENTSKI GRAD A (2017.) vs NK NOVI JELKOVEC ŽUTI",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1db53d62490f1efcd01b25/thumbnails/139d8d0a85d9870424953fda38c493164dfd175d37edac8b.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1db53d62490f1efcd01b25/thumbnails/712adbf79757bbfb9d34644d22a6c384bdd7c8a96beb8be2.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1dac01a6de405c7df55d38",
   "name": "TIKA TAKA · TREŠNJEVKA T2 · 2019 · NK BOTINEC vs OLIMP A",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dac01a6de405c7df55d38/thumbnails/d272bdca4a7fd7d7a8860aa9051a404d9d3a2068a8994847.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1dac01a6de405c7df55d38/thumbnails/2021d87a2bf04275d895ed36ae98a164ab2a4787abeec29a.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1d983af7e0fd40e12a9efd",
   "name": "TIKA TAKA · TREŠNJEVKA T2 · 2019 · NK JARUN vs ŠN KOZJAK",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1d983af7e0fd40e12a9efd/thumbnails/81fa5795b6230d0a06601f61c564192c0b88e3649344f610.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1d983af7e0fd40e12a9efd/thumbnails/e32f7f8b1a0fb0aa4d4d8a6f53ecda2b9a2ae2c58e864cac.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1d83678ee920c1bd18dfd6",
   "name": "TIKA TAKA · PONIKVE · 2015 · HNK SEGESTA vs NK STUDENTSKI GRAD A",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1d83678ee920c1bd18dfd6/thumbnails/cb95eec62aba7d208654d34e531101c1d0fcae2a7e0f7f63.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1d83678ee920c1bd18dfd6/thumbnails/e7c54549f16aab0452553c2a45ddf3ca7c4663595aa51bec.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1d7ca462490f1efccd2b95",
   "name": "TIKA TAKA · PONIKVE · 2014 · NK MEĐIMURJE vs NK KURILOVEC",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1d7ca462490f1efccd2b95/thumbnails/ac2f4e8b763ece7811fe01e6bbd904df6e910608700d01f4.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1d7ca462490f1efccd2b95/thumbnails/01413ae67c3bb207e0030ca16ad552ad814ec69d8b874374.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1d5790bc91ab24165f8b0e",
   "name": "TIKA TAKA · PONIKVE · 2015 · HNK SEGESTA vs NK KURILOVEC",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1d5790bc91ab24165f8b0e/thumbnails/79cb2ca2f35b2319d25da70a1e04091685ec1a6bcf264ace.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1d5790bc91ab24165f8b0e/thumbnails/be38c4c380a61499328ef5fae0b70c7f487c4e9d59edcf70.jpeg",
   "grb1": true,
   "grb2": true
  },
  {
   "id": "6b1d51288ee920c1bd161905",
   "name": "TIKA TAKA · PONIKVE · 2014 · NK ODRA vs NK MOST VK",
-  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1d51288ee920c1bd161905/thumbnails/370d1115190caebda6225ee0b802ea0bf146f105900f505b.jpeg",
+  "staro": "https://d36t7dxy4sauub.cloudfront.net/events/6b1d51288ee920c1bd161905/thumbnails/0ac77583f7a08ab2121c9dbfdf34e9c8d1178d981888191c.jpeg",
   "grb1": true,
   "grb2": true
  }
