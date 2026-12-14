@@ -1,21 +1,15 @@
 # thumbs (apply)
 
-Pregledano 5694 evenata, statusi: {'vod': 5032, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 983. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 56, novih provjera slike 11, čeka provjeru 0, bannera 56
+Pregledano 5699 evenata, statusi: {'vod': 5037, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 994. Limit: 50.
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 50, novih provjera slike 5, čeka provjeru 0, bannera 50
 
-## Postavljeno (11)
-- banner (tuđi thumbnail): 6b1fc20801b24870ee5765b9 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK NOVI JELKOVEC ŽUTI vs NK NOVI JELKOVEC BIJELI | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 2 utakmica (2 različitih parova)): 6b1fc14a01b24870ee575cb9 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠKOLA NOGOMETA MM VK vs NK NOVI JELKOVEC BIJELI | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fc0680d51b19106b2fc86 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OLIMP | OLIMP 16 vs NK SAVICA CC ŠLIBAR | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fc06701b24870ee574dcb | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK VRHNIKA vs NK TRNJE PLAVI | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 2 utakmica (2 različitih parova)): 6b1fbfb7d565b39faa785908 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠKOLA NOGOMETA MM VK vs NK NOVI JELKOVEC ŽUTI | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fbe6101b24870ee573333 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK POLET BUŠEVEC VK vs NK STUDENTSKI GRAD B | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fbe1c0d51b19106b2cfa5 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OLIMP  ·  NK SAVA JAKUŠEVEC | OLIMP 16 vs NK SAVA JAKUŠEVAC 2017. | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fbd79d565b39faa7822f7 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK DUBRAVA vs NK NOVI JELKOVEC BIJELI | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fbc73d565b39faa7814dd | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK MLADOST BUZIN | MLADOST BUZIN 2 vs NK PODSUSED | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fbc0301b24870ee57052c | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK NOVI JELKOVEC vs NK SAVICA CC | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b1fbb690d51b19106b2a484 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK DUBRAVA VK vs NK POLET BUŠEVEC VK | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (5)
+- banner (tuđi thumbnail): 6b1fc6030d51b19106b32fac | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK BAN JELAČIĆ VUKOVINA | NK VRHNIKA vs BAN JELAČIĆ VUKOVINA | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b1fc4c40d51b19106b32250 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK RUGVICA SAVA | NK VRHNIKA vs RUGVICA SAVA | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b1fc36a0d51b19106b31b0e | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OLIMP | OLIMP 16 VK vs NK SAVICA CC PETROVIĆ | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b1fc33ed565b39faa7883de | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TRNJE BIJELI vs BSK BRDOVEC | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b1fc33eae944d801e462959 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OLIMP  ·  NK SAVA JAKUŠEVEC A | OLIMP 16 VK vs NK SAVA JAKUŠEVAC A | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 809
@@ -72,4 +66,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 56, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (11 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (5 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
