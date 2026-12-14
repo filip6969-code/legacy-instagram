@@ -1,23 +1,29 @@
 # thumbs (apply)
 
-Pregledano 5669 evenata, statusi: {'vod': 5007, 'moving-to-vod': 328, 'deleted': 334}.
+Pregledano 5675 evenata, statusi: {'vod': 5013, 'moving-to-vod': 328, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 969. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 51, novih provjera slike 6, čeka provjeru 0, bannera 51
 
-## Postavljeno (0)
+## Postavljeno (6)
+- banner (tuđi thumbnail): 6b1fb408ae944d801e455456 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK INKER ZAPREŠIĆ vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b1fb3dd0d51b19106b2530d | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | HRVATSKI DRAGOVOLJAC vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b1fb3bfe10094bd4b41ba03 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK RAVNICE vs NK STUDENTSKI GRAD A | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b1fb1420d51b19106b23618 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA B vs NK DUBRAVA VK | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b1fb139ae944d801e453d62 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK RAVNICE B vs NK BOTINEC | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b1fb129d565b39faa77a632 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA A vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
-- isTest: 803
+- isTest: 807
+  - 6b1eeb0c55cfd35945d1a2bd | 2026-12-13 | NK NOVI JELKOVEC 2015 vs NK SAVICA CC 2015
+  - 6b1eeab6efa6da6b30520cd4 | 2026-12-13 | NK MLADOST ZABOK 2014 vs NK SUDENTSKI GRAD B 2014
+  - 6b1eea9118cdaf9a961c3bba | 2026-12-13 | NK NOVI JELKOVEC 2015 vs NK SAVICA CC 2015
+  - 6b1eea653135fea17fac643b | 2026-12-13 | NK NOVI JELKOVEC 2015 vs NK SAVICA CC 2015
   - 6b1dd5808ee920c1bd1cc217 | 2026-12-12 | NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD A
   - 6b1dd3058ee920c1bd1caee2 | 2026-12-12 | NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD B
   - 6b1dcfe088ba426533cace9b | 2026-12-12 | NK RUGVICA vs NK STUDENTSKI GRAD B
   - 6b1dcfd868e5d1fd1f805538 | 2026-12-12 | ŠKOLA NOGOMETA MM vs NK NOVI JEDIKOVEC BIJELI
   - 6b1dc1b688ba426533ca3f8c | 2026-12-12 | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC
   - 6b1dc0a188ba426533ca2e23 | 2026-12-12 | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC
-  - 6b1dc03a88ba426533ca29d4 | 2026-12-12 | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC
-  - 6b1dbfc888ba426533ca2727 | 2026-12-12 | ŠKOLA NOGOMETA MM vs NK NOVI JEDIKOVEC BIJELI
-  - 6b1dbfab62490f1efcd07d25 | 2026-12-12 | NK SEGESTA vs NK ZAGREB CITY 2018
-  - 6b1dbf7f62490f1efcd07c9d | 2026-12-12 | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
@@ -60,3 +66,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (6 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
