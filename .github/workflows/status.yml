@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       ids: {required: false, default: ''}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   s:
     runs-on: ubuntu-latest
@@ -19,6 +19,11 @@ jobs:
         run: |
           pip install -q requests pillow numpy
           python robot/tt_thumbs_krupno.py 2026-12-12,2026-12-13
+      - name: slike u granu
+        run: |
+          mkdir -p docs/thumbs/tt-krupno && cp /tmp/out/tt/* docs/thumbs/tt-krupno/
+          git config user.name "legacy-bot" && git config user.email "legacy-bot@users.noreply.github.com"
+          git add docs/thumbs/tt-krupno && git commit -q -m "krupni TT thumbovi" && git push -q origin HEAD:${GITHUB_REF_NAME}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: out, path: /tmp/out, if-no-files-found: ignore}
