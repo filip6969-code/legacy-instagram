@@ -1,13 +1,14 @@
 # thumbs (apply)
 
-Pregledano 5700 evenata, statusi: {'vod': 5038, 'moving-to-vod': 328, 'deleted': 334}.
+Pregledano 5701 evenata, statusi: {'vod': 5039, 'moving-to-vod': 328, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1000. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
 ## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 809
+- isTest: 810
+  - 6b2319b8fc89eb6f5b0bbceb | 2026-12-16 | TEST PANO (ne dirati, Claude 16.12.)
   - 6b1eebc355cfd35945d1adb9 | 2026-12-13 | NK KURILOVEC vs NK STUDENTSKI GRAD A
   - 6b1eeb0c55cfd35945d1a2bd | 2026-12-13 | NK NOVI JELKOVEC 2015 vs NK SAVICA CC 2015
   - 6b1eeab6efa6da6b30520cd4 | 2026-12-13 | NK MLADOST ZABOK 2014 vs NK SUDENTSKI GRAD B 2014
@@ -17,7 +18,6 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b1dd3058ee920c1bd1caee2 | 2026-12-12 | NK ZAGREB CITY 2017. vs NK STUDENTSKI GRAD B
   - 6b1dcfe088ba426533cace9b | 2026-12-12 | NK RUGVICA vs NK STUDENTSKI GRAD B
   - 6b1dcfd868e5d1fd1f805538 | 2026-12-12 | ŠKOLA NOGOMETA MM vs NK NOVI JEDIKOVEC BIJELI
-  - 6b1dc1b688ba426533ca3f8c | 2026-12-12 | NK STUDENTSKI GRAD B vs NK NOVI JEDIKOVEC
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
