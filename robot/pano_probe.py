@@ -4,17 +4,10 @@ import json
 import robot as R
 
 tests = [
-    ('kontrola nepoznato polje', {'nepostojecePoljeXyz': 1}),
-    ('mp4FileInfo prazno', {'mp4FileInfo': {}}),
-    ('mp4FileInfo kriv tip', {'mp4FileInfo': 5}),
-    ('mp4FileInfo + pano kljuc', {'mp4FileInfo': {'key': 'x', 'location': 'x', 'duration': 1, 'panoKey': 'x', 'pano': {}}}),
-    ('panoMp4FileInfo', {'panoMp4FileInfo': 5}),
-    ('panoFileInfo', {'panoFileInfo': 5}),
-    ('panoramaFileInfo', {'panoramaFileInfo': 5}),
-    ('mp4PanoFileInfo', {'mp4PanoFileInfo': 5}),
-    ('urls.pano', {'urls': 5}),
-    ('localFiles', {'localFiles': 5}),
-    ('venueUpload', {'venueUpload': 5}),
+    ('mp4FileInfo nepoznat kljuc', {'mp4FileInfo': {'key': 'x', 'location': 'x', 'duration': 1, 'xyzzy': 1}}),
+    ('mp4FileInfo pano kriv tip', {'mp4FileInfo': {'key': 'x', 'location': 'x', 'duration': 1, 'pano': 5}}),
+    ('mp4FileInfo panoKey kriv tip', {'mp4FileInfo': {'key': 'x', 'location': 'x', 'duration': 1, 'panoKey': 5}}),
+    ('mp4FileInfo key kriv tip', {'mp4FileInfo': {'key': 5, 'location': 'x', 'duration': 1}}),
 ]
 for opis, b in tests:
     if 'clubId' in b or 'name' in b:
