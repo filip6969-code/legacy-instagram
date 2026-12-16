@@ -14,7 +14,7 @@ def skrati(v):
     return s if len(s) < 1500 else s[:1500] + '...'
 
 # 1. pune atribute triju vrsta evenata
-for eid, opis in [('6b1ee83755cfd35945d17f4d', 'UPLOAD S KAMERE'), ('6b1deb0c68e5d1fd1f8168ee', 'NAS REZ'),
+for eid, opis in [] and [('6b1ee83755cfd35945d17f4d', 'UPLOAD S KAMERE'), ('6b1deb0c68e5d1fd1f8168ee', 'NAS REZ'),
                   ('6b1c1e0b2baf69591962fa13', 'DUGI LIVE')]:
     s, d = R.api('GET', f'/events/{eid}')
     a = d.get('data', {}).get('attributes', {})
@@ -47,6 +47,19 @@ while queue and len(seen) < 400:
         hits.append(u.rsplit('/', 1)[-1] + ' :: ' + m.group(0).replace('\n', ' '))
     for n in re.findall(r'["\'](/?(?:static/js/)?[\w.\-]+\.(?:chunk\.)?js)["\']', t):
         queue.append(base + n.lstrip('/'))
+dirs = sorted({u.rsplit('/', 1)[0] for u in seen})
+print('DIRS', dirs)
+for d in dirs:
+    for n in range(0, 1200):
+        u = f'{d}/{n}.js'
+        if u in seen:
+            continue
+        s2, t = get(u)
+        if s2 != 200 or '<html' in t[:200].lower():
+            continue
+        seen.add(u)
+        for m in re.finditer(r'.{0,200}(FileInfo|multipart|panoMp4|panoFile|uploadVideo|videoUpload|upload-id).{0,200}', t):
+            hits.append(u.rsplit('/', 1)[-1] + ' :: ' + m.group(0).replace('\n', ' '))
 print('JS pregledano', len(seen))
-for h in list(dict.fromkeys(hits))[:80]:
+for h in list(dict.fromkeys(hits))[:150]:
     print('HIT', h)
