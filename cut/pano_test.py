@@ -73,7 +73,7 @@ gi0 = a.get('gameInfo') or {}
 gi = {k: gi0.get(k) for k in ('name', 'type', 'autoProduction', 'cameraAutoProduction', 'numberOfPlayers', 'gender', 'team1Id', 'team2Id')
       if gi0.get(k) is not None}
 gi.update(team1Color='#000000', team2Color='#000000')
-st = dt.datetime(2026, 12, 16, 23, 0, tzinfo=dt.timezone.utc)
+st = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2)).replace(second=0, microsecond=0)  # VOD ne smije biti u buducnosti (400)
 body = {'name': 'TEST PANO (ne dirati, Claude 16.12.)', 'clubId': a['clubId'], 'status': 'vod', 'streamType': 'vod',
         'permission': 'club', 'system': {'id': (a.get('system') or {}).get('id')}, 'isTest': True,
         'startDateTime': st.strftime('%Y-%m-%dT%H:%M:%S.000Z'), 'endDateTime': (st + dt.timedelta(seconds=int(r_hd))).strftime('%Y-%m-%dT%H:%M:%S.000Z'),
