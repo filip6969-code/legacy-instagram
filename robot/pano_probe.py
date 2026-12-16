@@ -1,19 +1,25 @@
-"""VALIDACIJSKA PROBA: POST /events s namjerno nepotpunim tijelom (bez clubId, name, startDateTime),
-pa event ne može nastati. Iz poruka greške čitamo zna li API polje za panoramu. Ništa se ne mijenja."""
-import json
-import robot as R
-
-tests = [
-    ('mp4FileInfo nepoznat kljuc', {'mp4FileInfo': {'key': 'x', 'location': 'x', 'duration': 1, 'xyzzy': 1}}),
-    ('mp4FileInfo pano kriv tip', {'mp4FileInfo': {'key': 'x', 'location': 'x', 'duration': 1, 'pano': 5}}),
-    ('mp4FileInfo panoKey kriv tip', {'mp4FileInfo': {'key': 'x', 'location': 'x', 'duration': 1, 'panoKey': 5}}),
-    ('mp4FileInfo key kriv tip', {'mp4FileInfo': {'key': 5, 'location': 'x', 'duration': 1}}),
-]
-for opis, b in tests:
-    if 'clubId' in b or 'name' in b:
-        raise SystemExit('stop: tijelo ne smije biti potpuno')
-    s, d = R.api('POST', '/events', b)
-    print('PROBE', opis, s, json.dumps(d, ensure_ascii=False)[:2500])
-    if s in (200, 201):
-        print('!!! UPS KREIRANO', d)
-        raise SystemExit(1)
+"""SAMO GET: traži u admin JS-u (club.pixellot.tv) CSV import evenata (Device_SN) i endpoint."""
+import re, urllib.request
+def get(u):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60) as r:
+            return r.status, r.read().decode(errors='replace')
+    except Exception as x:
+        return getattr(x, 'code', 0), str(x)
+base = 'https://club.pixellot.tv/'
+s, html = get(base)
+q = [j if j.startswith('http') else base + j.lstrip('/') for j in re.findall(r'(?:src|href)="([^"]+\.js)"', html)]
+seen, hits = set(), []
+while q:
+    u = q.pop()
+    if u in seen: continue
+    seen.add(u)
+    s, t = get(u)
+    if s != 200: continue
+    for m in re.finditer(r'.{0,220}(Device_SN|Device SN|\.csv|text/csv|[Ii]mport [Ee]vents|importEvents|events/import|bulk|uploadCsv|csvFile|CSV).{0,220}', t):
+        hits.append(u.rsplit('/', 1)[-1] + ' :: ' + m.group(0).replace('\n', ' '))
+    for n in re.findall(r'["\'](/?(?:static/js/)?[\w.\-/]+\.js)["\']', t):
+        if not n.startswith('http'): q.append(base + n.lstrip('/'))
+print('JS', len(seen))
+for h in list(dict.fromkeys(hits))[:120]:
+    print('HIT', h[:600])
