@@ -1,0 +1,18 @@
+name: semafor-test
+on:
+  push:
+    branches: [semafor-test]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Citanje Semafora (samo GET)
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for u in "https://semafor.hns.family/natjecanja/114771674/x/" "https://semafor.hns.family/natjecanja/114771691/x/" "https://semafor.hns.family/handlers/getCompetitions/?season=2026%2F2027&acat=kadeti&lang=hr&clubID=636&linkType=club_profile&linkConstructor=%2Fklubovi%2F636%2Fx%2F%3Fcid%3D%7Bcid%7D"; do
+            for agent in "$UA" "legacy-raspored/1.0"; do
+              code=$(curl -s -L -o out.html -w "%{http_code}" -A "$agent" -H "Accept-Language: hr,en;q=0.8" "$u")
+              echo "== $code bytes=$(wc -c < out.html) rows=$(grep -o 'data-match=' out.html | wc -l) challenge=$(grep -c -i 'challenge-platform\|Just a moment\|cf-chl' out.html) agent=${agent:0:20} url=$u"
+            done
+          done
+          head -c 400 out.html; echo
