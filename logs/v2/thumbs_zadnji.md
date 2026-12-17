@@ -1,10 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5703 evenata, statusi: {'vod': 5041, 'moving-to-vod': 328, 'deleted': 334}.
+Pregledano 5704 evenata, statusi: {'vod': 5042, 'moving-to-vod': 328, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1000. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (0)
+## Postavljeno (1)
+- 6b2438a316d1f7e90bbff433 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK MLADOST ZABOK 2014 vs NK NOVI JELKOVEC 2014 | grb1=inicijali grb2=inicijali | logo kategorije=da
 
 ## Preskočeno
 - isTest: 810
@@ -60,3 +61,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
