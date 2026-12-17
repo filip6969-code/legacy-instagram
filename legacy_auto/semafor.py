@@ -1,7 +1,8 @@
 """HNS Semafor: čitanje rasporeda natjecanja (samo GET, ništa ne piše u Pixellot).
 
 Semafor (semafor.hns.family) je iza Cloudflarea koji blokira GitHub Actions i oblak (test 16.12.2026.: 403).
-Zato ovo radi na Filipovom kompu, a robot `semafor_unos` u Actions čita samo JSON koji ovo napravi.
+Ni s Filipovog kućnog interneta ne prolazi (17.12.: urllib 403), pušta samo pravi preglednik. Zato Claude
+čita kroz Filipov Chrome i prenosi kratki zapis (--kratko); izravno čitanje ostaje za slučaj da HNS da pristup. Robot `semafor_unos` u Actions čita samo JSON koji ovo napravi.
 
   python -m legacy_auto.semafor                       # natjecanja iz postavke.json -> rasporedi/semafor/2nl.json
   python -m legacy_auto.semafor --html stranica.html  # bez mreže, iz spremljene stranice (za testove)
@@ -102,6 +103,27 @@ def procitaj(natjecanja, dohvat=dohvati):
     return out
 
 
+# Kratki zapis: Claude čita Semafor kroz Filipov Chrome (jedini put koji Cloudflare pušta) i prenosi samo
+# "U,match,kolo,GGGG-MM-DD,HHMM,domaci_id,gosti_id,r1:r2" (U = K ili J, grupa B). Imena klubova su u postavkama.
+KRATKO = {'K': '2. NL KADETI B', 'J': '2. NL JUNIORI B'}
+
+
+def iz_kratkog(tekst, klubovi, procitano, natjecanja):
+    out = {'procitano': procitano, 'izvor': 'semafor.hns.family (Filipov Chrome)', 'natjecanja': {
+        ime: {'id': natjecanja[ime], 'tekme': []} for ime in KRATKO.values()}}
+    for red in tekst.split():
+        u, match, kolo, datum, hm, hid, aid, rez = red.split(',')
+        r1, r2 = rez.split(':')
+        odigrano = r1.isdigit() and r2.isdigit()
+        out['natjecanja'][KRATKO[u]]['tekme'].append({
+            'match': match, 'kolo': int(kolo), 'datum': datum, 'sat': f'{hm[:2]}:{hm[2:]}',
+            'status': 'odigrano' if odigrano else 'najavljeno',
+            'domaci': (klubovi.get(hid) or {}).get('ime', hid), 'domaci_id': hid,
+            'gosti': (klubovi.get(aid) or {}).get('ime', aid), 'gosti_id': aid,
+            'rezultat': rez if odigrano else '', 'teren': ''})
+    return out
+
+
 def main(argv=None):
     from .dnevnik import utf8_ispis
     utf8_ispis()
@@ -109,7 +131,19 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog='python -m legacy_auto.semafor')
     ap.add_argument('--out', default=cfg['json'])
     ap.add_argument('--html', help='spremljena stranica jednog natjecanja umjesto mreže (ispiše tekme)')
+    ap.add_argument('--kratko', help='fajl s kratkim zapisom iz Chromea (vidi KRATKO)')
+    ap.add_argument('--procitano', help='uz --kratko: kad je Semafor pročitan (ISO, UTC)')
     a = ap.parse_args(argv)
+    if a.kratko:
+        with open(a.kratko, encoding='utf-8') as f:
+            podaci = iz_kratkog(f.read(), cfg['klubovi'], a.procitano or dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), cfg['natjecanja'])
+        put = postavke.put(a.out)
+        os.makedirs(os.path.dirname(put), exist_ok=True)
+        with open(put, 'w', encoding='utf-8') as f:
+            json.dump(podaci, f, ensure_ascii=False, indent=1)
+            f.write('\n')
+        print('Zapisano:', put, {k: len(v['tekme']) for k, v in podaci['natjecanja'].items()})
+        return 0
     if a.html:
         with open(a.html, encoding='utf-8') as f:
             print(json.dumps(parsiraj(f.read()), ensure_ascii=False, indent=1))

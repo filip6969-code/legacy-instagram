@@ -37,6 +37,12 @@ class Citanje(unittest.TestCase):
         self.assertEqual((t[1]['status'], t[1]['datum']), ('odgodjeno', None))
         self.assertEqual((t[2]['status'], t[2]['rezultat']), ('odigrano', '2:1'))
 
+    def test_kratki_zapis(self):
+        d = S.iz_kratkog('K,1,6,2026-10-04,1500,96443,636,1:1 J,2,6,2026-10-04,1700,96443,636,-:-', KL, '2026-10-01T00:00:00+00:00', U['natjecanja'])
+        k, j = d['natjecanja']['2. NL KADETI B']['tekme'][0], d['natjecanja']['2. NL JUNIORI B']['tekme'][0]
+        self.assertEqual((k['sat'], k['status'], k['domaci'], k['rezultat']), ('15:00', 'odigrano', 'HNK ORIJENT', '1:1'))
+        self.assertEqual((j['status'], j['rezultat']), ('najavljeno', ''))
+
     def test_prazna_stranica_je_greska(self):
         with self.assertRaises(RuntimeError):
             S.procitaj({'X': '1'}, dohvat=lambda cid: '<html>Attention Required! | Cloudflare</html>')
