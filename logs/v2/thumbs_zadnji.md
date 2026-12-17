@@ -1,11 +1,12 @@
 # thumbs (apply)
 
-Pregledano 5707 evenata, statusi: {'vod': 5045, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1003. Limit: 50.
+Pregledano 5709 evenata, statusi: {'vod': 5047, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1004. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (1)
-- 6b24468e16d1f7e90bc054c9 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK POLET BUŠEVEC VK vs NK STUDENTSKI GRAD B | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (2)
+- 6b244f754ab2c1a1de5df634 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TRNJE vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
+- 6b244acf78220a6e81e84000 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK DUBRAVA VK vs NK POLET BUŠEVEC VK | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 810
@@ -62,4 +63,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
