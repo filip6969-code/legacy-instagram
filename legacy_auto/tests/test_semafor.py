@@ -105,6 +105,15 @@ class Robot(unittest.TestCase):
         _, ev, _, _ = self.pokreni(podaci([tk('2027-02-21', '10:00')], [tk('2027-02-21', '12:00')]), [], eventi=post)
         self.assertIn('kamera zauzeta', ev[0]['greske'][0])
 
+    def test_ista_kamera_s_imenom_kluba_je_postojeci_a_obrisani_se_ne_broji(self):
+        post = {'c' * 24: {'name': 'NK Hrvatski Dragovoljac vs X', 'status': 'upcoming', 'clubId': 'drugi', 'system': {'id': KL['636']['system_id']},
+                           'startDateTime': '2027-02-21T09:00:00Z', 'endDateTime': '2027-02-21T10:00:00Z'},
+                'd' * 24: {'name': 'Tuđi', 'status': 'deleted', 'clubId': 'drugi', 'system': {'id': KL['636']['system_id']},
+                           'startDateTime': '2027-02-21T11:00:00Z', 'endDateTime': '2027-02-21T12:00:00Z'}}
+        _, ev, _, _ = self.pokreni(podaci([tk('2027-02-21', '10:00')], [tk('2027-02-21', '12:00')]), [], eventi=post)
+        self.assertIn('samo dio', ev[0]['postoji'])
+        self.assertEqual(ev[0]['greske'], [])
+
     def test_domacin_izvan_tablice(self):
         _, ev, _, md = self.pokreni(podaci([tk('2027-02-21', '10:00', dom='999')], []), [])
         self.assertEqual(ev, [])

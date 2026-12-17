@@ -163,7 +163,7 @@
       "107150": {"ime": "NK POMORAC", "klub": "6a9445119f30c837dc4a22e0", "sub": "6a7ccb55bbaab9fb2272434a", "ekipa": "6af6cf41edb17ccfdbef3d1f", "kamera": "61", "system_id": "6995e600ac3a683d27b815e8"},
       "1556": {"ime": "NK HALUBJAN", "klub": "6a9d21062b34b872ea8519d9", "sub": "6a7ccaecbbaab9fb22724215", "ekipa": "6aa5b28cea5ed26e83606134", "kamera": "64", "system_id": "6994ab5e894463c5c3b4eab2"},
       "176168": {"ime": "NK INKER", "klub": "6a8952b6cb757bdb76154200", "sub": "6a7ccb1286ce8866014dd989", "ekipa": "6aecd522fb98644e666d6ce5", "kamera": "67", "system_id": "6995e77c12f4fdeb231b95c2"},
-      "180351": {"ime": "GNK ŠIBENIK", "klub": "6a905617f88128a657e4b39d", "sub": "6a7cc8a8bbaab9fb227239ce", "ekipa": "6ac230cb8c893ab968975b4b", "kamera": "77", "system_id": "699617d1d775b123508834cb", "drugi_klubovi": ["6ab65f3592c679ce0095b2cd"]},
+      "180351": {"ime": "GNK ŠIBENIK", "klub": "6a905617f88128a657e4b39d", "sub": "6a7cc8a8bbaab9fb227239ce", "ekipa": "6ac230cb8c893ab968975b4b", "kamera": "77", "system_id": "699617d1d775b123508834cb"},
       "4558": {"ime": "NK ADRIATIC", "klub": "6a0c6c6ff2e08203bc1664c3", "sub": "6a7ccad4254fed040a0ca158", "ekipa": "6acf35ab995f6d1a8a0de45d", "kamera": "82", "system_id": "69961836d23a5a0499c55b35"},
       "527": {"ime": "NK PRIMORAC", "klub": "6a7dcfa77d00f61d205cebaf", "sub": "6a7ccb6946b1567be00fd35d", "ekipa": "6aaf8bf2caf1e2a1c452ed61", "kamera": "86", "system_id": "699618b619dda354734df284"},
       "5422": {"ime": "NK KARLOVAC 1919", "klub": "6a678b2199a2b7b0996e6464", "sub": "6a7ccb3546b1567be00fd29b", "ekipa": "6aee1abab0c501800a7b8a34", "kamera": "89", "system_id": "69921631b622275a41b9777a"},

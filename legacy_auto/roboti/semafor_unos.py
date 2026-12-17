@@ -73,7 +73,7 @@ def plan(tekme, u, klubovi):
                 upoz.append(f'gost {d[0]["gosti"]} nije u tablici klubova (bez ekipe i kategorije gosta)')
             if dom['kamera'] in u.get('kamere_legacy_lokacije', []):
                 upoz.append(f"kamera {dom['kamera']} je u jesen bila kod kluba, sad je na našoj lokaciji: provjeri tablicu")
-            if any(t['sat'] == u['zadani_sat'].get(t['uzrast']) for t in d):
+            if any(t['status'] == 'najavljeno' and t['sat'] == u['zadani_sat'].get(t['uzrast']) for t in d):
                 upoz.append('sat je jednak zadanom terminu lige, možda još nije potvrđen')
             eventi.append({'datum': datum, 'start': s, 'end': k, 'dom': dom, 'gost': gost, 'tekme': d,
                            'uzrasti': ' i '.join(t['uzrast'] for t in d), 'id': None, 'postoji': None,
@@ -102,21 +102,31 @@ def tijelo(ev, u):
 def provjeri(eventi, postojeci, razmak):
     """Usporedba s postojećim eventima (atributi). Ista kamera: postoji / preklapanje (409). Isti klub: duplikat."""
     for a in postojeci:
-        if a.get('isTest') or not (a.get('startDateTime') and a.get('endDateTime')):
+        if a.get('isTest') or a.get('status') == 'deleted' or not (a.get('startDateTime') and a.get('endDateTime')):
             continue
         s0, e0 = (dt.datetime.fromisoformat(a[k].replace('Z', '+00:00')) for k in ('startDateTime', 'endDateTime'))
         sys_id = (a.get('system') or {}).get('id')
         opis = f'"{a.get("name")}" ({a.get("status")}, {(a.get("system") or {}).get("name", "")[-3:]}, {_hm(s0)}-{_hm(e0)})'
         for ev in eventi:
             preklop = s0 < ev['end'] and ev['start'] < e0
-            if sys_id == ev['dom']['system_id'] and s0 == ev['start'] and e0 == ev['end']:
+            dom = ev['dom']
+            ista_kamera = sys_id == dom['system_id']
+            nas_klub = a.get('clubId') == dom['klub'] or (ista_kamera and _rijec(dom['ime']) in (a.get('name') or '').upper())
+            if ista_kamera and s0 == ev['start'] and e0 == ev['end']:
                 ev['id'], ev['postoji'] = a.get('_id'), 'naš (isti termin, ista kamera)'
-            elif preklop and a.get('clubId') in [ev['dom']['klub'], *ev['dom'].get('drugi_klubovi', [])]:
-                ev['postoji'] = ev['postoji'] or f'klub ima event {opis}'
-            elif preklop and sys_id == ev['dom']['system_id']:
+            elif preklop and nas_klub:
+                dio = '' if s0 <= ev['start'] + dt.timedelta(minutes=30) and e0 >= ev['end'] - dt.timedelta(minutes=30) else ', pokriva samo dio'
+                ev['postoji'] = ev['postoji'] or f'klub ima event {opis}{dio}'
+            elif preklop and ista_kamera:
                 ev['greske'].append(f'kamera zauzeta: {opis}')
-            elif sys_id == ev['dom']['system_id'] and s0 < ev['end'] + razmak and ev['start'] - razmak < e0:
+            elif ista_kamera and s0 < ev['end'] + razmak and ev['start'] - razmak < e0:
                 ev['upozorenja'].append(f'na kameri je blizu drugi event: {opis}')
+
+
+def _rijec(ime):
+    """Prepoznatljiva riječ kluba za usporedbu s nazivom eventa: 'NK HRVATSKI DRAGOVOLJAC' -> 'DRAGOVOLJAC'."""
+    r = [w for w in ime.upper().split() if w not in ('NK', 'HNK', 'GNK', '1919')]
+    return ' '.join(r[-2:]) if r[-1:] == ['CITY'] else r[-1]
 
 
 def _tablica(zaglavlje, redovi):
@@ -195,7 +205,10 @@ def pokreni(px, dn, cfg, argv, danas=None):
     L += _tablica(['dan', 'event', 'naziv', 'tekme', 'kamera', 'stanje', 'upozorenja'], redovi) if redovi else ['Nema tekmi naših klubova u prozoru.']
     if unatrag and eventi:
         bilo = sum(1 for e in eventi if e['postoji'])
-        L += ['', f'Test unatrag: klub je imao live za {bilo} od {len(eventi)}; robot bi dodao {len(eventi) - bilo - sum(1 for e in eventi if e["greske"])}.']
+        dio = sum(1 for e in eventi if e['postoji'] and 'samo dio' in e['postoji'])
+        novi = sum(1 for e in eventi if not e['postoji'] and not e['greske'])
+        L += ['', f'Test unatrag: klub je imao live za {bilo} od {len(eventi)} (od toga samo dio utakmica: {dio}); '
+                  f'robot bi dodao {novi}; kamera zauzeta drugim eventom: {sum(1 for e in eventi if e["greske"] and not e["postoji"])}.']
     if izvan:
         L += ['', 'Domaćin nije u tablici klubova (ne radi se ništa): ' + '; '.join(
             f"{ts[0]['datum']} {ts[0]['domaci']} - {ts[0]['gosti']}" for ts in izvan[:20])]
