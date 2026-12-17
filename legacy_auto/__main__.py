@@ -15,6 +15,7 @@ ROBOTI = {
     'thumbs': 'thumbnail grb vs grb s logom kategorije za evente bez vlastitog thumbnaila',
     'stories': 'Instagram storyji (pregled dana, story utakmice)',
     'unos': 'eventi iz rasporeda: provjera, plan, tek onda unos',
+    'semafor_unos': '2. NL kadeti i juniori iz HNS Semafora: jedan event po domaćinu i danu (JSON s kompa)',
     'cijeli_prijenosi': 'dugi live nakon kraja ide u CIJELI PRIJENOSI (naziv, ekipe, kategorija, thumbnail, naplata)',
     'fix_vods': 'uploadane Dobermann snimke: naziv, skupina, ekipe, naplata, thumbnail',
     'ekipe_live': 'u dugom live eventu mijenja ekipe po satnici',

@@ -127,5 +127,52 @@
     "slika_udio_tamnih": 0.94,
     "stanje": "cuvar_stanje.json",
     "dnevnik": "kvarovi.jsonl"
+  },
+
+  "semafor": {
+    "_opis": "2. NL kadeti/juniori sa HNS Semafora. Kamere su najčešće korištene u jesen 2026 (analiza 17.12.); kamere se sele, tablicu drži Filip.",
+    "json": "rasporedi/semafor/2nl.json",
+    "natjecanja": {
+      "2. NL KADETI A": "114771650",
+      "2. NL KADETI B": "114771674",
+      "2. NL JUNIORI A": "114771687",
+      "2. NL JUNIORI B": "114771691"
+    },
+    "main": "6a7cb34429c9d035fa22d2fa",
+    "naplata": "premium",
+    "dani_unaprijed": 7,
+    "max_starost_h": 36,
+    "prije_min": 15,
+    "trajanje_min": 115,
+    "max_event_min": 360,
+    "razmak_min": 15,
+    "zadani_sat": {
+      "KADETI": "10:00",
+      "JUNIORI": "12:00"
+    },
+    "kamere_legacy_lokacije": [
+      "81",
+      "74",
+      "56",
+      "67",
+      "87",
+      "82"
+    ],
+    "klubovi": {
+      "1024": {"ime": "HNK ZADAR", "klub": "6a7848f1885bdc4b9405585d", "sub": "6a7ccab0254fed040a0ca126", "ekipa": "69a802e99f7f9850a57cf4b0", "kamera": "70", "system_id": "6995e81cac3a683d27b815f4"},
+      "107150": {"ime": "NK POMORAC", "klub": "6a9445119f30c837dc4a22e0", "sub": "6a7ccb55bbaab9fb2272434a", "ekipa": "6af6cf41edb17ccfdbef3d1f", "kamera": "61", "system_id": "6995e600ac3a683d27b815e8"},
+      "1556": {"ime": "NK HALUBJAN", "klub": "6a9d21062b34b872ea8519d9", "sub": "6a7ccaecbbaab9fb22724215", "ekipa": "6aa5b28cea5ed26e83606134", "kamera": "64", "system_id": "6994ab5e894463c5c3b4eab2"},
+      "176168": {"ime": "NK INKER", "klub": "6a8952b6cb757bdb76154200", "sub": "6a7ccb1286ce8866014dd989", "ekipa": "6aecd522fb98644e666d6ce5", "kamera": "67", "system_id": "6995e77c12f4fdeb231b95c2"},
+      "180351": {"ime": "GNK ŠIBENIK", "klub": "6a905617f88128a657e4b39d", "sub": "6a7cc8a8bbaab9fb227239ce", "ekipa": "6ac230cb8c893ab968975b4b", "kamera": "77", "system_id": "699617d1d775b123508834cb", "drugi_klubovi": ["6ab65f3592c679ce0095b2cd"]},
+      "4558": {"ime": "NK ADRIATIC", "klub": "6a0c6c6ff2e08203bc1664c3", "sub": "6a7ccad4254fed040a0ca158", "ekipa": "6acf35ab995f6d1a8a0de45d", "kamera": "82", "system_id": "69961836d23a5a0499c55b35"},
+      "527": {"ime": "NK PRIMORAC", "klub": "6a7dcfa77d00f61d205cebaf", "sub": "6a7ccb6946b1567be00fd35d", "ekipa": "6aaf8bf2caf1e2a1c452ed61", "kamera": "86", "system_id": "699618b619dda354734df284"},
+      "5422": {"ime": "NK KARLOVAC 1919", "klub": "6a678b2199a2b7b0996e6464", "sub": "6a7ccb3546b1567be00fd29b", "ekipa": "6aee1abab0c501800a7b8a34", "kamera": "89", "system_id": "69921631b622275a41b9777a"},
+      "590": {"ime": "NK ZAGREB", "klub": "6a6465a7bfa1b158e24a901d", "sub": "6a7ccbd5254fed040a0ca3f3", "ekipa": "69e7a7c2fa5801e3bdabad72", "kamera": "81", "system_id": "6996182312f4fdeb231b96b6"},
+      "636": {"ime": "NK HRVATSKI DRAGOVOLJAC", "klub": "6a882a4ca5847b8184ee1955", "sub": "6a7ccb0186ce8866014dd932", "ekipa": "69f5ad4fa6afd9c2dd5aa17a", "kamera": "87", "system_id": "699618cb355ad2f4d4128fd6"},
+      "685": {"ime": "NK SAMOBOR", "klub": "6a9d366b21ba0e4d5feeecc9", "sub": "6a7ccb8546b1567be00fd3c1", "ekipa": "6aaf8bcecaf1e2a1c452ec8e", "kamera": "56", "system_id": "6a8ee6579a46c91e2ec685bc"},
+      "905": {"ime": "NK ZAGORA", "klub": "6a9d4b0915c81017d48f3795", "sub": "6a7ccbbd46b1567be00fd448", "ekipa": "6ac495751763d4f1c97209b1", "kamera": "71", "system_id": "6995e8643aaf72573dd11cf9"},
+      "96347": {"ime": "NK ZAGREB CITY", "klub": "6a8a9ecdcb757bdb761a7120", "sub": "6a7ccbe846b1567be00fd4a9", "ekipa": "6aaedfa0c4716784dd63c0bd", "kamera": "72", "system_id": "6994aa7e703ad0ec508871d4"},
+      "96443": {"ime": "HNK ORIJENT", "klub": "6a689555777a482e808b7009", "sub": "6a7cca01bbaab9fb22723ec5", "ekipa": "6a06609167c554f1ae55be4a", "kamera": "76", "system_id": "699617bba2939931398c0dc8"}
+    }
   }
 }
