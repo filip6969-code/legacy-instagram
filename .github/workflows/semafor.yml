@@ -1,0 +1,33 @@
+name: semafor unos (2. NL kadeti i juniori, samo dry)
+# JSON s rasporedom (rasporedi/semafor/2nl.json) puni Filipov komp (python -m legacy_auto.semafor), jer Semafor
+# blokira GitHub. Ovdje se samo čita Pixellot (GET) i piše izvještaj: što bi robot stvorio, što već postoji.
+# Za sad samo grana semafor i samo dry; apply nije dozvoljen (postavke.json apply_dozvoljen).
+on:
+  push:
+    branches: [semafor]
+    paths: ['rasporedi/semafor/**', 'legacy_auto/**', '.github/workflows/semafor.yml']
+permissions: {contents: read}
+concurrency: {group: semafor, cancel-in-progress: false}
+jobs:
+  dry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Testovi
+        run: python -X utf8 -m unittest legacy_auto.tests.test_semafor -q
+      - name: Test unatrag (jesen 2026) i idućih 7 dana
+        if: ${{ hashFiles('rasporedi/semafor/2nl.json') != '' }}
+        env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          LEGACY_SAMO_DRY: '1'
+        run: |
+          LEGACY_OUT=/tmp/out/unatrag python -X utf8 -m legacy_auto semafor_unos --mode dry --od 2026-08-29 --do 2026-12-06
+          LEGACY_OUT=/tmp/out/naprijed python -X utf8 -m legacy_auto semafor_unos --mode dry
+          cat /tmp/out/unatrag/semafor_unos_zadnji.md /tmp/out/naprijed/semafor_unos_zadnji.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: semafor-dry, path: /tmp/out, if-no-files-found: ignore}
