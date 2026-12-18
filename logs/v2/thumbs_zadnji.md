@@ -1,11 +1,10 @@
 # thumbs (apply)
 
-Pregledano 5733 evenata, statusi: {'vod': 5071, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1020. Limit: 50.
+Pregledano 5737 evenata, statusi: {'vod': 5075, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1021. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (1)
-- 6b252dfc78220a6e81efc694 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK VRHNIKA vs RUGVICA SAVA | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 810
@@ -41,17 +40,17 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a0dd80fecf9bea994bcd6c0 | vod | 2026-05-20 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs BORAC | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a08b5eb5937fdd06dbc2c60 | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs ZRINJSKI | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a0894a4f5f459a83c3f515f | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs HSK ZRINJSKI | grb1=da grb2=inicijali | logo kategorije=da
-- Dobermann (svoj stil): 15
+- Dobermann (svoj stil): 19
+  - 6b25389178220a6e81f00c0f | 2026-12-13 | 2018 B2 · NK MATIJA GUBEC vs NK SAVA STRMEC
+  - 6b25375ca27a37ebe5b51697 | 2026-12-13 | 2019 B1 · NK SAVA STRMEC vs NK ZAGOREC B
+  - 6b253626a27a37ebe5b51336 | 2026-12-13 | 2018 B2 · NK MATIJA GUBEC vs NK TRNOVČICA
+  - 6b25350fa27a37ebe5b50b77 | 2026-12-13 | 2019 B1 · NK SAMOBOR vs NK ZAGOREC B
   - 6b2530ae78220a6e81efd85b | 2026-12-13 | 2019 B1 · NK SAMOBOR vs NK SAVA STRMEC
   - 6b252f2fa55b74feda18686a | 2026-12-13 | 2019 B2 · NK HAŠK B vs NK TRNOVČICA
   - 6b252d74a27a37ebe5b4e646 | 2026-12-13 | 2019 A · NK KOBRE SAMOBOR vs NK GORICA A
   - 6b252c1aa27a37ebe5b4e08b | 2026-12-13 | 2019 A · NK ZAGOREC A vs NK GORICA A
   - 6b252aed78220a6e81efb9fe | 2026-12-13 | 2019 A · NK ZAGOREC A vs NK KOBRE SAMOBOR
   - 6b25299278220a6e81efaeb5 | 2026-12-13 | 2018 A · NK ZAGREB A vs NK MLADOST (B) A
-  - 6b252821a27a37ebe5b4d456 | 2026-12-13 | 2018 A · NK ZAGREB A vs NK ZAGOREC VT
-  - 6b2526ec485194d25e2756c2 | 2026-12-13 | 2018 A · NK MLADOST (B) A vs NK ZAGOREC VT
-  - 6b2525a9485194d25e275510 | 2026-12-13 | NK SAMOBOR vs NK ZAGOREC B
-  - 6b1c444cff2a76609ff53d9f | 2026-12-12 | DOBERMANN · SUB 12.12. · cijeli prijenos 10:35-14:45
 - nisu prepoznate dvije prave ekipe: 15
   - 6aafd8713303db541fbff211 | 2026-09-20 | Pitch 2 vs Teren 2 [PITCH 2 / TEREN 2]
   - 6aafce84008bf65605f456fc | 2026-09-20 | Pitch 1 vs Teren 1 [PITCH 1 / TEREN 1]
@@ -65,5 +64,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
 
 ## Greške (0)
-
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
