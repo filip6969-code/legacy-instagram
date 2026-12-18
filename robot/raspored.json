@@ -2833,5 +2833,139 @@
   "home": "NK GORICA A",
   "away": "NK SAMOBOR",
   "name": "2018 A · NK GORICA A vs NK SAMOBOR"
+ },
+ {
+  "start": "2026-12-19T08:00:00Z",
+  "eventId": "6b25a67378220a6e81f3933c",
+  "group": "TIKA TAKA 2013",
+  "home": "NK TRNJE",
+  "away": "NK KURILOVEC",
+  "name": "TIKA TAKA · TRNJE · 2013 · NK TRNJE vs NK KURILOVEC",
+  "homeId": "69e37b237a103c99b7130fb9",
+  "awayId": "6b0026f5822f8e6fa5330f3e"
+ },
+ {
+  "start": "2026-12-19T09:00:00Z",
+  "eventId": "6b25a67378220a6e81f3933c",
+  "group": "TIKA TAKA 2012",
+  "home": "NK TRNJE",
+  "away": "NK KURILOVEC",
+  "name": "TIKA TAKA · TRNJE · 2012 · NK TRNJE vs NK KURILOVEC",
+  "homeId": "69e37b237a103c99b7130fb9",
+  "awayId": "6b0026f5822f8e6fa5330f3e"
+ },
+ {
+  "start": "2026-12-19T10:00:00Z",
+  "eventId": "6b25a67378220a6e81f3933c",
+  "group": "TIKA TAKA 07/08/09",
+  "home": "NK NUR",
+  "away": "NK ZET",
+  "name": "TIKA TAKA · TRNJE · 07/08/09 · NK NUR vs NK ZET"
+ },
+ {
+  "start": "2026-12-19T11:00:00Z",
+  "eventId": "6b25a67378220a6e81f3933c",
+  "group": "TIKA TAKA 2016",
+  "home": "NK PONIKVE DODIG",
+  "away": "NK DUBRAVA",
+  "name": "TIKA TAKA · TRNJE · 2016 · NK PONIKVE DODIG vs NK DUBRAVA",
+  "homeId": "6b1d0093ce7345b8cd56ed1f",
+  "awayId": "69e48c250c01ddaa2e3f0547"
+ },
+ {
+  "start": "2026-12-19T12:00:00Z",
+  "eventId": "6b25a67478220a6e81f39360",
+  "group": "TIKA TAKA 2016",
+  "home": "NK PONIKVE DODIG",
+  "away": "NK ZAGREB CITY NIKO",
+  "name": "TIKA TAKA · TRNJE · 2016 · NK PONIKVE DODIG vs NK ZAGREB CITY NIKO",
+  "homeId": "6b1d0093ce7345b8cd56ed1f",
+  "awayId": "6aaedfa0c4716784dd63c0bd"
+ },
+ {
+  "start": "2026-12-19T13:00:00Z",
+  "eventId": "6b25a67478220a6e81f39360",
+  "group": "TIKA TAKA 2010-11",
+  "home": "NK TRNJE PL",
+  "away": "NK BAN JELAČIĆ VUKOVINA",
+  "name": "TIKA TAKA · TRNJE · 2010-11 · NK TRNJE PL vs NK BAN JELAČIĆ VUKOVINA"
+ },
+ {
+  "start": "2026-12-19T14:00:00Z",
+  "eventId": "6b25a67478220a6e81f39360",
+  "group": "TIKA TAKA 2010-11",
+  "home": "NK TRNJE BJ",
+  "away": "NK CONCORDIA",
+  "name": "TIKA TAKA · TRNJE · 2010-11 · NK TRNJE BJ vs NK CONCORDIA",
+  "homeId": "69e37b237a103c99b7130fb9",
+  "awayId": "6b1d007f394da937c165de0d"
+ },
+ {
+  "start": "2026-12-19T15:00:00Z",
+  "eventId": "6b25a67478220a6e81f39360",
+  "group": "TIKA TAKA 2010-11",
+  "home": "NK BOTINEC",
+  "away": "NK STUDENTSKI GRAD B LOZIĆ",
+  "name": "TIKA TAKA · TRNJE · 2010-11 · NK BOTINEC vs NK STUDENTSKI GRAD B LOZIĆ",
+  "homeId": "6b1d007e8ee920c1bd12d270",
+  "awayId": "6b1d00a5394da937c165dfe7"
+ },
+ {
+  "start": "2026-12-19T16:00:00Z",
+  "eventId": "6b25a67478220a6e81f39360",
+  "group": "TIKA TAKA 2010-11",
+  "home": "NK BOTINEC",
+  "away": "NK ODRA",
+  "name": "TIKA TAKA · TRNJE · 2010-11 · NK BOTINEC vs NK ODRA",
+  "homeId": "6b1d007e8ee920c1bd12d270",
+  "awayId": "6b1d008f394da937c165decf"
+ },
+ {
+  "start": "2026-12-20T08:00:00Z",
+  "eventId": "6b25a676a27a37ebe5b8ac81",
+  "group": "TIKA TAKA 2015",
+  "home": "NK NOVI JELKOVEC",
+  "away": "NK ODRA",
+  "name": "TIKA TAKA · TRNJE · 2015 · NK NOVI JELKOVEC vs NK ODRA",
+  "homeId": "6b1d008ae70b7d8ebeccb031",
+  "awayId": "6b1d008f394da937c165decf"
+ },
+ {
+  "start": "2026-12-20T09:00:00Z",
+  "eventId": "6b25a676a27a37ebe5b8ac81",
+  "group": "TIKA TAKA 2012",
+  "home": "NK JEDINSTVO SVETI KRIŽ ZAČRETJE",
+  "away": "NK BOTINEC",
+  "name": "TIKA TAKA · TRNJE · 2012 · NK JEDINSTVO SVETI KRIŽ ZAČRETJE vs NK BOTINEC",
+  "homeId": "6b1d00c18ee920c1bd12d571",
+  "awayId": "6b1d007e8ee920c1bd12d270"
+ },
+ {
+  "start": "2026-12-20T10:00:00Z",
+  "eventId": "6b25a676a27a37ebe5b8ac81",
+  "group": "TIKA TAKA 2015",
+  "home": "NK DUBRAVA",
+  "away": "NK ODRA",
+  "name": "TIKA TAKA · TRNJE · 2015 · NK DUBRAVA vs NK ODRA",
+  "homeId": "69e48c250c01ddaa2e3f0547",
+  "awayId": "6b1d008f394da937c165decf"
+ },
+ {
+  "start": "2026-12-20T11:00:00Z",
+  "eventId": "6b25a676a27a37ebe5b8ac81",
+  "group": "TIKA TAKA 2010-11",
+  "home": "NK MLADOST BUZIN 2",
+  "away": "NK ĆIRO ACADEMY",
+  "name": "TIKA TAKA · TRNJE · 2010-11 · NK MLADOST BUZIN 2 vs NK ĆIRO ACADEMY"
+ },
+ {
+  "start": "2026-12-20T12:00:00Z",
+  "eventId": "6b25a676a27a37ebe5b8ac81",
+  "group": "TIKA TAKA 2014",
+  "home": "NK KRŠKO POSAVJE",
+  "away": "NK TRNJE B JURILJ",
+  "name": "TIKA TAKA · TRNJE · 2014 · NK KRŠKO POSAVJE vs NK TRNJE B JURILJ",
+  "homeId": "69b2c68ef913e73402f0d8aa",
+  "awayId": "6b06072e5c2687b7a3b169ea"
  }
 ]
