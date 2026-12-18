@@ -1,28 +1,10 @@
 # thumbs (apply)
 
 Pregledano 5781 evenata, statusi: {'upcoming': 22, 'vod': 5097, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1036. Limit: 50.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1054. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (18)
-- 6b25a676a27a37ebe5b8ac81 | upcoming | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 | NK JEDINSTVO SV. KRIŽ ZAČRETJE  ·  NK BOTINEC | NK NOVI JELKOVEC vs NK ODRA | grb1=da grb2=da | logo kategorije=da
-- 6b25a67478220a6e81f39360 | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK TRNJE PLAVI  ·  NK BAN JELAČIĆ VUKOVINA | NK PONIKVE DODIG vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
-- 6b25a67378220a6e81f3933c | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK NUR  ·  NK PONIKVE | NK TRNJE vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
-- 6b25a57978220a6e81f38573 | upcoming | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 | NK SAVICA CC  ·  NK STUDENTSKI GRAD A | NK ZAGREB CITY vs NK RAVNICE VERTUŠ | grb1=da grb2=da | logo kategorije=da
-- 6b25a57939edcd9f8120aae3 | upcoming | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 | NK PRIGORJE MARKUŠEVEC  ·  ŠKOLA NOGOMETA MM | ZIMSKA LIGA TIKA TAKA vs NK ZAGREB CITY 2018. | grb1=da grb2=da | logo kategorije=da
-- 6b25a579a27a37ebe5b89f43 | upcoming | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 | NK NOVI JELKOVEC | ZIMSKA LIGA TIKA TAKA vs NK ZAGREB CITY 2018. | grb1=da grb2=da | logo kategorije=da
-- 6b25a5785905f8a129a4264d | upcoming | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 | NK SAVA JAKUŠEVEC A | NK ILOVAC vs GNK TIGAR SVETA NEDJELJA | grb1=da grb2=da | logo kategorije=da
-- 6b25a578a27a37ebe5b89f23 | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK BAN JELAČIĆ VUKOVINA  ·  NK DUBRAVA | NK SAVA ZAGREB vs NK SAVICA CC | grb1=da grb2=da | logo kategorije=da
-- 6b25a577a27a37ebe5b89eff | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK ZAGOREC KRAPINA  ·  NK INKER ZAPREŠIĆ | HNK SEGESTA vs ZIMSKA LIGA TIKA TAKA | grb1=da grb2=da | logo kategorije=da
-- 6b25a57778220a6e81f38547 | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK POLET BUŠEVEC  ·  ŽNK SIGET | NK ODRA vs NK CONCORDIA | grb1=da grb2=da | logo kategorije=da
-- 6b25a57778220a6e81f38523 | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK RAVNICE  ·  NK SAVICA CC | NK DUBRAVA vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
-- 6b25a57678220a6e81f384f5 | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK GRADIĆI  ·  NK STUDENTSKI GRAD B | NK ZAGREB CITY vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
-- 6b25a5765905f8a129a42615 | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OŠTRC  ·  NK RAVNICE B | NK ZAGREB CITY vs NK RAVNICE | grb1=da grb2=da | logo kategorije=da
-- 6b25a57578220a6e81f384cf | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK NOVI JELKOVEC ŽUTI  ·  NK STUDENTSKI GRAD A | NK STUDENTSKI GRAD vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
-- 6b25a575a27a37ebe5b89ec4 | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK PRIGORJE MARKUŠEVEC  ·  NK STUDENTSKI GRAD B | NK NOVI JELKOVEC BIJELI vs NK STUDENTSKI GRAD A | grb1=da grb2=da | logo kategorije=da
-- 6b25a5745905f8a129a425ee | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OLIMP  ·  NK UTRINA | ZIMSKA LIGA TIKA TAKA vs ŠN KOZJAK | grb1=da grb2=da | logo kategorije=da
-- 6b25a5745905f8a129a425c4 | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK SAVA ZAGREB PLAVI  ·  NK SAVA ZAGREB BIJELI | NK SAVA ZAGREB vs NK NUR | grb1=da grb2=da | logo kategorije=da
-- 6b25a5735905f8a129a425a7 | upcoming | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK SAVA ZAGREB BIJELI  ·  NK SAVA ZAGREB PLAVI | NK SAVA ZAGREB vs ŠN KOZJAK | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 810
@@ -82,5 +64,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
 
 ## Greške (0)
-
-Pregled (18 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
