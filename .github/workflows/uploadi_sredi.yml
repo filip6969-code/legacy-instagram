@@ -1,0 +1,33 @@
+name: uploadi s kamera zamjenjuju rezove (uploadi_sredi)
+# cut/uploadi_sredi.py: upload s panoramom dobije naziv/kategorije/ekipe/thumb starog reza, stari rez isTest. Jedno odobrenje.
+on:
+  workflow_dispatch:
+    inputs:
+      dan: {required: true, description: 'GGGG-MM-DD'}
+      kamere: {required: true, description: 'npr. 82,81,74'}
+      sakrij: {required: false, default: '', description: 'dodatni id-evi za isTest (prazne kopije)'}
+permissions: {contents: read}
+jobs:
+  sredi:
+    environment: pixellot-admin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q requests pillow numpy
+      - env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          DAN: ${{ github.event.inputs.dan }}
+          KAM: ${{ github.event.inputs.kamere }}
+          SAK: ${{ github.event.inputs.sakrij }}
+          LEGACY_OUT: /tmp/out
+        run: |
+          [[ "$DAN" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "dan GGGG-MM-DD"; exit 1; }
+          [[ "$KAM" =~ ^[0-9,]+$ ]] || { echo "kamere brojevi"; exit 1; }
+          [[ "$SAK" =~ ^[0-9a-f,]*$ ]] || { echo "sakrij hex id-evi"; exit 1; }
+          python cut/uploadi_sredi.py --dan "$DAN" --kamere "$KAM" --sakrij "$SAK" --mode apply
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: out, path: /tmp/out, if-no-files-found: ignore}
