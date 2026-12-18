@@ -1,12 +1,14 @@
 # thumbs (apply)
 
-Pregledano 5746 evenata, statusi: {'vod': 5084, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1021. Limit: 50.
+Pregledano 5750 evenata, statusi: {'vod': 5088, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1023. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (2)
-- 6b2545c578220a6e81f08331 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TRNJE BIJELI vs BSK BRDOVEC | grb1=da grb2=da | logo kategorije=da
-- 6b2543dea55b74feda190a63 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK VRHNIKA vs BAN JELAČIĆ VUKOVINA | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (4)
+- 6b254d5639edcd9f811db2a5 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK INKER ZAPREŠIĆ vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
+- 6b254bd0a27a37ebe5b5b8d1 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK INKER ZAPREŠIĆ vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
+- 6b2549e4a27a37ebe5b5aa7b | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | MLADOST BUZIN 2 vs NK PODSUSED | grb1=da grb2=da | logo kategorije=da
+- 6b25480b78220a6e81f08e94 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK VRHNIKA vs NK TRNJE PLAVI | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 810
@@ -67,4 +69,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (4 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
