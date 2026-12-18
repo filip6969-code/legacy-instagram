@@ -1,12 +1,13 @@
 # thumbs (apply)
 
-Pregledano 5752 evenata, statusi: {'vod': 5090, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1027. Limit: 50.
+Pregledano 5755 evenata, statusi: {'vod': 5093, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1029. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (2)
-- 6b2551a239edcd9f811dc861 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK RAVNICE B vs NK BOTINEC | grb1=da grb2=da | logo kategorije=da
-- 6b254f1678220a6e81f0b69d | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK RAVNICE vs NK STUDENTSKI GRAD A | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (3)
+- 6b255aa378220a6e81f12813 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | OLIMP 16 vs NK SAVICA CC ŠLIBAR | grb1=da grb2=da | logo kategorije=da
+- 6b255899a27a37ebe5b61678 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | OLIMP 16 VK vs NK SAVA JAKUŠEVAC A | grb1=da grb2=da | logo kategorije=da
+- 6b2556ac78220a6e81f0e389 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | OLIMP 16 VK vs NK SAVICA CC PETROVIĆ | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 810
@@ -67,4 +68,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (3 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
