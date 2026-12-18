@@ -1,12 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5711 evenata, statusi: {'vod': 5049, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1006. Limit: 50.
+Pregledano 5712 evenata, statusi: {'vod': 5050, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1008. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (2)
-- 6b24d68da27a37ebe5b2ce4a | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TRNJE vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
-- 6b24d1be74697b15ecc04c42 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | HRVATSKI DRAGOVOLJAC vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (1)
+- 6b24db3d78220a6e81edc58c | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA B vs NK DUBRAVA VK | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 810
@@ -63,4 +62,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
