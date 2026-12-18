@@ -1,11 +1,17 @@
 # thumbs (apply)
 
-Pregledano 5712 evenata, statusi: {'vod': 5050, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1008. Limit: 50.
+Pregledano 5719 evenata, statusi: {'vod': 5057, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1009. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (1)
-- 6b24db3d78220a6e81edc58c | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA B vs NK DUBRAVA VK | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (7)
+- 6b24e3dd1d286fc2aac7d839 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠKOLA NOGOMETA MM VK vs NK NOVI JELKOVEC BIJELI | grb1=da grb2=da | logo kategorije=da
+- 6b24e2511d286fc2aac7d440 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK NOVI JELKOVEC ŽUTI vs NK NOVI JELKOVEC BIJELI | grb1=da grb2=da | logo kategorije=da
+- 6b24e176a27a37ebe5b303d4 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA A vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
+- 6b24e1561d286fc2aac7d04a | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA A vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
+- 6b24e123a27a37ebe5b30004 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA A vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
+- 6b24e0c174697b15ecc08ee6 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA A vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
+- 6b24df2578220a6e81edd0a7 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA A vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 810
@@ -62,4 +68,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (7 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
