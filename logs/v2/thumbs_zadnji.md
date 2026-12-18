@@ -1,17 +1,14 @@
 # thumbs (apply)
 
-Pregledano 5719 evenata, statusi: {'vod': 5057, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1009. Limit: 50.
+Pregledano 5723 evenata, statusi: {'vod': 5061, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1016. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (7)
-- 6b24e3dd1d286fc2aac7d839 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠKOLA NOGOMETA MM VK vs NK NOVI JELKOVEC BIJELI | grb1=da grb2=da | logo kategorije=da
-- 6b24e2511d286fc2aac7d440 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK NOVI JELKOVEC ŽUTI vs NK NOVI JELKOVEC BIJELI | grb1=da grb2=da | logo kategorije=da
-- 6b24e176a27a37ebe5b303d4 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA A vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
-- 6b24e1561d286fc2aac7d04a | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA A vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
-- 6b24e123a27a37ebe5b30004 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA A vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
-- 6b24e0c174697b15ecc08ee6 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA A vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
-- 6b24df2578220a6e81edd0a7 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TREŠNJEVKA A vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (4)
+- 6b24eafc74697b15ecc0eaa5 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGREB CITY 2018. VK vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
+- 6b24e88da27a37ebe5b34a58 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK CROATIA 98 vs NK NOVI JELKOVEC | grb1=da grb2=da | logo kategorije=da
+- 6b24e6fb78220a6e81edfebe | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK DUBRAVA vs NK NOVI JELKOVEC BIJELI | grb1=da grb2=da | logo kategorije=da
+- 6b24e5b974697b15ecc0a763 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠKOLA NOGOMETA MM VK vs NK NOVI JELKOVEC ŽUTI | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 810
@@ -68,4 +65,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (7 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (4 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
