@@ -1,6 +1,6 @@
 # thumbs (apply)
 
-Pregledano 5723 evenata, statusi: {'vod': 5061, 'moving-to-vod': 328, 'deleted': 334}.
+Pregledano 5728 evenata, statusi: {'vod': 5066, 'moving-to-vod': 328, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1020. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
@@ -51,12 +51,16 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 6
+- Dobermann (svoj stil): 11
+  - 6b252aed78220a6e81efb9fe | 2026-12-13 | 2019 A · NK ZAGOREC A vs NK KOBRE SAMOBOR
+  - 6b25299278220a6e81efaeb5 | 2026-12-13 | 2018 A · NK ZAGREB A vs NK MLADOST (B) A
+  - 6b252821a27a37ebe5b4d456 | 2026-12-13 | 2018 A · NK ZAGREB A vs NK ZAGOREC VT
+  - 6b2526ec485194d25e2756c2 | 2026-12-13 | 2018 A · NK MLADOST (B) A vs NK ZAGOREC VT
+  - 6b2525a9485194d25e275510 | 2026-12-13 | NK SAMOBOR vs NK ZAGOREC B
   - 6b1c444cff2a76609ff53d9f | 2026-12-12 | DOBERMANN · SUB 12.12. · cijeli prijenos 10:35-14:45
   - 6b1c1e0c2baf69591962fa87 | 2026-12-13 | DOBERMANN · NED 13.12. · cijeli prijenos 14:10-20:05
   - 6b1c1e0ba7b019b68cd77cd3 | 2026-12-13 | DOBERMANN · NED 13.12. · cijeli prijenos 08:06-14:05
   - 6b1c1e0b2baf69591962fa13 | 2026-12-12 | DOBERMANN · SUB 12.12. · cijeli prijenos 17:44-21:03
   - 6b1c1e09a7b019b68cd77b90 | 2026-12-12 | DOBERMANN · SUB 12.12. · cijeli prijenos 07:50-10:30
-  - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
