@@ -38,9 +38,10 @@ def main():
             evs.append(a)
     cam = lambda a: ((a.get('system') or {}).get('name') or '')[-2:]
     hdok = lambda a: bool((a.get('urls') or {}).get('hd')) if isinstance(a.get('urls'), dict) else False
-    novi = [a for a in evs if cam(a) in kam and a.get('streamType') == 'vod' and not a.get('mp4FileInfo')
+    novi = [a for a in evs if cam(a) in kam and a.get('streamType') == 'vod'
             and (a.get('createdAt') or '') >= arg.od and not a.get('isTest')]
-    stari = [a for a in evs if cam(a) in kam and a.get('mp4FileInfo') and not a.get('isTest')
+    # naši rezovi: VOD (ne zixi dugi live) na istoj kameri, kreiran prije uploada; mp4FileInfo se u popisu ne vraća uvijek
+    stari = [a for a in evs if cam(a) in kam and a.get('streamType') == 'vod' and not a.get('isTest')
              and (a.get('createdAt') or '') < arg.od]
     print('NOVI', len(novi), 'STARI REZOVI', len(stari), flush=True)
     plan, uzeti = [], set()
