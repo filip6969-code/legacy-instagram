@@ -1,14 +1,10 @@
 # thumbs (apply)
 
 Pregledano 5759 evenata, statusi: {'vod': 5097, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1032. Limit: 50.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1036. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (4)
-- 6b25635e39edcd9f811e5bc1 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK OLIMP ZAPREŠIĆ B vs NK TREŠNJEVKA A | grb1=da grb2=da | logo kategorije=da
-- 6b2561b239edcd9f811e53a4 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK OLIMP ZAPREŠIĆ B vs NK PODSUSED | grb1=da grb2=da | logo kategorije=da
-- 6b255eb67aa3d7fe623e1fa7 | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ILOVAC vs NK JARUN | grb1=da grb2=da | logo kategorije=da
-- 6b255cb278220a6e81f137da | vod | 2026-12-13 | ZIMSKA LIGA TIKA TAKA 26/27 |  | OLIMP 16 vs NK SAVA JAKUŠEVAC 2017. | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 810
@@ -68,5 +64,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
 
 ## Greške (0)
-
-Pregled (4 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
