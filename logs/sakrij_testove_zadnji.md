@@ -1,7 +1,7 @@
 ## sakrij_testove: APPLY
 
-- Vrijeme: 2026-12-19 02:17 UTC, limit 20
-- Pregledano evenata: 5782 (vod: 5098, deleted: 334, moving-to-vod: 328, upcoming: 22)
+- Vrijeme: 2026-12-19 07:54 UTC, limit 20
+- Pregledano evenata: 5782 (vod: 5098, deleted: 334, moving-to-vod: 328, upcoming: 17, live: 3, initializing: 2)
 - Već isTest: true: 1133
 - SAKRIJ: 0, SUMNJIVO: 220, ZADRZI: 0
 
