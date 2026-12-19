@@ -1,12 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5789 evenata, statusi: {'vod': 5120, 'upcoming': 7, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1060. Limit: 50.
+Pregledano 5790 evenata, statusi: {'vod': 5121, 'upcoming': 7, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1062. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (2)
-- 6b26deed373149620dd70cfb | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SAVA ZAGREB vs NK SAVICA CC | grb1=da grb2=da | logo kategorije=da
-- 6b26dbcc384d952c3b9538f8 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TRNJE vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (1)
+- 6b26e29b384d952c3b958c41 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SAVA ZAGREB vs NK BAN JELAČIĆ VUKOVINA | grb1=da grb2=inicijali | logo kategorije=da
 
 ## Preskočeno
 - isTest: 851
@@ -67,4 +66,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
