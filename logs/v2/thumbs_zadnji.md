@@ -1,6 +1,6 @@
 # thumbs (apply)
 
-Pregledano 5782 evenata, statusi: {'vod': 5103, 'upcoming': 9, 'live': 7, 'initializing': 1, 'moving-to-vod': 328, 'deleted': 334}.
+Pregledano 5782 evenata, statusi: {'vod': 5104, 'upcoming': 8, 'live': 7, 'initializing': 1, 'moving-to-vod': 328, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1055. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
@@ -54,7 +54,7 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 - Dobermann (svoj stil): 9
   - 6b25a59639edcd9f8120ab7c | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs NK ODRA A
   - 6b25a5955905f8a129a426dc | 2026-12-20 | 2020 B · NK MLADOST (B) B vs NK TRNJE B
-  - 6b25a59539edcd9f8120ab63 | 2026-12-19 | 2018 A · NK TREŠNJEVKA A vs NK DUGO SELO A
+  - 6b25a5945905f8a129a426c2 | 2026-12-19 | DOBERMANN · SUB 19.12. · cijeli prijenos 08:00-14:05
   - 6b1c444cff2a76609ff53d9f | 2026-12-12 | DOBERMANN · SUB 12.12. · cijeli prijenos 10:35-14:45
   - 6b1c1e0c2baf69591962fa87 | 2026-12-13 | DOBERMANN · NED 13.12. · cijeli prijenos 14:10-20:05
   - 6b1c1e0ba7b019b68cd77cd3 | 2026-12-13 | DOBERMANN · NED 13.12. · cijeli prijenos 08:06-14:05
