@@ -1,14 +1,18 @@
 # thumbs (apply)
 
-Pregledano 5794 evenata, statusi: {'vod': 5125, 'upcoming': 7, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1066. Limit: 50.
+Pregledano 5798 evenata, statusi: {'upcoming': 10, 'vod': 5126, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1067. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (1)
-- 6b26f2c6384d952c3b961a68 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK BOTINEC vs NK ODRA | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (2)
+- 6b26fa1b78220a6e810084e0 | upcoming | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 | NK SAVA JAKUŠEVEC A | NK ILOVAC vs GNK TIGAR SVETA NEDJELJA | grb1=da grb2=da | logo kategorije=da
+- 6b26f6ef373149620dd7ef23 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK BOTINEC vs NK STUDENTSKI GRAD B | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
-- isTest: 851
+- isTest: 854
+  - 6b25a59639edcd9f8120ab7c | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs NK ODRA A
+  - 6b25a5955905f8a129a426dc | 2026-12-20 | 2020 B · NK MLADOST (B) B vs NK TRNJE B
+  - 6b25a5785905f8a129a4264d | 2026-12-20 | TIKA TAKA · TREŠNJEVKA T1 · NED 20.12. · 2017
   - 6b24e176a27a37ebe5b303d4 | 2026-12-13 | NK TREŠNJEVKA A vs NK KURILOVEC
   - 6b24e1561d286fc2aac7d04a | 2026-12-13 | NK TREŠNJEVKA A vs NK KURILOVEC
   - 6b24e123a27a37ebe5b30004 | 2026-12-13 | NK TREŠNJEVKA A vs NK KURILOVEC
@@ -16,9 +20,6 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b24df2578220a6e81edd0a7 | 2026-12-13 | NK TREŠNJEVKA A vs NK KURILOVEC
   - 6b2319b8fc89eb6f5b0bbceb | 2026-12-16 | TEST PANO (ne dirati, Claude 16.12.)
   - 6b1fc6030d51b19106b32fac | 2026-12-13 | TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs BAN JELAČIĆ VUKOVINA
-  - 6b1fc4c40d51b19106b32250 | 2026-12-13 | TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs RUGVICA SAVA
-  - 6b1fc36a0d51b19106b31b0e | 2026-12-13 | TIKA TAKA · TREŠNJEVKA T1 · 2017 · OLIMP 16 VK vs NK SAVICA CC PETROVIĆ
-  - 6b1fc33ed565b39faa7883de | 2026-12-13 | TIKA TAKA · TRNJE · 2010/11 · NK TRNJE BIJELI vs BSK BRDOVEC
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
@@ -52,18 +53,11 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 10
-  - 6b25a59639edcd9f8120ab7c | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs NK ODRA A
-  - 6b25a5955905f8a129a426dc | 2026-12-20 | 2020 B · NK MLADOST (B) B vs NK TRNJE B
-  - 6b25a59539edcd9f8120ab63 | 2026-12-19 | DOBERMANN · SUB 19.12. · cijeli prijenos 14:10-19:49
-  - 6b25a5945905f8a129a426c2 | 2026-12-19 | DOBERMANN · SUB 19.12. · cijeli prijenos 08:00-14:05
-  - 6b1c444cff2a76609ff53d9f | 2026-12-12 | DOBERMANN · SUB 12.12. · cijeli prijenos 10:35-14:45
-  - 6b1c1e0c2baf69591962fa87 | 2026-12-13 | DOBERMANN · NED 13.12. · cijeli prijenos 14:10-20:05
-  - 6b1c1e0ba7b019b68cd77cd3 | 2026-12-13 | DOBERMANN · NED 13.12. · cijeli prijenos 08:06-14:05
-  - 6b1c1e0b2baf69591962fa13 | 2026-12-12 | DOBERMANN · SUB 12.12. · cijeli prijenos 17:44-21:03
-  - 6b1c1e09a7b019b68cd77b90 | 2026-12-12 | DOBERMANN · SUB 12.12. · cijeli prijenos 07:50-10:30
+- Dobermann (svoj stil): 3
+  - 6b26fa1c316b89285dbb64cf | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs NK ODRA A
+  - 6b26fa1c384d952c3b965201 | 2026-12-20 | 2020 B · NK MLADOST (B) B vs NK TRNJE B
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
 
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
