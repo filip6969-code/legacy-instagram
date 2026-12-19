@@ -1,10 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5781 evenata, statusi: {'upcoming': 22, 'vod': 5097, 'moving-to-vod': 328, 'deleted': 334}.
+Pregledano 5782 evenata, statusi: {'vod': 5098, 'upcoming': 22, 'moving-to-vod': 328, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1054. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 46, novih provjera slike 1, čeka provjeru 0, bannera 46
 
-## Postavljeno (0)
+## Postavljeno (1)
+- banner (tuđi thumbnail): 6b25e41b78220a6e81f71df5 | vod | 2026-12-18 | NK RUDEŠ | JUNIORI 1  ·  MLAĐI PIONIRI 1 | RUDEŠ U12 vs RUDEŠ U13 | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 810
@@ -64,3 +65,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
 
 ## Greške (0)
+
+Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
