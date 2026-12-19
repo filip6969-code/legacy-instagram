@@ -1,13 +1,12 @@
 # thumbs (apply)
 
-Pregledano 5785 evenata, statusi: {'vod': 5115, 'upcoming': 7, 'live': 1, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1055. Limit: 50.
+Pregledano 5787 evenata, statusi: {'vod': 5118, 'upcoming': 7, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1058. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (3)
-- 6b26d07378220a6e81fed5cd | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK UTRINA VK vs ŠN KOZJAK | grb1=inicijali grb2=da | logo kategorije=da
-- 6b26cfcd373149620dd65269 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TRNJE vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
-- 6b26ce19373149620dd641b6 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK UTRINA VK vs NK PODSUSED | grb1=inicijali grb2=da | logo kategorije=da
+## Postavljeno (2)
+- 6b26d682373149620dd69daf | vod | 2026-11-29 | 2. NL KADETI I JUNIORI |  | NK SAMOBOR vs NK ZAGREB | grb1=da grb2=da | logo kategorije=da
+- 6b26d32778220a6e81fefddb | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK OLIMP ZAPREŠIĆ -VK vs ŠN KOZJAK | grb1=inicijali grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 851
@@ -54,9 +53,10 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 9
+- Dobermann (svoj stil): 10
   - 6b25a59639edcd9f8120ab7c | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs NK ODRA A
   - 6b25a5955905f8a129a426dc | 2026-12-20 | 2020 B · NK MLADOST (B) B vs NK TRNJE B
+  - 6b25a59539edcd9f8120ab63 | 2026-12-19 | DOBERMANN · SUB 19.12. · cijeli prijenos 14:10-19:49
   - 6b25a5945905f8a129a426c2 | 2026-12-19 | DOBERMANN · SUB 19.12. · cijeli prijenos 08:00-14:05
   - 6b1c444cff2a76609ff53d9f | 2026-12-12 | DOBERMANN · SUB 12.12. · cijeli prijenos 10:35-14:45
   - 6b1c1e0c2baf69591962fa87 | 2026-12-13 | DOBERMANN · NED 13.12. · cijeli prijenos 14:10-20:05
@@ -67,4 +67,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (3 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
