@@ -1,12 +1,12 @@
 # thumbs (apply)
 
-Pregledano 5798 evenata, statusi: {'upcoming': 10, 'vod': 5126, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1067. Limit: 50.
+Pregledano 5800 evenata, statusi: {'vod': 5128, 'upcoming': 10, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1069. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
 ## Postavljeno (2)
-- 6b26fa1b78220a6e810084e0 | upcoming | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 | NK SAVA JAKUŠEVEC A | NK ILOVAC vs GNK TIGAR SVETA NEDJELJA | grb1=da grb2=da | logo kategorije=da
-- 6b26f6ef373149620dd7ef23 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK BOTINEC vs NK STUDENTSKI GRAD B | grb1=da grb2=da | logo kategorije=da
+- 6b2700947b39936b7e24d08c | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TRNJE vs NK BAN JELAČIĆ VUKOVINA | grb1=da grb2=inicijali | logo kategorije=da
+- 6b26fd51373149620dd825ff | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TRNJE vs NK CONCORDIA | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 854
