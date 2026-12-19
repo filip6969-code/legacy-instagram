@@ -1,6 +1,6 @@
 # thumbs (apply)
 
-Pregledano 5782 evenata, statusi: {'vod': 5098, 'upcoming': 22, 'moving-to-vod': 328, 'deleted': 334}.
+Pregledano 5782 evenata, statusi: {'vod': 5098, 'upcoming': 21, 'initializing': 1, 'moving-to-vod': 328, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1055. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
@@ -40,17 +40,17 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a0dd80fecf9bea994bcd6c0 | vod | 2026-05-20 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs BORAC | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a08b5eb5937fdd06dbc2c60 | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs ZRINJSKI | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a0894a4f5f459a83c3f515f | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs HSK ZRINJSKI | grb1=da grb2=inicijali | logo kategorije=da
-- Dobermann (svoj stil): 30
+- Dobermann (svoj stil): 29
   - 6b25a59639edcd9f8120ab7c | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs NK ODRA A
   - 6b25a5955905f8a129a426dc | 2026-12-20 | 2020 B · NK MLADOST (B) B vs NK TRNJE B
   - 6b25a59539edcd9f8120ab63 | 2026-12-19 | 2018 A · NK TREŠNJEVKA A vs NK DUGO SELO A
-  - 6b25a5945905f8a129a426c2 | 2026-12-19 | 2019 A · NK BUBAMARA A vs NK ZAGREB A
   - 6b25415c78220a6e81f06dff | 2026-12-13 | 2017 B1 · NK MLADOST (B) B vs NK BLATO
   - 6b253fcd78220a6e81f06282 | 2026-12-13 | 2017 B2 · NK LUČKO B vs NK ZAPRUĐE
   - 6b253e9c39edcd9f811d640f | 2026-12-13 | 2019 B1 · NK ZELENGAJ A vs NK BLATO
   - 6b253d55a55b74feda18dcc8 | 2026-12-13 | 2018 B1 · NK KRKA NM vs NK ZELENGAJ A
   - 6b253c2839edcd9f811d35b6 | 2026-12-13 | 2018 B1 · NK KRKA NM vs NK ODRA A
   - 6b253afa39edcd9f811d2703 | 2026-12-13 | 2019 A · NK ZAGREB A vs NK JARUN
+  - 6b2539d0a27a37ebe5b51fbe | 2026-12-13 | 2018 A · NK JARUN vs NK GORICA A
 - nisu prepoznate dvije prave ekipe: 15
   - 6aafd8713303db541fbff211 | 2026-09-20 | Pitch 2 vs Teren 2 [PITCH 2 / TEREN 2]
   - 6aafce84008bf65605f456fc | 2026-09-20 | Pitch 1 vs Teren 1 [PITCH 1 / TEREN 1]
