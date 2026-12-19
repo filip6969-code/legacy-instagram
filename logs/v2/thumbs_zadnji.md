@@ -1,12 +1,12 @@
 # thumbs (apply)
 
-Pregledano 5787 evenata, statusi: {'vod': 5118, 'upcoming': 7, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1058. Limit: 50.
+Pregledano 5789 evenata, statusi: {'vod': 5120, 'upcoming': 7, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1060. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
 ## Postavljeno (2)
-- 6b26d682373149620dd69daf | vod | 2026-11-29 | 2. NL KADETI I JUNIORI |  | NK SAMOBOR vs NK ZAGREB | grb1=da grb2=da | logo kategorije=da
-- 6b26d32778220a6e81fefddb | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK OLIMP ZAPREŠIĆ -VK vs ŠN KOZJAK | grb1=inicijali grb2=da | logo kategorije=da
+- 6b26deed373149620dd70cfb | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SAVA ZAGREB vs NK SAVICA CC | grb1=da grb2=da | logo kategorije=da
+- 6b26dbcc384d952c3b9538f8 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK TRNJE vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 851
