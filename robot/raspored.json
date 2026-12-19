@@ -2535,7 +2535,7 @@
  },
  {
   "start": "2026-12-20T07:15:00Z",
-  "eventId": "6b25a5955905f8a129a426dc",
+  "eventId": "6b26fa1c384d952c3b965201",
   "group": "2020 B",
   "home": "NK MLADOST (B) B",
   "away": "NK TRNJE B",
@@ -2544,7 +2544,7 @@
  },
  {
   "start": "2026-12-20T07:50:00Z",
-  "eventId": "6b25a5955905f8a129a426dc",
+  "eventId": "6b26fa1c384d952c3b965201",
   "group": "2020 B",
   "home": "NK GORICA B",
   "away": "NK TRNJE B",
@@ -2563,7 +2563,7 @@
  },
  {
   "start": "2026-12-20T08:25:00Z",
-  "eventId": "6b25a5955905f8a129a426dc",
+  "eventId": "6b26fa1c384d952c3b965201",
   "group": "2020 A",
   "home": "NK GORICA A",
   "away": "NK ZAGOREC A",
@@ -2580,7 +2580,7 @@
  },
  {
   "start": "2026-12-20T09:00:00Z",
-  "eventId": "6b25a5955905f8a129a426dc",
+  "eventId": "6b26fa1c384d952c3b965201",
   "group": "2020 A",
   "home": "NK TRNJE A",
   "away": "NK ZAGOREC A",
@@ -2607,7 +2607,7 @@
  },
  {
   "start": "2026-12-20T09:35:00Z",
-  "eventId": "6b25a5955905f8a129a426dc",
+  "eventId": "6b26fa1c384d952c3b965201",
   "group": "2020 A",
   "home": "NK RUDEŠ",
   "away": "NK ZAGREB A",
@@ -2642,7 +2642,7 @@
  },
  {
   "start": "2026-12-20T10:10:00Z",
-  "eventId": "6b25a5955905f8a129a426dc",
+  "eventId": "6b26fa1c384d952c3b965201",
   "group": "2019 B2",
   "home": "NK RUDEŠ B",
   "away": "NK ZAGREB B",
@@ -2651,7 +2651,7 @@
  },
  {
   "start": "2026-12-20T10:45:00Z",
-  "eventId": "6b25a5955905f8a129a426dc",
+  "eventId": "6b26fa1c384d952c3b965201",
   "group": "2019 A",
   "home": "NK ZAGOREC A",
   "away": "NK ZAGREB A",
@@ -2676,7 +2676,7 @@
  },
  {
   "start": "2026-12-20T11:20:00Z",
-  "eventId": "6b25a5955905f8a129a426dc",
+  "eventId": "6b26fa1c384d952c3b965201",
   "group": "2018 B1",
   "home": "NK KURILOVEC A",
   "away": "NK ODRA A",
@@ -2705,7 +2705,7 @@
  },
  {
   "start": "2026-12-20T11:55:00Z",
-  "eventId": "6b25a5955905f8a129a426dc",
+  "eventId": "6b26fa1c384d952c3b965201",
   "group": "2018 B3",
   "home": "NK KURILOVEC B",
   "away": "NK DUGO SELO B",
@@ -2714,7 +2714,7 @@
  },
  {
   "start": "2026-12-20T12:30:00Z",
-  "eventId": "6b25a5955905f8a129a426dc",
+  "eventId": "6b26fa1c384d952c3b965201",
   "group": "2019 A",
   "home": "NK ZAGOREC A",
   "away": "NK RUDEŠ A",
@@ -2723,7 +2723,7 @@
  },
  {
   "start": "2026-12-20T13:00:00Z",
-  "eventId": "6b25a5785905f8a129a4264d",
+  "eventId": "6b26fa1b78220a6e810084e0",
   "group": "TIKA TAKA 2017",
   "home": "NK ILOVAC",
   "away": "GNK TIGAR SVETA NEDJELJA",
@@ -2733,7 +2733,7 @@
  },
  {
   "start": "2026-12-20T13:05:00Z",
-  "eventId": "6b25a59639edcd9f8120ab7c",
+  "eventId": "6b26fa1c316b89285dbb64cf",
   "group": "2019 B1",
   "home": "NK ZAGOREC B",
   "away": "NK ODRA A",
@@ -2742,7 +2742,7 @@
  },
  {
   "start": "2026-12-20T13:40:00Z",
-  "eventId": "6b25a59639edcd9f8120ab7c",
+  "eventId": "6b26fa1c316b89285dbb64cf",
   "group": "2018 B3",
   "home": "NK ODRA B",
   "away": "NK DUGO SELO B",
@@ -2751,7 +2751,7 @@
  },
  {
   "start": "2026-12-20T13:45:00Z",
-  "eventId": "6b25a5785905f8a129a4264d",
+  "eventId": "6b26fa1b78220a6e810084e0",
   "group": "TIKA TAKA 2017",
   "home": "NK ILOVAC",
   "away": "NK SAVA JAKUŠEVEC A",
@@ -2759,7 +2759,7 @@
  },
  {
   "start": "2026-12-20T14:15:00Z",
-  "eventId": "6b25a59639edcd9f8120ab7c",
+  "eventId": "6b26fa1c316b89285dbb64cf",
   "group": "2019 B1",
   "home": "NK ZAGOREC B",
   "away": "?",
@@ -2767,7 +2767,7 @@
  },
  {
   "start": "2026-12-20T14:30:00Z",
-  "eventId": "6b25a5785905f8a129a4264d",
+  "eventId": "6b26fa1b78220a6e810084e0",
   "group": "TIKA TAKA 2017",
   "home": "NK SAVA JAKUŠEVEC A",
   "away": "GNK TIGAR SVETA NEDJELJA",
@@ -2775,7 +2775,7 @@
  },
  {
   "start": "2026-12-20T14:50:00Z",
-  "eventId": "6b25a59639edcd9f8120ab7c",
+  "eventId": "6b26fa1c316b89285dbb64cf",
   "group": "2019 B2",
   "home": "NK MLADOST (B) B",
   "away": "NK ODRA B",
@@ -2784,7 +2784,7 @@
  },
  {
   "start": "2026-12-20T15:25:00Z",
-  "eventId": "6b25a59639edcd9f8120ab7c",
+  "eventId": "6b26fa1c316b89285dbb64cf",
   "group": "2019 B2",
   "home": "NK MLADOST (B) B",
   "away": "NK TRNOVČICA",
@@ -2793,7 +2793,7 @@
  },
  {
   "start": "2026-12-20T16:00:00Z",
-  "eventId": "6b25a59639edcd9f8120ab7c",
+  "eventId": "6b26fa1c316b89285dbb64cf",
   "group": "2017 B1",
   "home": "NK BLATO",
   "away": "NK KOBRE SAMOBOR A",
@@ -2802,7 +2802,7 @@
  },
  {
   "start": "2026-12-20T16:35:00Z",
-  "eventId": "6b25a59639edcd9f8120ab7c",
+  "eventId": "6b26fa1c316b89285dbb64cf",
   "group": "2018 A",
   "home": "NK ZAGOREC VT",
   "away": "NK KUSTOŠIJA",
@@ -2811,7 +2811,7 @@
  },
  {
   "start": "2026-12-20T17:10:00Z",
-  "eventId": "6b25a59639edcd9f8120ab7c",
+  "eventId": "6b26fa1c316b89285dbb64cf",
   "group": "2018 A",
   "home": "NK SAMOBOR",
   "away": "NK ZAGOREC VT",
@@ -2819,7 +2819,7 @@
  },
  {
   "start": "2026-12-20T17:45:00Z",
-  "eventId": "6b25a59639edcd9f8120ab7c",
+  "eventId": "6b26fa1c316b89285dbb64cf",
   "group": "2018 A",
   "home": "NK GORICA A",
   "away": "NK KUSTOŠIJA",
@@ -2828,7 +2828,7 @@
  },
  {
   "start": "2026-12-20T18:20:00Z",
-  "eventId": "6b25a59639edcd9f8120ab7c",
+  "eventId": "6b26fa1c316b89285dbb64cf",
   "group": "2018 A",
   "home": "NK GORICA A",
   "away": "NK SAMOBOR",

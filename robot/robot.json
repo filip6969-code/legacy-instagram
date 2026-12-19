@@ -226,18 +226,18 @@
    "kamera": "82"
   },
   {
-   "id": "6b25a5955905f8a129a426dc",
+   "id": "6b26fa1c384d952c3b965201",
    "start": "2026-12-20T07:10:00Z",
    "end": "2026-12-20T13:05:00Z",
    "lok": "DOBERMANN",
-   "kamera": "82"
+   "kamera": "72"
   },
   {
-   "id": "6b25a59639edcd9f8120ab7c",
+   "id": "6b26fa1c316b89285dbb64cf",
    "start": "2026-12-20T13:10:00Z",
    "end": "2026-12-20T19:00:00Z",
    "lok": "DOBERMANN",
-   "kamera": "82"
+   "kamera": "72"
   },
   {
    "id": "6b25a5735905f8a129a425a7",
@@ -306,7 +306,7 @@
    "lok": "RAVNICE"
   },
   {
-   "id": "6b25a5785905f8a129a4264d",
+   "id": "6b26fa1b78220a6e810084e0",
    "start": "2026-12-20T12:50:00Z",
    "end": "2026-12-20T15:20:00Z",
    "lok": "TREŠNJEVKA T1"
