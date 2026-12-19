@@ -1,11 +1,11 @@
 # thumbs (apply)
 
-Pregledano 5793 evenata, statusi: {'vod': 5124, 'upcoming': 7, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1065. Limit: 50.
+Pregledano 5794 evenata, statusi: {'vod': 5125, 'upcoming': 7, 'moving-to-vod': 328, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1066. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
 ## Postavljeno (1)
-- 6b26ebbd78220a6e8100105e | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK DUBRAVA vs NK KURILOVEC | grb1=da grb2=da | logo kategorije=da
+- 6b26f2c6384d952c3b961a68 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK BOTINEC vs NK ODRA | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 851
