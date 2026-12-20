@@ -18,5 +18,5 @@ for off in (0, 100, 200):
         seen.add(e['id'])
         sy = a.get('system'); sid = sy.get('id') if isinstance(sy, dict) else sy
         u = a.get('urls') or {}
-        print('EV', e['id'], st, a.get('endDateTime'), a.get('status'), a.get('streamType'), 'test' if a.get('isTest') else '-',
+        print('EV', e['id'], st, a.get('createdAt'), a.get('endDateTime'), a.get('status'), a.get('streamType'), 'test' if a.get('isTest') else '-',
               'SYS', sid, ven.get(sid), 'URLS', sorted(u.keys()) if isinstance(u, dict) else u, '|', a.get('name'))
