@@ -1,9 +1,15 @@
-"""Samo čitanje: status i video URL-ovi eventa. python status.py id,id (zadano stari primjer)."""
+"""Samo čitanje (grana kamere-20-12): svi eventi 19./20.12. s kamerom, statusom i ima li video."""
 import json, sys
 import robot as R
-ids = (sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else '6b0a11f22c4e84aed7480c93').split(',')
-for eid in ids:
-    s, d = R.api('GET', f'/events/{eid.strip()}'); a = d['data']['attributes']
-    print('STATUS', eid, a['name'], a['startDateTime'], a['endDateTime'], a['status'], a.get('streamType'),
-          {k: a.get(k) for k in ('systemStatus','productionStatus','streamStatus','liveStatus') if a.get(k) is not None})
-    print('URLS', eid, json.dumps(a.get('urls'))[:3000])
+s, d = R.api('GET', '/events?limit=200&sort=-startDateTime')
+for e in d.get('data') or []:
+    a = e.get('attributes') or e
+    st = a.get('startDateTime') or ''
+    if not st.startswith(('2026-12-19', '2026-12-20')): continue
+    sysf = a.get('system') or a.get('systemId')
+    if isinstance(sysf, dict): sysf = sysf.get('name') or sysf.get('serialNumber') or sysf.get('id')
+    u = a.get('urls') or {}
+    print('EV', e.get('id') or a.get('_id'), st, a.get('endDateTime'), a.get('status'), a.get('streamType'),
+          'test' if a.get('isTest') else '-', 'SYS', sysf, a.get('systemId'), 'URLS', sorted(u.keys()) if isinstance(u, dict) else u, '|', a.get('name'))
+print('KEYS', sorted((d['data'][0].get('attributes') or {}).keys()))
+print('SYS0', json.dumps((d['data'][0].get('attributes') or {}).get('system'))[:500])
