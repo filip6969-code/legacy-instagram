@@ -7,7 +7,7 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 ## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 854
+- isTest: 855
   - 6b25a59639edcd9f8120ab7c | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs NK ODRA A
   - 6b25a5955905f8a129a426dc | 2026-12-20 | 2020 B · NK MLADOST (B) B vs NK TRNJE B
   - 6b25a5785905f8a129a4264d | 2026-12-20 | TIKA TAKA · TREŠNJEVKA T1 · NED 20.12. · 2017
