@@ -1,6 +1,6 @@
 # thumbs (apply)
 
-Pregledano 5807 evenata, statusi: {'vod': 5141, 'live': 1, 'initializing': 1, 'moving-to-vod': 330, 'deleted': 334}.
+Pregledano 5807 evenata, statusi: {'vod': 5142, 'moving-to-vod': 331, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1078. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
@@ -51,7 +51,8 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 2
+- Dobermann (svoj stil): 3
+  - 6b26fa1c316b89285dbb64cf | 2026-12-20 | DOBERMANN · NED 20.12. · cijeli prijenos 14:10-20:00
   - 6b26fa1c384d952c3b965201 | 2026-12-20 | DOBERMANN · NED 20.12. · cijeli prijenos 08:10-14:05
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
