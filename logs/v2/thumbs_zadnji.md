@@ -1,11 +1,13 @@
 # thumbs (apply)
 
-Pregledano 5808 evenata, statusi: {'vod': 5143, 'moving-to-vod': 331, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1078. Limit: 50.
+Pregledano 5811 evenata, statusi: {'vod': 5146, 'moving-to-vod': 331, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1079. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (1)
-- 6b284b8eebed1efc4611c3e2 | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SAVICA CC vs NK STUDENTSKI GRAD B | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (3)
+- 6b285334373149620de0c2df | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK KRŠKO POSAVJE vs NK TRNJE B JURILJ | grb1=da grb2=inicijali | logo kategorije=da
+- 6b284f0078220a6e81099abb | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGREB CITY 2015 NIKO vs NK RAVNICE VERTUŠ | grb1=inicijali grb2=da | logo kategorije=da
+- 6b284d41373149620de0a37b | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SAVICA CC vs NK STUDENTSKI GRAD A | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 894
@@ -59,4 +61,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (1 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (3 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
