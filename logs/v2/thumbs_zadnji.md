@@ -1,13 +1,10 @@
 # thumbs (apply)
 
 Pregledano 5807 evenata, statusi: {'vod': 5140, 'live': 2, 'initializing': 2, 'moving-to-vod': 329, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1075. Limit: 50.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1078. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (3)
-- 6b27d2ba373149620ddd6624 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK MLADOST ZABOK vs NK ODRA | grb1=da grb2=da | logo kategorije=da
-- 6b27d0e9229c3d006a9ddc9c | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGOREC KRAPINA vs NK INKER ZAPREŠIĆ | grb1=da grb2=da | logo kategorije=da
-- 6b27ce8678220a6e810608c2 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | HNK SEGESTA PRPIĆ vs NK INKER ZAPREŠIĆ | grb1=inicijali grb2=da | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 894
@@ -59,5 +56,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
-
-Pregled (3 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
