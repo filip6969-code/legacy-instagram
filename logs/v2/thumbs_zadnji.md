@@ -1,15 +1,14 @@
 # thumbs (apply)
 
-Pregledano 5803 evenata, statusi: {'vod': 5131, 'upcoming': 10, 'moving-to-vod': 328, 'deleted': 334}.
+Pregledano 5803 evenata, statusi: {'vod': 5131, 'upcoming': 8, 'live': 1, 'initializing': 1, 'moving-to-vod': 328, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1074. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
 ## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 897
+- isTest: 896
   - 6b25a59639edcd9f8120ab7c | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs NK ODRA A
-  - 6b25a5955905f8a129a426dc | 2026-12-20 | 2020 B · NK MLADOST (B) B vs NK TRNJE B
   - 6b25a5785905f8a129a4264d | 2026-12-20 | TIKA TAKA · TREŠNJEVKA T1 · NED 20.12. · 2017
   - 6b24e176a27a37ebe5b303d4 | 2026-12-13 | NK TREŠNJEVKA A vs NK KURILOVEC
   - 6b24e1561d286fc2aac7d04a | 2026-12-13 | NK TREŠNJEVKA A vs NK KURILOVEC
@@ -18,6 +17,7 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b24df2578220a6e81edd0a7 | 2026-12-13 | NK TREŠNJEVKA A vs NK KURILOVEC
   - 6b2319b8fc89eb6f5b0bbceb | 2026-12-16 | TEST PANO (ne dirati, Claude 16.12.)
   - 6b1fc6030d51b19106b32fac | 2026-12-13 | TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs BAN JELAČIĆ VUKOVINA
+  - 6b1fc4c40d51b19106b32250 | 2026-12-13 | TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs RUGVICA SAVA
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
@@ -51,9 +51,8 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 3
+- Dobermann (svoj stil): 2
   - 6b26fa1c316b89285dbb64cf | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs NK ODRA A
-  - 6b26fa1c384d952c3b965201 | 2026-12-20 | 2020 B · NK MLADOST (B) B vs NK TRNJE B
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
