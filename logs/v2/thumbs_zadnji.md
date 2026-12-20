@@ -1,13 +1,10 @@
 # thumbs (apply)
 
 Pregledano 5803 evenata, statusi: {'vod': 5131, 'upcoming': 10, 'moving-to-vod': 328, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1071. Limit: 50.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1074. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (3)
-- 6b277261aae0cae1d177e42e | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK PONIKVE vs NK DUBRAVA | grb1=da grb2=da | logo kategorije=da
-- 6b27716aaae0cae1d177e18e | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK PONIKVE vs NK ZAGREB CITY -1POL | grb1=da grb2=inicijali | logo kategorije=da
-- 6b276ef6373149620ddacf55 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK PONIKVE vs NK ZAGREB CITY -2POL | grb1=da grb2=inicijali | logo kategorije=da
+## Postavljeno (0)
 
 ## Preskočeno
 - isTest: 897
@@ -60,5 +57,3 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
-
-Pregled (3 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
