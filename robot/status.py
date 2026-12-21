@@ -14,7 +14,7 @@ for off in (0, 100, 200):
     for e in (d.get('data') or []) if isinstance(d, dict) else []:
         a = e.get('attributes') or {}
         st = a.get('startDateTime') or ''
-        if not st.startswith(('2026-12-19', '2026-12-20')) or e['id'] in seen: continue
+        if not (st.startswith(('2026-12-19', '2026-12-20')) or (a.get('createdAt') or '') >= '2026-12-21') or e['id'] in seen: continue
         seen.add(e['id'])
         sy = a.get('system'); sid = sy.get('id') if isinstance(sy, dict) else sy
         u = a.get('urls') or {}
