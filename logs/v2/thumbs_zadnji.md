@@ -1,6 +1,6 @@
 # thumbs (apply)
 
-Pregledano 5816 evenata, statusi: {'vod': 5151, 'moving-to-vod': 331, 'deleted': 334}.
+Pregledano 5820 evenata, statusi: {'vod': 5155, 'moving-to-vod': 331, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1087. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
@@ -51,7 +51,11 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 3
+- Dobermann (svoj stil): 7
+  - 6b292d13373149620de5bd95 | 2026-12-20 | 2018 A · NK ZAGOREC VT vs NK KUSTOŠIJA
+  - 6b292bdd66dc669e7347a496 | 2026-12-20 | 2018 A · NK SAMOBOR vs NK ZAGOREC VT
+  - 6b292aa912342b4bcc3d2f4d | 2026-12-20 | 2018 A · NK GORICA A vs NK KUSTOŠIJA
+  - 6b292963373149620de59f24 | 2026-12-20 | 2018 A · NK GORICA A vs NK SAMOBOR
   - 6b26fa1c316b89285dbb64cf | 2026-12-20 | DOBERMANN · NED 20.12. · cijeli prijenos 14:10-20:00
   - 6b26fa1c384d952c3b965201 | 2026-12-20 | DOBERMANN · NED 20.12. · cijeli prijenos 08:10-14:05
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
