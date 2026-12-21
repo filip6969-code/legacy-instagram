@@ -1,6 +1,6 @@
 # thumbs (apply)
 
-Pregledano 5828 evenata, statusi: {'vod': 5163, 'moving-to-vod': 331, 'deleted': 334}.
+Pregledano 5833 evenata, statusi: {'vod': 5168, 'moving-to-vod': 331, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1087. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
@@ -40,17 +40,17 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a0dd80fecf9bea994bcd6c0 | vod | 2026-05-20 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs BORAC | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a08b5eb5937fdd06dbc2c60 | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs ZRINJSKI | grb1=da grb2=inicijali | logo kategorije=da
   - banner (ista slika na 11 utakmica (8 različitih parova)): 6a0894a4f5f459a83c3f515f | vod | 2026-05-16 | HŠK POSUŠJE | SENIORI | HŠK POSUŠJE vs HSK ZRINJSKI | grb1=da grb2=inicijali | logo kategorije=da
-- Dobermann (svoj stil): 15
+- Dobermann (svoj stil): 20
+  - 6b2941fd373149620de65a23 | 2026-12-20 | 2020 A · NK TRNJE A vs NK ZAGOREC A
+  - 6b29409166dc669e73483e26 | 2026-12-20 | 2020 A · NK RUDEŠ vs NK ZAGREB A
+  - 6b293f27aede468a96a9c413 | 2026-12-20 | 2019 B2 · NK RUDEŠ B vs NK ZAGREB B
+  - 6b293df2373149620de642a6 | 2026-12-20 | 2019 A · NK ZAGOREC A vs NK ZAGREB A
+  - 6b293c84373149620de639f9 | 2026-12-20 | 2018 B1 · NK KURILOVEC A vs NK ODRA A
   - 6b293b51aede468a96a9a850 | 2026-12-20 | 2018 B3 · NK KURILOVEC B vs NK DUGO SELO B
   - 6b29360366dc669e73480498 | 2026-12-20 | 2019 A · NK ZAGOREC A vs NK RUDEŠ A
   - 6b293501373149620de611d1 | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs NK ODRA A
   - 6b293392aede468a96a97e57 | 2026-12-20 | 2018 B3 · NK ODRA B vs NK DUGO SELO B
   - 6b293221373149620de600dc | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs ?
-  - 6b2930f412342b4bcc3d6906 | 2026-12-20 | 2019 B2 · NK MLADOST (B) B vs NK ODRA B
-  - 6b292fb6373149620de5d7d4 | 2026-12-20 | 2019 B2 · NK MLADOST (B) B vs NK TRNOVČICA
-  - 6b292e4f373149620de5c2f7 | 2026-12-20 | 2017 B1 · NK BLATO vs NK KOBRE SAMOBOR A
-  - 6b292d13373149620de5bd95 | 2026-12-20 | 2018 A · NK ZAGOREC VT vs NK KUSTOŠIJA
-  - 6b292bdd66dc669e7347a496 | 2026-12-20 | 2018 A · NK SAMOBOR vs NK ZAGOREC VT
 - nisu prepoznate dvije prave ekipe: 15
   - 6aafd8713303db541fbff211 | 2026-09-20 | Pitch 2 vs Teren 2 [PITCH 2 / TEREN 2]
   - 6aafce84008bf65605f456fc | 2026-09-20 | Pitch 1 vs Teren 1 [PITCH 1 / TEREN 1]
