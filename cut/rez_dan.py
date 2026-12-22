@@ -10,7 +10,8 @@ Za svaku tekmu iz robot/raspored.json tog dana:
     (naziv, ekipe iz Teams, klupske potkategorije, thumbnail); prazne kopije uploada idu isTest (ništa se ne briše),
   - inače: ffmpeg iz cloud HLS-a -> multipart upload -> novi VOD event (klub, kamera, ekipe, kategorije, premium)
     -> thumbnail (Dobermann: docs/thumbs/rez-<dan>/<kljuc>.jpg, Tika Taka: grb vs grb kao robot thumbs).
-cut/uploadi_mapa.json {"GGGG-MM-DD": {eventId: {start, home[, sufiks]}}} ručno veže upload za red rasporeda (obje lige).
+cut/uploadi_mapa.json {"GGGG-MM-DD": [{naziv, pocetak, start, home[, sufiks]}]} ručno veže upload (naziv i početak u adminu)
+za red rasporeda (start, home), za obje lige.
 Za taj dan vrijedi samo mapa: uploadi se sređuju bez nagađanja i ništa se ne skriva (isTest se ne dira).
 --samo-uploadi: bez rezanja iz clouda. Ekipa bez ID-a traži se po imenu u Teams; ako je nema, upiše se samo naziv.
 Dry (zadano) ništa ne šalje: Pixellot klijent odbija sve osim GET-a. Izlaz u /tmp/out (plan, pregled thumbova, log).
@@ -166,6 +167,30 @@ def main():
     # ---------- ručna mapa uploada i ekipe bez ID-a ----------
     mf = os.path.join(ROOT, 'cut', 'uploadi_mapa.json')
     rucno = (json.load(open(mf, encoding='utf-8')) if os.path.exists(mf) else {}).get(D)
+    if rucno is not None:
+        jed = lambda x: re.sub(r'\s+', ' ', x or '').strip()
+        veze, bez_veze = {}, []
+        for v in rucno:
+            m_ = [a['id'] for a in evs if a.get('streamType') == 'vod' and not a.get('isTest') and jed(a.get('name')) == v['naziv']
+                  and abs((t_(a['startDateTime']) - t_(v['pocetak'])).total_seconds()) < 90]
+            veze.update({i: v for i in m_})
+            if not m_:
+                bez_veze.append(v['naziv'] + ' ' + v['pocetak'])
+        print('MAPA', len(rucno), 'redova ->', len(veze), 'evenata; nije nađeno:', bez_veze, flush=True)
+        rucno = veze
+    print('TT POTKATEGORIJE', sorted(tt_sub_po_imenu), flush=True)
+
+    def tt_sub(ime):
+        """Klupska potkategorija: mapa, točno ime, pa najdulje ime potkategorije kojim ime ekipe počinje."""
+        for k in (norm(mapa.get(norm(ime), '')), norm(ime)):
+            if k in tt_sub_po_imenu:
+                return k
+        for k in (norm(mapa.get(norm(ime), '')), norm(ime)):
+            c = [x for x in tt_sub_po_imenu if x and k.startswith(x + ' ')]
+            if c:
+                return max(c, key=len)
+        return None
+
     teams = {}
     for x in px.sve('/teams'):
         teams.setdefault(fullkey(atributi(x).get('name') or ''), x['id'])
@@ -173,7 +198,7 @@ def main():
         for k in ('home', 'away'):
             if t.get(k + 'Id'):
                 continue
-            for ime in (t[k], mapa.get(norm(t[k])) or ''):
+            for ime in (t[k], mapa.get(norm(t[k])) or '', cats[tt_sub_po_imenu[tt_sub(t[k])]]['name'] if t['tt'] and tt_sub(t[k]) else ''):
                 if ime and fullkey(ime) in teams:
                     t[k + 'Id'] = teams[fullkey(ime)]
                     t.setdefault('nadjeno', []).append(f'{t[k]} = {ime}')
@@ -195,11 +220,9 @@ def main():
             for n in (t['home'], t['away']):
                 cilj = norm(mapa.get(norm(n), ''))
                 sid = tt_sub_po_imenu.get(cilj)
-                if not sid and cilj:
-                    sl_ = [v for k, v in tt_sub_po_imenu.items() if k.startswith(cilj + ' ') or cilj.startswith(k + ' ')]
-                    sid = sl_[0] if len(sl_) == 1 else None
+                sid = sid or tt_sub_po_imenu.get(tt_sub(n))
                 if not sid:
-                    (biljeske if rucno is not None else p.setdefault('greske', [])).append(f'nema klupske potkategorije za {n} ({mapa.get(norm(n))}); TT potkategorije sa slicnim imenom: ' + ', '.join(k for k in tt_sub_po_imenu if cilj.split(' ')[-1] in k))
+                    (biljeske if rucno is not None else p.setdefault('greske', [])).append(f'nema klupske potkategorije za {n}')
                 elif sid not in subs:
                     subs.append(sid)
             p['categories'] = [{'main': TT_MAIN, 'sub': subs}]
@@ -301,7 +324,7 @@ def main():
             tm = ek.by_id(tid)
             u = find_url((tm or {}).get('images') or (tm or {}).get('logo')) if tm else None
             ime = p['home'] if i == 1 else p['away']
-            u = u or ek.logo_for(ime, None, tt_main.get('name') or '', None) or (ek.logo_for(mapa[norm(ime)], None, tt_main.get('name') or '', None) if mapa.get(norm(ime)) else None)
+            u = u or ek.logo_for(ime, None, tt_main.get('name') or '', None) or (ek.logo_for(cats[tt_sub_po_imenu[tt_sub(ime)]]['name'], None, tt_main.get('name') or '', None) if tt_sub(ime) else None)
             if i == 1: l1 = u
             else: l2 = u
         ev = dict(main=G.clean(tt_main.get('name')), label=p['label'], team1=p['home'], team2=p['away'], logo1=l1, logo2=l2,
