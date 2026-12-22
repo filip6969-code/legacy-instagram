@@ -287,8 +287,9 @@ def main():
         if arg.samo_uploadi:
             plan.append(dict(p, tip='preskoci', razlog='nema uploada, rez isključen'))
             continue
-        if p['name'] in postoji:
-            p.update(tip='vec_postoji', id=postoji[p['name']])
+        isti_naziv = [n for n in postoji if n == p['name'] or (n or '').startswith(p['name'] + ' (')]   # i "(1. poluvrijeme)"
+        if isti_naziv:
+            p.update(tip='vec_postoji', id=postoji[isti_naziv[0]])
             plan.append(p); continue
         # rez iz clouda: dugi live na istoj kameri s najviše pokrivanja
         naj, pok = None, 0
