@@ -1,16 +1,42 @@
 name: rez cijelog dana (rez_dan)
-# cijeli dan u JEDNOM jobu (cut/rez_dan.py), jedno odobrenje okoline pixellot-admin.
+# cijeli dan u JEDNOM jobu (cut/rez_dan.py). apply traži jedno odobrenje okoline pixellot-admin,
+# plan (nacin=dry) samo čita: Pixellot klijent u dry načinu odbija sve osim GET-a.
 on:
   workflow_dispatch:
     inputs:
       nalog: {required: true, description: 'dan, npr. 2026-12-12'}
+      nacin: {required: false, default: 'apply', type: choice, options: [apply, dry]}
+      samo_uploadi: {required: false, default: 'ne', type: choice, options: ['ne', 'da'], description: 'da = bez rezanja iz clouda'}
 permissions: {contents: read}
 concurrency: {group: 'rez-dan-${{ github.event.inputs.nalog }}'}
 jobs:
+  plan:
+    if: github.event.inputs.nacin == 'dry'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q requests pillow numpy
+      - env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          DAN_IN: ${{ github.event.inputs.nalog }}
+          SAMO_UPLOADI: ${{ github.event.inputs.samo_uploadi }}
+          LEGACY_SAMO_DRY: '1'
+          LEGACY_OUT: /tmp/out
+        run: |
+          [[ "$DAN_IN" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "nalog je datum GGGG-MM-DD"; exit 1; }
+          python cut/rez_dan.py --dan "$DAN_IN" --mode dry $([[ "$SAMO_UPLOADI" == da ]] && echo --samo-uploadi)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: out, path: /tmp/out, if-no-files-found: ignore}
   rez:
+    if: github.event.inputs.nacin != 'dry'
     environment: pixellot-admin   # jedno odobrenje za sve
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,10 +46,11 @@ jobs:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
           PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
           DAN_IN: ${{ github.event.inputs.nalog }}
+          SAMO_UPLOADI: ${{ github.event.inputs.samo_uploadi }}
           LEGACY_OUT: /tmp/out
         run: |
-          [[ "$DAN_IN" =~ ^2026-[0-9]{2}-[0-9]{2}$ ]] || { echo "nalog je datum GGGG-MM-DD"; exit 1; }
-          python cut/rez_dan.py --dan "$DAN_IN" --mode apply --paralelno 3
+          [[ "$DAN_IN" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "nalog je datum GGGG-MM-DD"; exit 1; }
+          python cut/rez_dan.py --dan "$DAN_IN" --mode apply --paralelno 3 $([[ "$SAMO_UPLOADI" == da ]] && echo --samo-uploadi)
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: out, path: /tmp/out, if-no-files-found: ignore}

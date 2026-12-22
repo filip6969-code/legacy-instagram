@@ -1,0 +1,358 @@
+{
+ "2026-12-19": [
+  {
+   "naziv": "NK SAVA ZAGREB vs NK SAVICA CC",
+   "pocetak": "2026-12-19T07:56Z",
+   "start": "2026-12-19T08:00:00Z",
+   "home": "NK SAVA (Z)",
+   "away": "NK SAVICA CC ZEBIĆ"
+  },
+  {
+   "naziv": "NK TRNJE vs NK KURILOVEC",
+   "pocetak": "2026-12-19T07:58Z",
+   "start": "2026-12-19T08:00:00Z",
+   "home": "NK TRNJE",
+   "away": "NK KURILOVEC"
+  },
+  {
+   "naziv": "NK OLIMP ZAPREŠIĆ -VK vs ŠN KOZJAK",
+   "pocetak": "2026-12-19T08:44Z",
+   "start": "2026-12-19T08:45:00Z",
+   "home": "NK OLIMP ZAPREŠIĆ",
+   "away": "ŠN KOZJAK"
+  },
+  {
+   "naziv": "NK TRNJE vs NK KURILOVEC",
+   "pocetak": "2026-12-19T08:54Z",
+   "start": "2026-12-19T09:00:00Z",
+   "home": "NK TRNJE",
+   "away": "NK KURILOVEC"
+  },
+  {
+   "naziv": "NK SAVA ZAGREB vs NK BAN JELAČIĆ VUKOVINA",
+   "pocetak": "2026-12-19T08:55Z",
+   "start": "2026-12-19T09:00:00Z",
+   "home": "NK SAVA (Z)",
+   "away": "NK BAN JELAČIĆ VUKOVINA"
+  },
+  {
+   "naziv": "NK UTRINA VK vs ŠN KOZJAK",
+   "pocetak": "2026-12-19T09:29Z",
+   "start": "2026-12-19T09:30:00Z",
+   "home": "NK UTRINA  KRULJAC",
+   "away": "ŠN KOZJAK"
+  },
+  {
+   "naziv": "NK NUR vs NK ZET",
+   "pocetak": "2026-12-19T09:53Z",
+   "start": "2026-12-19T10:00:00Z",
+   "home": "NK NUR",
+   "away": "NK ZET"
+  },
+  {
+   "naziv": "HNK SEGESTA PRPIĆ vs NK ZAGOREC KRAPINA",
+   "pocetak": "2026-12-19T09:55Z",
+   "start": "2026-12-19T10:00:00Z",
+   "home": "HNK SEGESTA PRPIĆ",
+   "away": "NK ZAGOREC KRAPINA"
+  },
+  {
+   "naziv": "NK DUBRAVA vs NK KURILOVEC",
+   "pocetak": "2026-12-19T09:56Z",
+   "start": "2026-12-19T10:00:00Z",
+   "home": "NK DUBRAVA",
+   "away": "NK KURILOVEC"
+  },
+  {
+   "naziv": "NK UTRINA VK vs NK PODSUSED",
+   "pocetak": "2026-12-19T10:04Z",
+   "start": "2026-12-19T10:05:00Z",
+   "home": "NK UTRINA  KRULJAC",
+   "away": "NK PODSUSED"
+  },
+  {
+   "naziv": "HNK SEGESTA PRPIĆ vs NK INKER ZAPREŠIĆ",
+   "pocetak": "2026-12-19T10:55Z",
+   "start": "2026-12-19T11:00:00Z",
+   "home": "HNK SEGESTA PRPIĆ",
+   "away": "NK INKER ZAPREŠIĆ"
+  },
+  {
+   "naziv": "NK DUBRAVA vs NK KURILOVEC",
+   "pocetak": "2026-12-19T10:56Z",
+   "start": "2026-12-19T11:00:00Z",
+   "home": "NK DUBRAVA",
+   "away": "NK KURILOVEC"
+  },
+  {
+   "naziv": "NK PONIKVE vs NK DUBRAVA",
+   "pocetak": "2026-12-19T10:59Z",
+   "start": "2026-12-19T11:00:00Z",
+   "home": "NK PONIKVE DODIG",
+   "away": "NK DUBRAVA"
+  },
+  {
+   "naziv": "NK ZAGOREC KRAPINA vs NK INKER ZAPREŠIĆ",
+   "pocetak": "2026-12-19T11:56Z",
+   "start": "2026-12-19T12:00:00Z",
+   "home": "NK ZAGOREC KRAPINA",
+   "away": "NK INKER ZAPREŠIĆ"
+  },
+  {
+   "naziv": "NK PONIKVE vs NK ZAGREB CITY -1pol",
+   "pocetak": "2026-12-19T12:01Z",
+   "start": "2026-12-19T12:00:00Z",
+   "home": "NK PONIKVE DODIG",
+   "sufiks": " (1. poluvrijeme)",
+   "away": "NK ZAGREB CITY NIKO"
+  },
+  {
+   "naziv": "NK PONIKVE vs NK ZAGREB CITY -2pol",
+   "pocetak": "2026-12-19T12:22Z",
+   "start": "2026-12-19T12:00:00Z",
+   "home": "NK PONIKVE DODIG",
+   "sufiks": " (2. poluvrijeme)",
+   "away": "NK ZAGREB CITY NIKO"
+  },
+  {
+   "naziv": "NK TRNJE vs NK BAN JELAČIĆ VUKOVINA",
+   "pocetak": "2026-12-19T12:52Z",
+   "start": "2026-12-19T13:00:00Z",
+   "home": "NK TRNJE PL",
+   "away": "NK BAN JELAČIĆ VUKOVINA"
+  },
+  {
+   "naziv": "NK MLADOST ZABOK vs NK ODRA",
+   "pocetak": "2026-12-19T12:56Z",
+   "start": "2026-12-19T13:00:00Z",
+   "home": "NK MLADOST ZABOK",
+   "away": "NK ODRA"
+  },
+  {
+   "naziv": "NK TRNJE vs NK CONCORDIA",
+   "pocetak": "2026-12-19T14:01Z",
+   "start": "2026-12-19T14:00:00Z",
+   "home": "NK TRNJE BJ",
+   "away": "NK CONCORDIA"
+  },
+  {
+   "naziv": "NK BOTINEC vs NK STUDENTSKI GRAD B",
+   "pocetak": "2026-12-19T15:07Z",
+   "start": "2026-12-19T15:00:00Z",
+   "home": "NK BOTINEC",
+   "away": "NK STUDENTSKI GRAD B LOZIĆ"
+  },
+  {
+   "naziv": "NK BOTINEC vs NK ODRA",
+   "pocetak": "2026-12-19T16:18Z",
+   "start": "2026-12-19T16:00:00Z",
+   "home": "NK BOTINEC",
+   "away": "NK ODRA"
+  }
+ ],
+ "2026-12-20": [
+  {
+   "naziv": "2020 B · NK MLADOST (B) B vs NK TRNJE B",
+   "pocetak": "2026-12-20T07:12Z",
+   "start": "2026-12-20T07:15:00Z",
+   "home": "NK MLADOST (B) B",
+   "away": "NK TRNJE B"
+  },
+  {
+   "naziv": "NK MLADOST (B) B vs NK TRNJE B",
+   "pocetak": "2026-12-20T07:47Z",
+   "start": "2026-12-20T07:50:00Z",
+   "home": "NK GORICA B",
+   "away": "NK TRNJE B"
+  },
+  {
+   "naziv": "2014 · NK ZAGREB CITY 2015 NIKO vs NK RAVNICE VERTUŠ",
+   "pocetak": "2026-12-20T07:57Z",
+   "start": "2026-12-20T08:00:00Z",
+   "home": "NK ZAGREB CITY 2015 NIKO",
+   "away": "NK RAVNICE VERTUŠ"
+  },
+  {
+   "naziv": "2015 · NK NOVI JELKOVEC vs NK ODRA",
+   "pocetak": "2026-12-20T07:57Z",
+   "start": "2026-12-20T08:00:00Z",
+   "home": "NK NOVI JELKOVEC",
+   "away": "NK ODRA"
+  },
+  {
+   "naziv": "2015 · NK NOVI JELKOVEC vs NK ODRA",
+   "pocetak": "2026-12-20T07:57Z",
+   "start": "2026-12-20T08:00:00Z",
+   "home": "NK NOVI JELKOVEC",
+   "away": "NK ODRA"
+  },
+  {
+   "naziv": "2020 A · NK GORICA A vs NK ZAGOREC A",
+   "pocetak": "2026-12-20T08:22Z",
+   "start": "2026-12-20T08:25:00Z",
+   "home": "NK GORICA A",
+   "away": "NK ZAGOREC A"
+  },
+  {
+   "naziv": "2013 · NK SAVICA CC vs NK STUDENTSKI GRAD A",
+   "pocetak": "2026-12-20T08:57Z",
+   "start": "2026-12-20T09:00:00Z",
+   "home": "NK SAVICA CC",
+   "away": "NK STUDENTSKI GRAD A"
+  },
+  {
+   "naziv": "2012 · NK JEDINSTVO SVETI KRIŽ ZAČRETJE vs NK BOTINEC",
+   "pocetak": "2026-12-20T08:57Z",
+   "start": "2026-12-20T09:00:00Z",
+   "home": "NK JEDINSTVO SVETI KRIŽ ZAČRETJE",
+   "away": "NK BOTINEC"
+  },
+  {
+   "naziv": "2020 A · NK TRNJE A vs NK ZAGOREC A",
+   "pocetak": "2026-12-20T08:57Z",
+   "start": "2026-12-20T09:00:00Z",
+   "home": "NK TRNJE A",
+   "away": "NK ZAGOREC A"
+  },
+  {
+   "naziv": "2020 A · NK RUDEŠ vs NK ZAGREB A",
+   "pocetak": "2026-12-20T09:32Z",
+   "start": "2026-12-20T09:35:00Z",
+   "home": "NK RUDEŠ",
+   "away": "NK ZAGREB A"
+  },
+  {
+   "naziv": "2013 · NK SAVICA CC vs NK STUDENTSKI GRAD B",
+   "pocetak": "2026-12-20T09:56Z",
+   "start": "2026-12-20T10:00:00Z",
+   "home": "NK SAVICA CC",
+   "away": "NK STUDENTSKI GRAD B"
+  },
+  {
+   "naziv": "2015 · NK DUBRAVA vs NK ODRA",
+   "pocetak": "2026-12-20T09:57Z",
+   "start": "2026-12-20T10:00:00Z",
+   "home": "NK DUBRAVA",
+   "away": "NK ODRA"
+  },
+  {
+   "naziv": "2019 B2 · NK RUDEŠ B vs NK ZAGREB B",
+   "pocetak": "2026-12-20T10:07Z",
+   "start": "2026-12-20T10:10:00Z",
+   "home": "NK RUDEŠ B",
+   "away": "NK ZAGREB B"
+  },
+  {
+   "naziv": "2019 A · NK ZAGOREC A vs NK ZAGREB A",
+   "pocetak": "2026-12-20T10:42Z",
+   "start": "2026-12-20T10:45:00Z",
+   "home": "NK ZAGOREC A",
+   "away": "NK ZAGREB A"
+  },
+  {
+   "naziv": "2010-11 · NK MLADOST BUZIN 2 vs NK ĆIRO ACADEMY",
+   "pocetak": "2026-12-20T10:57Z",
+   "start": "2026-12-20T11:00:00Z",
+   "home": "NK MLADOST BUZIN 2",
+   "away": "NK ĆIRO ACADEMY"
+  },
+  {
+   "naziv": "2018 B1 · NK KURILOVEC A vs NK ODRA A",
+   "pocetak": "2026-12-20T11:17Z",
+   "start": "2026-12-20T11:20:00Z",
+   "home": "NK KURILOVEC A",
+   "away": "NK ODRA A"
+  },
+  {
+   "naziv": "2018 B3 · NK KURILOVEC B vs NK DUGO SELO B",
+   "pocetak": "2026-12-20T11:52Z",
+   "start": "2026-12-20T11:55:00Z",
+   "home": "NK KURILOVEC B",
+   "away": "NK DUGO SELO B"
+  },
+  {
+   "naziv": "2014 · NK KRŠKO POSAVJE vs NK TRNJE B JURILJ",
+   "pocetak": "2026-12-20T11:57Z",
+   "start": "2026-12-20T12:00:00Z",
+   "home": "NK KRŠKO POSAVJE",
+   "away": "NK TRNJE B JURILJ"
+  },
+  {
+   "naziv": "2019 A · NK ZAGOREC A vs NK RUDEŠ A",
+   "pocetak": "2026-12-20T12:27Z",
+   "start": "2026-12-20T12:30:00Z",
+   "home": "NK ZAGOREC A",
+   "away": "NK RUDEŠ A"
+  },
+  {
+   "naziv": "2019 B1 · NK ZAGOREC B vs NK ODRA A",
+   "pocetak": "2026-12-20T13:10Z",
+   "start": "2026-12-20T13:05:00Z",
+   "home": "NK ZAGOREC B",
+   "away": "NK ODRA A"
+  },
+  {
+   "naziv": "2018 B3 · NK ODRA B vs NK DUGO SELO B",
+   "pocetak": "2026-12-20T13:37Z",
+   "start": "2026-12-20T13:40:00Z",
+   "home": "NK ODRA B",
+   "away": "NK DUGO SELO B"
+  },
+  {
+   "naziv": "2019 B1 · NK ZAGOREC B vs ?",
+   "pocetak": "2026-12-20T14:12Z",
+   "start": "2026-12-20T14:15:00Z",
+   "home": "NK ZAGOREC B",
+   "away": "?"
+  },
+  {
+   "naziv": "2019 B2 · NK MLADOST (B) B vs NK ODRA B",
+   "pocetak": "2026-12-20T14:47Z",
+   "start": "2026-12-20T14:50:00Z",
+   "home": "NK MLADOST (B) B",
+   "away": "NK ODRA B"
+  },
+  {
+   "naziv": "2019 B2 · NK MLADOST (B) B vs NK TRNOVČICA",
+   "pocetak": "2026-12-20T15:22Z",
+   "start": "2026-12-20T15:25:00Z",
+   "home": "NK MLADOST (B) B",
+   "away": "NK TRNOVČICA"
+  },
+  {
+   "naziv": "2017 B1 · NK BLATO vs NK KOBRE SAMOBOR A",
+   "pocetak": "2026-12-20T15:57Z",
+   "start": "2026-12-20T16:00:00Z",
+   "home": "NK BLATO",
+   "away": "NK KOBRE SAMOBOR A"
+  },
+  {
+   "naziv": "2018 A · NK ZAGOREC VT vs NK KUSTOŠIJA",
+   "pocetak": "2026-12-20T16:32Z",
+   "start": "2026-12-20T16:35:00Z",
+   "home": "NK ZAGOREC VT",
+   "away": "NK KUSTOŠIJA"
+  },
+  {
+   "naziv": "2018 A · NK SAMOBOR vs NK ZAGOREC VT",
+   "pocetak": "2026-12-20T17:07Z",
+   "start": "2026-12-20T17:10:00Z",
+   "home": "NK SAMOBOR",
+   "away": "NK ZAGOREC VT"
+  },
+  {
+   "naziv": "2018 A · NK GORICA A vs NK KUSTOŠIJA",
+   "pocetak": "2026-12-20T17:42Z",
+   "start": "2026-12-20T17:45:00Z",
+   "home": "NK GORICA A",
+   "away": "NK KUSTOŠIJA"
+  },
+  {
+   "naziv": "2018 A · NK GORICA A vs NK SAMOBOR",
+   "pocetak": "2026-12-20T18:17Z",
+   "start": "2026-12-20T18:20:00Z",
+   "home": "NK GORICA A",
+   "away": "NK SAMOBOR"
+  }
+ ]
+}
