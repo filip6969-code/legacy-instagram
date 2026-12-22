@@ -10,8 +10,8 @@ Za svaku tekmu iz robot/raspored.json tog dana:
     (naziv, ekipe iz Teams, klupske potkategorije, thumbnail); prazne kopije uploada idu isTest (ništa se ne briše),
   - inače: ffmpeg iz cloud HLS-a -> multipart upload -> novi VOD event (klub, kamera, ekipe, kategorije, premium)
     -> thumbnail (Dobermann: docs/thumbs/rez-<dan>/<kljuc>.jpg, Tika Taka: grb vs grb kao robot thumbs).
-cut/uploadi_mapa.json {"GGGG-MM-DD": [{naziv, pocetak, start, home[, sufiks]}]} ručno veže upload (naziv i početak u adminu)
-za red rasporeda (start, home), za obje lige.
+cut/uploadi_mapa.json {"GGGG-MM-DD": [{naziv, pocetak, start, home, away[, sufiks]}]} ručno veže upload (naziv i početak u adminu)
+za red rasporeda (start, home, away), za obje lige.
 Za taj dan vrijedi samo mapa: uploadi se sređuju bez nagađanja i ništa se ne skriva (isTest se ne dira).
 --samo-uploadi: bez rezanja iz clouda. Ekipa bez ID-a traži se po imenu u Teams; ako je nema, upiše se samo naziv.
 Dry (zadano) ništa ne šalje: Pixellot klijent odbija sve osim GET-a. Izlaz u /tmp/out (plan, pregled thumbova, log).
@@ -255,7 +255,7 @@ def main():
         if biljeske:
             p['napomena'] = '; '.join(biljeske)
         if rucno is not None:
-            moji = [(byid[i], v) for i, v in rucno.items() if v['start'] == t['start'] and re.sub(r'\s+', ' ', v['home']).strip() == t['home'] and i in byid]
+            moji = [(byid[i], v) for i, v in rucno.items() if v['start'] == t['start'] and jed(v['home']) == t['home'] and jed(v['away']) == t['away'] and i in byid]
             hls = {a['id']: hls_info(a) or {} for a, _ in moji}
             s_vid = sorted([x for x in moji if hls[x[0]['id']].get('dur')], key=lambda x: -hls[x[0]['id']]['dur'])
             uzeto = set()
@@ -324,7 +324,8 @@ def main():
             tm = ek.by_id(tid)
             u = find_url((tm or {}).get('images') or (tm or {}).get('logo')) if tm else None
             ime = p['home'] if i == 1 else p['away']
-            u = u or ek.logo_for(ime, None, tt_main.get('name') or '', None) or (ek.logo_for(cats[tt_sub_po_imenu[tt_sub(ime)]]['name'], None, tt_main.get('name') or '', None) if tt_sub(ime) else None)
+            u = u or ek.logo_for(ime, None, tt_main.get('name') or '', None) or (ek.logo_for(cats[tt_sub_po_imenu[tt_sub(ime)]]['name'], None, tt_main.get('name') or '', None) if tt_sub(ime) else None) \
+                or (cat_logo(cats[tt_sub_po_imenu[tt_sub(ime)]]) if tt_sub(ime) else None)
             if i == 1: l1 = u
             else: l2 = u
         ev = dict(main=G.clean(tt_main.get('name')), label=p['label'], team1=p['home'], team2=p['away'], logo1=l1, logo2=l2,
