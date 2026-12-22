@@ -178,6 +178,8 @@ def main():
                 bez_veze.append(v['naziv'] + ' ' + v['pocetak'])
         print('MAPA', len(rucno), 'redova ->', len(veze), 'evenata; nije nađeno:', bez_veze, flush=True)
         rucno = veze
+    nf = os.path.join(ROOT, 'cut', 'nove_ekipe.json')   # ekipe koje se u apply smiju otvoriti u Teams (bez loga)
+    nove = set(json.load(open(nf, encoding='utf-8'))) if os.path.exists(nf) else set()
     print('TT POTKATEGORIJE', sorted(tt_sub_po_imenu), flush=True)
 
     def tt_sub(ime):
@@ -191,9 +193,12 @@ def main():
                 return max(c, key=len)
         return None
 
-    teams = {}
+    teams, po_klubu = {}, {}   # po_klubu: klupska potkategorija -> prva ekipa tog kluba
     for x in px.sve('/teams'):
-        teams.setdefault(fullkey(atributi(x).get('name') or ''), x['id'])
+        ime = atributi(x).get('name') or ''
+        teams.setdefault(fullkey(ime), x['id'])
+        if tt_sub(ime):
+            po_klubu.setdefault(tt_sub(ime), (ime, x['id']))
     for t in tekme:
         for k in ('home', 'away'):
             if t.get(k + 'Id'):
@@ -203,6 +208,11 @@ def main():
                     t[k + 'Id'] = teams[fullkey(ime)]
                     t.setdefault('nadjeno', []).append(f'{t[k]} = {ime}')
                     break
+            if not t.get(k + 'Id') and t['tt'] and tt_sub(t[k]) in po_klubu:
+                ime, t[k + 'Id'] = po_klubu[tt_sub(t[k])]
+                t.setdefault('nadjeno', []).append(f'{t[k]} = {ime}')
+            if not t.get(k + 'Id') and t[k] in nove:
+                t['nova_' + k] = True
 
     # ---------- plan ----------
     plan, uzeti_uploadi = [], set()
@@ -263,6 +273,9 @@ def main():
                 if v.get('sufiks', '') in uzeto:
                     continue
                 uzeto.add(v.get('sufiks', ''))
+                if jed(a.get('name')) == p['name'] + v.get('sufiks', '') and [set(b.get('sub') or []) for b in a.get('categories') or []] == [set(b['sub']) for b in p['categories']]:
+                    plan.append(dict(p, name=a['name'], tip='vec_postoji', id=a['id']))
+                    continue
                 plan.append(dict(p, kljuc=p['kljuc'], name=p['name'] + v.get('sufiks', ''), tip='sredi', id=a['id'], sakrij=[],
                                  izvor=f"upload \"{a.get('name')}\" {lok(t_(a['startDateTime']))}-{lok(t_(a['endDateTime']))}, {round(hls[a['id']]['dur']/60)} min, "
                                        f"klub {a.get('clubId')}, {a.get('commerceType')}/{a.get('vodCommerceType')}"))
@@ -286,6 +299,12 @@ def main():
             if o > pok:
                 naj, pok = g, o
         prozor = (t['w1'] - t['w0']).total_seconds()
+        p['nova'] = [k for k in ('home', 'away') if t.get('nova_' + k)]
+        for k in ('home', 'away'):   # POST traži obje ekipe i barem jednu potkategoriju
+            if not t.get(k + 'Id') and k not in p['nova']:
+                p.setdefault('greske', []).append(f'nema ekipe u Teams: {t[k]}')
+        if not p['categories'][0]['sub']:
+            p.setdefault('greske', []).append('nijedna ekipa nema klupsku potkategoriju')
         if not naj or pok < 0.3 * prozor:
             p.update(tip='preskoci', razlog=f"cloud ima samo {round(pok/60)} od {round(prozor/60)} min")
             plan.append(p); continue
@@ -356,6 +375,7 @@ def main():
             x += f" | sakrij {len(p['sakrij'])}: {','.join(p['sakrij'])}"
         for k in ('napomena', 'thumb'):
             if p.get(k): x += f' | {p[k]}'
+        if p.get('nova'): x += ' | NOVA EKIPA: ' + ', '.join(p[k] for k in p['nova'])
         if p.get('greske'):
             x += ' | GREŠKE: ' + '; '.join(p['greske'])
         L.append(x)
@@ -407,6 +427,22 @@ def main():
         for sid in p.get('sakrij') or []:
             r = px.promijeni(sid, {'isTest': True}, f"rez_dan: kopija uploada za {p['name']}", nije_test)
             log(f"- SAKRIVEN (isTest false -> true) {sid} \"{r.get('name')}\" | {r.get('provjera')}")
+
+    # 1b. nove ekipe, po uzoru na protivnika (sport, spol, boja)
+    otvorene = {}
+    for p in plan:
+        if p.get('greske') or p['tip'] != 'rez':
+            continue
+        for k in p.get('nova') or []:
+            if p[k] not in otvorene:
+                uzor = ek.by_id(p['awayId' if k == 'home' else 'homeId']) or {}
+                body = {'name': p[k], 'tenant': 'legacysports', **{f: uzor[f] for f in ('color', 'sportType', 'gender') if uzor.get(f)}}
+                s, d = px.api('POST', '/teams', body)
+                otvorene[p[k]] = (d.get('data') or {}).get('id') if s < 300 else None
+                log(f"- NOVA EKIPA u Teams {p[k]}: {otvorene[p[k]] or f'GREŠKA {s} {str(d)[:200]}'}")
+            p[k + 'Id'] = otvorene[p[k]]
+            if not p[k + 'Id']:
+                p.setdefault('greske', []).append(f'ekipa {p[k]} nije otvorena')
 
     # 2. rezovi (paralelno)
     def jedan(p):
