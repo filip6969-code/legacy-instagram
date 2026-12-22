@@ -1,10 +1,32 @@
 # thumbs (apply)
 
-Pregledano 5843 evenata, statusi: {'vod': 5178, 'moving-to-vod': 331, 'deleted': 334}.
+Pregledano 5876 evenata, statusi: {'vod': 5211, 'moving-to-vod': 331, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1087. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 67, novih provjera slike 22, čeka provjeru 0, bannera 67
 
-## Postavljeno (0)
+## Postavljeno (22)
+- banner (tuđi thumbnail): 6b29cf84747e1a0d0fc8b7a7 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŽNK SIGET vs NK CONCORDIA | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29cf7d747e1a0d0fc8b779 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ILOVAC vs GNK TIGAR SVETA NEDJELJA | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29cf78747e1a0d0fc8b74b | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGREB CITY vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29ceef747e1a0d0fc8b517 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK PRIGORJE MARKUŠEVEC vs NK STUDENTSKI GRAD A (2017.) | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29ced0373149620decc5ac | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK SAVA ZAGREB BIJELI | NK SAVA ZAGREB vs ŠN KOZJAK | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29ce77373149620decc3b6 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD A vs NK TRNJE | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29ce54747e1a0d0fc8b143 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK RUGVICA SAVA | NK NOVI JELKOVEC vs NK RUGVICA | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29ce4f58da19ae5693c8cc | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK SAVA ZAGREB PLAVI | NK SAVA ZAGREB vs NK NUR | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29cdd087d6b4c9c142df90 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGREB CITY vs NK STUDENTSKI GRAD A (2017.) | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29cd9f87d6b4c9c142dee7 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK RAVNICE B vs NK GRADIĆI | grb1=da grb2=da | logo kategorije=da
+- banner (ista slika na 2 utakmica (2 različitih parova)): 6b29cd51373149620decb898 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD A vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29ccf858da19ae5693c2b7 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK PRIGORJE MARKUŠEVEC vs NK STUDENTSKI GRAD B | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29ccea87d6b4c9c142dc7c | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ODRA vs NK CONCORDIA | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29cc7f373149620decb428 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD vs NK NOVI JELKOVEC ŽUTI | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29cc2587d6b4c9c142d7e9 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGREB CITY vs NK STUDENTSKI GRAD A | grb1=da grb2=da | logo kategorije=da
+- banner (ista slika na 2 utakmica (2 različitih parova)): 6b29cc0887d6b4c9c142d6d3 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29cbca373149620decad51 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK DUBRAVA vs NK STUDENTSKI GRAD | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29cba6373149620decabc1 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGREB CITY vs NK RAVNICE | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29cb2358da19ae5693b5e4 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK RAVNICE vs NK SAVICA CC | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29cb2187d6b4c9c142d01a | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK NOVI JELKOVEC BIJELI vs NK STUDENTSKI GRAD A | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29caa2747e1a0d0fc89874 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK DUBRAVA vs NK ZAGREB CITY | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b29ca5f87d6b4c9c142cb83 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK SAVA ZAGREB BIJELI | NK SAVA ZAGREB vs ŠN KOZJAK | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 894
@@ -51,8 +73,7 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6aae2daec4716784dd5d85f3 | 2026-09-19 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d57692054b822596de1 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 2 / TEREN 2]
   - 6aad3d122e2eb8ddd4bd4fe0 | 2026-09-18 | MEĐUNARODNI MEMORIJALNI TURNIR ĆIRO BLAŽEVIĆ [PITCH 1 / TEREN 1]
-- Dobermann (svoj stil): 7
-  - 6b29c8a058da19ae56939820 | 2026-12-19 | 2018 A · NK JARUN vs NK DUGO SELO A
+- Dobermann (svoj stil): 6
   - 6b29360366dc669e73480498 | 2026-12-20 | 2019 A · NK ZAGOREC A vs NK RUDEŠ A
   - 6b293221373149620de600dc | 2026-12-20 | 2019 B1 · NK ZAGOREC B vs ?
   - 6b292e4f373149620de5c2f7 | 2026-12-20 | 2017 B1 · NK BLATO vs NK KOBRE SAMOBOR A
@@ -61,3 +82,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (22 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
