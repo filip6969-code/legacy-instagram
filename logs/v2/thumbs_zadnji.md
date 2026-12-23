@@ -1,13 +1,14 @@
 # thumbs (apply)
 
-Pregledano 5878 evenata, statusi: {'vod': 5213, 'moving-to-vod': 331, 'deleted': 334}.
+Pregledano 5879 evenata, statusi: {'vod': 5214, 'moving-to-vod': 331, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1111. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
 ## Postavljeno (0)
 
 ## Preskočeno
-- isTest: 894
+- isTest: 895
+  - 6b2bb1cc7aec04d37273671b | 2026-12-21 | HŠK POSUŠJE vs Juniori
   - 6b24e176a27a37ebe5b303d4 | 2026-12-13 | NK TREŠNJEVKA A vs NK KURILOVEC
   - 6b24e1561d286fc2aac7d04a | 2026-12-13 | NK TREŠNJEVKA A vs NK KURILOVEC
   - 6b24e123a27a37ebe5b30004 | 2026-12-13 | NK TREŠNJEVKA A vs NK KURILOVEC
@@ -17,7 +18,6 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b1fc6030d51b19106b32fac | 2026-12-13 | TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs BAN JELAČIĆ VUKOVINA
   - 6b1fc4c40d51b19106b32250 | 2026-12-13 | TIKA TAKA · TRNJE · 2010/11 · NK VRHNIKA vs RUGVICA SAVA
   - 6b1fc36a0d51b19106b31b0e | 2026-12-13 | TIKA TAKA · TREŠNJEVKA T1 · 2017 · OLIMP 16 VK vs NK SAVICA CC PETROVIĆ
-  - 6b1fc33ed565b39faa7883de | 2026-12-13 | TIKA TAKA · TRNJE · 2010/11 · NK TRNJE BIJELI vs BSK BRDOVEC
 - bez kategorije: 103
   - 6af9c3119896c5da4743c004 | 2026-11-15 | NK KARLOVAC 1919 vs POKAZNI TRENING
   - 6aef3f97ea9ccd92a80e7cea | 2026-11-07 | NK trnje vs Lijevo
