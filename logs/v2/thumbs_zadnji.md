@@ -1,13 +1,15 @@
 # thumbs (apply)
 
-Pregledano 5882 evenata, statusi: {'vod': 5217, 'moving-to-vod': 331, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1111. Limit: 50.
+Pregledano 5887 evenata, statusi: {'vod': 5222, 'moving-to-vod': 331, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1114. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (3)
-- 6b31087120d2b1d481305bba | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ILOVAC vs GNK TIGAR SVETA NEDJELJA | grb1=da grb2=da | logo kategorije=da
-- 6b3107120359ab9133cd188f | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ILOVAC vs NK SAVA JAKUŠEVEC A | grb1=da grb2=inicijali | logo kategorije=da
-- 6b31057120d2b1d481304df5 | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SAVA JAKUŠEVEC A vs GNK TIGAR SVETA NEDJELJA | grb1=inicijali grb2=da | logo kategorije=da
+## Postavljeno (5)
+- 6b310f3cc1ba1c9720295d43 | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SLAVEN BELUPO A vs NK ZAGREB CITY 2018 | grb1=inicijali grb2=da | logo kategorije=da
+- 6b310e7720d2b1d481307fcf | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SLAVEN BELUPO B vs NK ZAGREB CITY 2018 | grb1=inicijali grb2=da | logo kategorije=da
+- 6b310d309706d1b50c92f0b0 | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SLAVEN BELUPO A vs NK PRIGORJE MARKUŠEVEC | grb1=inicijali grb2=da | logo kategorije=da
+- 6b310c699706d1b50c92ee9c | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SLAVEN BELUPO B vs NK PRIGORJE MARKUŠEVEC | grb1=inicijali grb2=da | logo kategorije=da
+- 6b310b92c1ba1c97202949a0 | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ZAGREB CITY 2018 vs ŠKOLA NOGOMETA MM | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 895
@@ -64,4 +66,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (3 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (5 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
