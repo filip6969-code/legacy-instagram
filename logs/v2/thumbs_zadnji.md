@@ -1,10 +1,13 @@
 # thumbs (apply)
 
-Pregledano 5879 evenata, statusi: {'vod': 5214, 'moving-to-vod': 331, 'deleted': 334}.
+Pregledano 5882 evenata, statusi: {'vod': 5217, 'moving-to-vod': 331, 'deleted': 334}.
 Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1111. Limit: 50.
 Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 0, čeka provjeru 0, bannera 45
 
-## Postavljeno (0)
+## Postavljeno (3)
+- 6b31087120d2b1d481305bba | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ILOVAC vs GNK TIGAR SVETA NEDJELJA | grb1=da grb2=da | logo kategorije=da
+- 6b3107120359ab9133cd188f | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ILOVAC vs NK SAVA JAKUŠEVEC A | grb1=da grb2=inicijali | logo kategorije=da
+- 6b31057120d2b1d481304df5 | vod | 2026-12-20 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK SAVA JAKUŠEVEC A vs GNK TIGAR SVETA NEDJELJA | grb1=inicijali grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 895
@@ -60,3 +63,5 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 45, novih provjera slike 
   - 6b11fe010e039afb785bf927 | 2026-12-05 | 2020 B · NK ZAGOREC B vs NK GORICA B
 
 ## Greške (0)
+
+Pregled (3 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
