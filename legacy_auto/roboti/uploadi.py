@@ -16,7 +16,7 @@ from .. import dnevnik, postavke
 from ..pixellot import atributi
 from . import dobermann_slika, thumb_slika as G
 from .cijeli_prijenosi import izvrsi, kategorije, naplata, postavi_thumb, sub_od, vlastiti_thumb, vrijeme
-from .thumbs import Ekipe, _ascii, cat_logo, find_url, fullkey, ucitaj_zamjene
+from .thumbs import Ekipe, _ascii, cat_logo, find_url, fullkey, ucitaj_zamjene, zamjena_logo
 
 PREFIKSI = {'NK', 'HNK', 'GNK', 'ZNK', 'HSK', 'HNSK', 'FK', 'FC', 'MSN', 'SN', 'NS', 'SNK', 'RNK'}
 SUM = {'VK'}                        # oznake iz appa koje nisu dio imena
@@ -194,6 +194,9 @@ def pokreni(px, dn, cfg, argv, trajanje=trajanje_hls):
             v = None if t['tt'] else dob_grbovi.get(t[k])
             if v:
                 return v if v.startswith('http') else postavke.put(os.path.join('docs/grbovi_hd', os.path.basename(v)))
+            v, _ = zamjena_logo(t[k], ek.zamjene, ek.idx())   # ručno odabran grb ide prije onog iz Teams (npr. NK ILOVAC u Teams ima fotografiju)
+            if v:
+                return v
             e = ek.by_id(tim(t, k)) or {}
             klub = klubovi.nadji(t[k]) if t['tt'] else None
             ime_lige = cats.get(tt['main'] if t['tt'] else dob['main'], {}).get('name') or ''
