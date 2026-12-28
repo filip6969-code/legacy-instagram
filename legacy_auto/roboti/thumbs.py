@@ -353,7 +353,7 @@ def pokreni(px, dn, cfg, argv):
     main_names = {norm(v.get('name')) for v in mains}
     ek = Ekipe(px, mains, c.get('zenski_prefiksi', ['ŽNK']), biljeske.append, ucitaj_zamjene(postavke.put(c.get('zamjene_grbova', 'legacy_auto/podaci/grbovi/zamjene.json'))))
     evs = px.eventi(najvise=arg.scan)
-    napravljeni = vec_napravljeni(postavke.put(c.get('stari_log', 'logs/thumbs.jsonl')), dn.put('thumbs.jsonl'))
+    napravljeni = vec_napravljeni(postavke.put(c.get('stari_log', 'logs/thumbs.jsonl')), dn.put('thumbs.jsonl'), dn.put('uploadi_thumbs.jsonl'))
 
     def skip(razlog, e, a, dodatak=''):
         preskoceno.setdefault(razlog, []).append(f"{e['id']} | {(a.get('startDateTime') or '')[:10]} | {a.get('name')} {dodatak}".strip())

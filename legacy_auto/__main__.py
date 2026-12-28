@@ -17,6 +17,7 @@ ROBOTI = {
     'unos': 'eventi iz rasporeda: provjera, plan, tek onda unos',
     'cijeli_prijenosi': 'dugi live nakon kraja ide u CIJELI PRIJENOSI (naziv, ekipe, kategorija, thumbnail, naplata)',
     'fix_vods': 'uploadane Dobermann snimke: naziv, skupina, ekipe, naplata, thumbnail',
+    'uploadi': 'novi uploadi s kamera: nađe utakmicu u rasporedu, upiše ekipe, thumbnail, naziv, klub i ligu',
     'ekipe_live': 'u dugom live eventu mijenja ekipe po satnici',
     'cuvar': 'čuvar livea i dnevnik kvarova (ne piše u Pixellot)',
 }
