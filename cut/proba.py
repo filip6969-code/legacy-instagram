@@ -9,8 +9,10 @@ t = 0; pr = None
 for l in L:
     if l.startswith('#EXTINF'): t += float(re.search(r'[\d.]+', l[8:]).group())
     if l.startswith(('#EXT-X-DISC', '#EXT-X-PROGRAM')) : print('PROBA tag', l[:80], round(t)) if (l.startswith('#EXT-X-DISC') or pr is None) else None; pr = 1
-r = R.izrezi(p['hls'], p['ss'], p['dur'], '/tmp/p.mp4')
-print('PROBA trajanje', r, os.path.getsize('/tmp/p.mp4'))
-for s in (60, 200, 1200, 2400):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(s), '-i', '/tmp/p.mp4', '-frames:v', '1', '-vf', 'scale=480:-1', '-q:v', '9', f'/tmp/f{s}.jpg'])
+subprocess.run(['ffmpeg','-v','error','-y','-version'])
+P = 8400
+r = R.izrezi(p['hls'], P, 460, '/tmp/p.mp4')
+print('PROBA trajanje', r)
+for s in range(0, 451, 30):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(s), '-i', '/tmp/p.mp4', '-frames:v', '1', '-vf', 'scale=400:-1', '-q:v', '10', f'/tmp/f{s}.jpg'])
     if os.path.exists(f'/tmp/f{s}.jpg'): print(f'FRAME{s}', base64.b64encode(open(f'/tmp/f{s}.jpg', 'rb').read()).decode())
