@@ -1,19 +1,12 @@
 # thumbs (apply)
 
-Pregledano 5899 evenata, statusi: {'vod': 5234, 'moving-to-vod': 331, 'deleted': 334}.
-Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1121. Limit: 50.
-Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 54, novih provjera slike 9, čeka provjeru 0, bannera 54
+Pregledano 5901 evenata, statusi: {'vod': 5236, 'moving-to-vod': 331, 'deleted': 334}.
+Kategorija: 347. U dnevniku robota postavljenih thumbnaila: 1130. Limit: 50.
+Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 47, novih provjera slike 2, čeka provjeru 0, bannera 47
 
-## Postavljeno (9)
-- banner (tuđi thumbnail): 6b3259d19706d1b50c9c6a1f | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK INKER ZAPREŠIĆ | NK ZAGREB 041 ALAVANJA vs NK INKER | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b3259999706d1b50c9c69af | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK VRBOVEC vs NK STUDENTSKI GRAD A | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b32591d9706d1b50c9c68c3 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK POLET BUŠEVEC VK vs ŽNK SIGET | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b3258f00359ab9133d6ec3c | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK ILOVAC vs NK PONIKVE DODIG | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b3257a15bb9daab1b8fe17c | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 | NK OŠTRC | NK ZAGREB CITY vs OŠTRC | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b3257865bb9daab1b8fe119 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK POLET BUŠEVEC VK vs NK CONCORDIA | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 2 utakmica (2 različitih parova)): 6b32561b5bb9daab1b8fd4d8 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠN LUMEN VARAŽDIN B vs NK ILOVAC | grb1=da grb2=da | logo kategorije=da
-- banner (tuđi thumbnail): 6b32550daf0f2ff567bdc0e8 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠN LUMEN VARAŽDIN B vs NK SAVA ZAGREB PLAVI | grb1=da grb2=da | logo kategorije=da
-- banner (ista slika na 2 utakmica (2 različitih parova)): 6b3254faaf0f2ff567bdc021 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | ŠN LUMEN VARAŽDIN A vs NK ILOVAC | grb1=da grb2=da | logo kategorije=da
+## Postavljeno (2)
+- banner (tuđi thumbnail): 6b326124af0f2ff567be02b8 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK STUDENTSKI GRAD B vs NK CROATIA 98 | grb1=da grb2=da | logo kategorije=da
+- banner (tuđi thumbnail): 6b325aed0359ab9133d6f5d0 | vod | 2026-12-19 | ZIMSKA LIGA TIKA TAKA 26/27 |  | NK VRBOVEC vs NK SAVICA CC | grb1=da grb2=da | logo kategorije=da
 
 ## Preskočeno
 - isTest: 895
@@ -69,4 +62,4 @@ Bilješke: banneri: vlastitih thumbnaila s dvije ekipe 54, novih provjera slike 
 
 ## Greške (0)
 
-Pregled (9 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
+Pregled (2 slika, zona datuma u crvenom okviru): /home/runner/work/legacy-instagram/legacy-instagram/logs/v2/thumbs_pregled.jpg
