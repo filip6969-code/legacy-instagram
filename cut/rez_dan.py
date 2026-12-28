@@ -97,6 +97,8 @@ def izrezi(hls, ss, dur, tmp):
     if real >= 0.8 * dur:
         return real
     print(f'izrezi: -ss dao {real:.0f} od {dur} s, biram segmente', flush=True)
+    # dok je kamera bila ugašena snimka ne teče, pa je sve nakon pada ranije nego po satu: 2 min zalihe da ne fali početak
+    ss, dur = max(0, ss - 120), dur + min(ss, 120)
     glava, red, tagovi, t, uzeto = [], [], [], 0.0, 0.0
     for l in get(hls).splitlines():
         if l.startswith(('#EXTM3U', '#EXT-X-VERSION', '#EXT-X-TARGETDURATION')):
