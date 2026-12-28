@@ -82,6 +82,46 @@ def hls_info(a):
         return {'err': str(x)[:100]}
 
 
+def trajanje(f):
+    """Trajanje mp4-a u sekundama, 0 ako je isječak prazan."""
+    o = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'json', f], capture_output=True, text=True).stdout
+    return float((json.loads(o or '{}').get('format') or {}).get('duration') or 0)
+
+
+def izrezi(hls, ss, dur, tmp):
+    """Isječak iz HLS-a bez rekodiranja; vraća trajanje. Kad je kamera usred snimke pala, vremena u snimci kreću
+    ispočetka i ffmpeg -ss ne nađe ništa: tad se segmenti biraju po zbroju trajanja iz popisa."""
+    izlaz = ['-c', 'copy', '-bsf:a', 'aac_adtstoasc', '-movflags', '+faststart', tmp]
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-i', hls, '-t', str(dur), *izlaz], check=True, timeout=3000)
+    real = trajanje(tmp)
+    if real >= 0.8 * dur:
+        return real
+    print(f'izrezi: -ss dao {real:.0f} od {dur} s, biram segmente', flush=True)
+    glava, red, tagovi, t, uzeto = [], [], [], 0.0, 0.0
+    for l in get(hls).splitlines():
+        if l.startswith(('#EXTM3U', '#EXT-X-VERSION', '#EXT-X-TARGETDURATION')):
+            glava.append(l)
+        elif l.startswith('#EXT-X-MAP') or l.startswith('#EXT-X-KEY'):
+            red.append(re.sub(r'URI="([^"]+)"', lambda m: f'URI="{urllib.parse.urljoin(hls, m.group(1))}"', l))
+        elif l.startswith(('#EXTINF', '#EXT-X-DISCONTINUITY', '#EXT-X-BYTERANGE')) and not l.startswith('#EXT-X-DISCONTINUITY-SEQUENCE'):
+            tagovi.append(l)
+        elif l and not l.startswith('#'):
+            d = next((float(re.search(r'[\d.]+', x[8:]).group()) for x in tagovi if x.startswith('#EXTINF')), 0)
+            if t + d > ss and t < ss + dur:
+                red += tagovi + [urllib.parse.urljoin(hls, l)]
+                uzeto += d
+            t += d
+            tagovi = []
+    pop = tmp + '.m3u8'
+    with open(pop, 'w') as f:
+        f.write('\n'.join(glava + red + ['#EXT-X-ENDLIST']) + '\n')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-protocol_whitelist', 'file,http,https,tcp,tls,crypto', '-i', pop, *izlaz], check=True, timeout=3000)
+    real = trajanje(tmp)
+    if abs(real - uzeto) > 30:
+        raise RuntimeError(f'segmenti traju {uzeto:.0f} s, isječak {real:.0f} s')
+    return real
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dan', required=True)
@@ -449,10 +489,7 @@ def main():
     def jedan(p):
         tmp = f"/tmp/rez_{p['kljuc']}.mp4"
         try:
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(p['ss']), '-i', p['hls'], '-t', str(p['dur']), '-c', 'copy',
-                            '-bsf:a', 'aac_adtstoasc', '-movflags', '+faststart', tmp], check=True, timeout=3000)
-            real = float(json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'json', tmp],
-                                                   capture_output=True, text=True).stdout)['format']['duration'])
+            real = izrezi(p['hls'], p['ss'], p['dur'], tmp)
             if real < 0.8 * p['dur']:
                 raise RuntimeError(f'isječak prekratak {real} od {p["dur"]}')
             H = lambda: {'X-Authorization': 'Bearer ' + px.login()}
