@@ -263,6 +263,9 @@ def main():
                 if v.get('sufiks', '') in uzeto:
                     continue
                 uzeto.add(v.get('sufiks', ''))
+                if jed(a.get('name')) == p['name'] + v.get('sufiks', '') and [set(b.get('sub') or []) for b in a.get('categories') or []] == [set(b['sub']) for b in p['categories']]:
+                    plan.append(dict(p, name=a['name'], tip='vec_postoji', id=a['id']))
+                    continue
                 plan.append(dict(p, kljuc=p['kljuc'], name=p['name'] + v.get('sufiks', ''), tip='sredi', id=a['id'], sakrij=[],
                                  izvor=f"upload \"{a.get('name')}\" {lok(t_(a['startDateTime']))}-{lok(t_(a['endDateTime']))}, {round(hls[a['id']]['dur']/60)} min, "
                                        f"klub {a.get('clubId')}, {a.get('commerceType')}/{a.get('vodCommerceType')}"))
