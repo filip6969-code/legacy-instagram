@@ -353,6 +353,76 @@
    "start": "2026-12-20T18:20:00Z",
    "home": "NK GORICA A",
    "away": "NK SAMOBOR"
+  },
+  {
+   "naziv": "2018 · NK SLAVEN BELUPO A vs NK ZAGREB CITY 2018",
+   "pocetak": "2026-12-20T08:27Z",
+   "start": "2026-12-20T08:30:00Z",
+   "home": "NK SLAVEN BELUPO A",
+   "away": "NK ZAGREB CITY 2018"
+  },
+  {
+   "naziv": "2018 · NK SLAVEN BELUPO B vs NK ZAGREB CITY 2018",
+   "pocetak": "2026-12-20T09:12Z",
+   "start": "2026-12-20T09:15:00Z",
+   "home": "NK SLAVEN BELUPO B",
+   "away": "NK ZAGREB CITY 2018"
+  },
+  {
+   "naziv": "2018 · NK SLAVEN BELUPO A vs NK PRIGORJE MARKUŠEVEC",
+   "pocetak": "2026-12-20T09:57Z",
+   "start": "2026-12-20T10:00:00Z",
+   "home": "NK SLAVEN BELUPO A",
+   "away": "NK PRIGORJE MARKUŠEVEC"
+  },
+  {
+   "naziv": "2018 · NK SLAVEN BELUPO B vs NK PRIGORJE MARKUŠEVEC",
+   "pocetak": "2026-12-20T10:42Z",
+   "start": "2026-12-20T10:45:00Z",
+   "home": "NK SLAVEN BELUPO B",
+   "away": "NK PRIGORJE MARKUŠEVEC"
+  },
+  {
+   "naziv": "2017 · SESVETE CITY vs NK ZAGREB CITY 2017",
+   "pocetak": "2026-12-20T10:42Z",
+   "start": "2026-12-20T10:45:00Z",
+   "home": "SESVETE CITY",
+   "away": "NK ZAGREB CITY 2017"
+  },
+  {
+   "naziv": "2019 · NK ZAGREB CITY 2018 vs ŠKOLA NOGOMETA MM",
+   "pocetak": "2026-12-20T11:27Z",
+   "start": "2026-12-20T11:30:00Z",
+   "home": "NK ZAGREB CITY 2018",
+   "away": "ŠKOLA NOGOMETA MM"
+  },
+  {
+   "naziv": "2017 · NK NOVI JELKOVEC vs NK ZAGREB CITY 2018",
+   "pocetak": "2026-12-20T11:27Z",
+   "start": "2026-12-20T11:30:00Z",
+   "home": "NK NOVI JELKOVEC",
+   "away": "NK ZAGREB CITY 2018"
+  },
+  {
+   "naziv": "2017 · NK ILOVAC vs GNK TIGAR SVETA NEDJELJA",
+   "pocetak": "2026-12-20T12:57Z",
+   "start": "2026-12-20T13:00:00Z",
+   "home": "NK ILOVAC",
+   "away": "GNK TIGAR SVETA NEDJELJA"
+  },
+  {
+   "naziv": "2017 · NK ILOVAC vs NK SAVA JAKUŠEVEC A",
+   "pocetak": "2026-12-20T13:42Z",
+   "start": "2026-12-20T13:45:00Z",
+   "home": "NK ILOVAC",
+   "away": "NK SAVA JAKUŠEVEC A"
+  },
+  {
+   "naziv": "2017 · NK SAVA JAKUŠEVEC A vs GNK TIGAR SVETA NEDJELJA",
+   "pocetak": "2026-12-20T14:27Z",
+   "start": "2026-12-20T14:30:00Z",
+   "home": "NK SAVA JAKUŠEVEC A",
+   "away": "GNK TIGAR SVETA NEDJELJA"
   }
  ]
 }
