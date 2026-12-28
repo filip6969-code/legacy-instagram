@@ -49,3 +49,4 @@ Nema grba ni na Semaforu: HNK Konavljanin.
 ## Dopuna 28.12.2026. (Tika Taka 20.12.)
 - slaven_belupo.png: en.wikipedia.org/wiki/NK_Slaven_Belupo (500x500).
 - sesvete_city.png: PRIVREMENO, precrtan štit prema sličici s rasporeda Tika Take 19./20.12. (original samo 26 px). To NIJE NK Sesvete. Zamijeniti pravim grbom kad se nađe.
+- lumen_varazdin.png: jako.hr (webshop NA Lumen Varaždin, 290x242). vrbovec.png: Brands of the World (200x200). zagreb_041.png: Bing pregled objave NK Zagreb 041 (474x316). Sva tri ista kao na rasporedu Tika Take 19.12.
