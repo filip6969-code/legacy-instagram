@@ -22,6 +22,18 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q pillow
+      - name: Novi uploadi s kamera
+        # prije thumbnaila, da upload odmah dobije pravu utakmicu; greška ovdje ne zaustavlja thumbnaile (vidi zadnji korak)
+        id: uploadi
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
+          PIXELLOT_PASSWORD: ${{ secrets.PIXELLOT_PASSWORD }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          case "${MODE:-apply}" in dry|apply) ;; *) echo "mode mora biti dry ili apply"; exit 1 ;; esac
+          python -X utf8 -m legacy_auto uploadi --mode "${MODE:-apply}"
       - name: Thumbnaili
         env:
           PIXELLOT_EMAIL: ${{ secrets.PIXELLOT_EMAIL }}
@@ -42,4 +54,10 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -q -m "thumb robot: izvjestaj $(date -u +%FT%TZ)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done
+          exit 1
+      - name: Upload koji treba pogledati
+        # crven run = GitHub mail; robot to napravi samo jednom po uploadu
+        if: always() && steps.uploadi.outcome == 'failure'
+        run: |
+          echo "::error::Neki upload nije sređen, popis je u logs/v2/uploadi_zadnji.md"
           exit 1

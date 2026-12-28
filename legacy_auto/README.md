@@ -26,6 +26,7 @@ Pixellot login traži tajne `PIXELLOT_EMAIL` i `PIXELLOT_PASSWORD` iz okoline. O
 | unos | Tonijev raspored (docx, csv, txt): provjera, plan dugih evenata, tek onda unos. Već unesen event ne stvara ponovno. `--najvise N` za probu, `--upisi` za žive fajlove robota, `--stranica` upiše i javnu stranicu rasporeda (docs/raspored), grbovi su u `podaci/grbovi-dobermann.json`, `--popis-ekipa` ispiše ekipe iz Pixellota kojih nema u našem popisu (samo čitanje) |
 | cijeli_prijenosi | dugi live nakon kraja ide u CIJELI PRIJENOSI |
 | fix_vods | uploadani klipovi: naziv, skupina, ekipe, naplata, thumbnail |
+| uploadi | novi upload iz Control appa veže na `robot/raspored.json` (ekipe + vrijeme, ili kamera + vrijeme), pa upiše ekipe, thumbnail, naziv, klub i ligu. Ide svakih 30 min u thumbs.yml, prije thumbnaila. Što nije sigurno ne dira: popis je u `logs/v2/uploadi_zadnji.md`, a run s novim takvim uploadom je crven. Bez upisanog rasporeda za taj dan ne može ništa vezati |
 | ekipe_live | u dugom liveu mijenja ekipe po satnici |
 | cuvar | čuvar livea i dnevnik kvarova (ne piše u Pixellot) |
 
