@@ -1,10 +1,10 @@
 # uploadi (apply)
 
-Nesređenih uploada: 15, riješeno 1, treba pogledati 14 (novih 0).
+Nesređenih uploada: 14, riješeno 1, treba pogledati 13 (novih 0).
 
 - 6b293221373149620de600dc "2019 B1 · NK ZAGOREC B vs ?" (41 min) -> 2019 B1 · NK ZAGOREC B [kamera i vrijeme (naziv u appu je od druge tekme)]: nema u Teams: ?; bez thumbnaila, nema grba: ?
 
-## Treba pogledati (14)
+## Treba pogledati (13)
 - 6b292e4f373149620de5c2f7 | 2026-12-20T15:57Z | kamera 72 | 2017 B1 · NK BLATO vs NK KOBRE SAMOBOR A | nema videa ni nakon 24 h
 - 6b285ac578220a6e8109d513 | 2026-12-20T07:57Z | kamera 78 | 2015 · NK NOVI JELKOVEC vs NK ODRA | nema videa ni nakon 24 h
 - 6b24eafc74697b15ecc0eaa5 | 2026-12-13T10:55Z | kamera 87 | NK ZAGREB CITY 2018. VK vs NK DUBRAVA | kopija: tekmu "TIKA TAKA · KAMPUS BORONGAJ T2 · 2019 · NK ZAGREB CITY 2018. VK vs NK DUBRAVA" već ima 6b1fb5f40d51b19106b26b32
@@ -18,4 +18,3 @@ Nesređenih uploada: 15, riješeno 1, treba pogledati 14 (novih 0).
 - 6b24d68da27a37ebe5b2ce4a | 2026-12-13T10:55Z | kamera 85 | NK TRNJE vs NK DUBRAVA | kopija: tekmu "TIKA TAKA · DUBRAVA · 2015 · NK TRNJE vs NK DUBRAVA" već ima 6b1fb6a4ae944d801e456ce2
 - 6b24d1be74697b15ecc04c42 | 2026-12-13T09:55Z | kamera 85 | HRVATSKI DRAGOVOLJAC vs NK DUBRAVA | kopija: tekmu "TIKA TAKA · DUBRAVA · 2014 · HRVATSKI DRAGOVOLJAC vs NK DUBRAVA" već ima 6b1fb3dd0d51b19106b2530d
 - 6b244acf78220a6e81e84000 | 2026-12-13T11:55Z | kamera 85 | NK DUBRAVA VK vs NK POLET BUŠEVEC VK | kopija: tekmu "TIKA TAKA · DUBRAVA · 2015 · NK DUBRAVA VK vs NK POLET BUŠEVEC VK" već ima 6b1fbb690d51b19106b2a484
-- 6b24468e16d1f7e90bc054c9 | 2026-12-13T12:55Z | kamera 85 | NK POLET BUŠEVEC VK vs NK STUDENTSKI GRAD B | kopija: tekmu "TIKA TAKA · DUBRAVA · 2013 · NK POLET BUŠEVEC VK vs NK STUDENTSKI GRAD B" već ima 6b1fbe6101b24870ee573333
