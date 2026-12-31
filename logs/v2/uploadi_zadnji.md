@@ -1,10 +1,10 @@
 # uploadi (apply)
 
-Nesređenih uploada: 17, riješeno 1, treba pogledati 16 (novih 0).
+Nesređenih uploada: 15, riješeno 1, treba pogledati 14 (novih 0).
 
 - 6b293221373149620de600dc "2019 B1 · NK ZAGOREC B vs ?" (41 min) -> 2019 B1 · NK ZAGOREC B [kamera i vrijeme (naziv u appu je od druge tekme)]: nema u Teams: ?; bez thumbnaila, nema grba: ?
 
-## Treba pogledati (16)
+## Treba pogledati (14)
 - 6b292e4f373149620de5c2f7 | 2026-12-20T15:57Z | kamera 72 | 2017 B1 · NK BLATO vs NK KOBRE SAMOBOR A | nema videa ni nakon 24 h
 - 6b285ac578220a6e8109d513 | 2026-12-20T07:57Z | kamera 78 | 2015 · NK NOVI JELKOVEC vs NK ODRA | nema videa ni nakon 24 h
 - 6b24eafc74697b15ecc0eaa5 | 2026-12-13T10:55Z | kamera 87 | NK ZAGREB CITY 2018. VK vs NK DUBRAVA | kopija: tekmu "TIKA TAKA · KAMPUS BORONGAJ T2 · 2019 · NK ZAGREB CITY 2018. VK vs NK DUBRAVA" već ima 6b1fb5f40d51b19106b26b32
@@ -19,5 +19,3 @@ Nesređenih uploada: 17, riješeno 1, treba pogledati 16 (novih 0).
 - 6b24d1be74697b15ecc04c42 | 2026-12-13T09:55Z | kamera 85 | HRVATSKI DRAGOVOLJAC vs NK DUBRAVA | kopija: tekmu "TIKA TAKA · DUBRAVA · 2014 · HRVATSKI DRAGOVOLJAC vs NK DUBRAVA" već ima 6b1fb3dd0d51b19106b2530d
 - 6b244acf78220a6e81e84000 | 2026-12-13T11:55Z | kamera 85 | NK DUBRAVA VK vs NK POLET BUŠEVEC VK | kopija: tekmu "TIKA TAKA · DUBRAVA · 2015 · NK DUBRAVA VK vs NK POLET BUŠEVEC VK" već ima 6b1fbb690d51b19106b2a484
 - 6b24468e16d1f7e90bc054c9 | 2026-12-13T12:55Z | kamera 85 | NK POLET BUŠEVEC VK vs NK STUDENTSKI GRAD B | kopija: tekmu "TIKA TAKA · DUBRAVA · 2013 · NK POLET BUŠEVEC VK vs NK STUDENTSKI GRAD B" već ima 6b1fbe6101b24870ee573333
-- 6b2440854ab2c1a1de5d82f4 | 2026-12-13T11:56Z | kamera 72 | NK NOVI JELKOVEC 2015 vs NK SAVICA CC 2015 | kopija: tekmu "TIKA TAKA · RAVNICE · 2015 · NK NOVI JELKOVEC vs NK SAVICA CC" već ima 6b1fbc0301b24870ee57052c
-- 6b243d0b16d1f7e90bc0118a | 2026-12-13T10:58Z | kamera 72 | NK MLADOST ZABOK 2014 vs NK SUDENTSKI GRAD B 2014 | kopija: tekmu "TIKA TAKA · RAVNICE · 2014 · MLADOST ZABOK vs NK STUDENTSKI GRAD B" već ima 6b1fb8bcae944d801e4584bb
