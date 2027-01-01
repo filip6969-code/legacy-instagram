@@ -1,10 +1,10 @@
 # uploadi (apply)
 
-Nesređenih uploada: 12, riješeno 1, treba pogledati 11 (novih 0).
+Nesređenih uploada: 10, riješeno 1, treba pogledati 9 (novih 0).
 
 - 6b293221373149620de600dc "2019 B1 · NK ZAGOREC B vs ?" (41 min) -> 2019 B1 · NK ZAGOREC B [kamera i vrijeme (naziv u appu je od druge tekme)]: nema u Teams: ?; bez thumbnaila, nema grba: ?
 
-## Treba pogledati (11)
+## Treba pogledati (9)
 - 6b292e4f373149620de5c2f7 | 2026-12-20T15:57Z | kamera 72 | 2017 B1 · NK BLATO vs NK KOBRE SAMOBOR A | nema videa ni nakon 24 h
 - 6b285ac578220a6e8109d513 | 2026-12-20T07:57Z | kamera 78 | 2015 · NK NOVI JELKOVEC vs NK ODRA | nema videa ni nakon 24 h
 - 6b24eafc74697b15ecc0eaa5 | 2026-12-13T10:55Z | kamera 87 | NK ZAGREB CITY 2018. VK vs NK DUBRAVA | kopija: tekmu "TIKA TAKA · KAMPUS BORONGAJ T2 · 2019 · NK ZAGREB CITY 2018. VK vs NK DUBRAVA" već ima 6b1fb5f40d51b19106b26b32
@@ -14,5 +14,3 @@ Nesređenih uploada: 12, riješeno 1, treba pogledati 11 (novih 0).
 - 6b24e3dd1d286fc2aac7d839 | 2026-12-13T13:44Z | kamera 87 | ŠKOLA NOGOMETA MM VK vs NK NOVI JELKOVEC BIJELI | kopija: tekmu "TIKA TAKA · KAMPUS BORONGAJ T2 · 2020 · ŠKOLA NOGOMETA MM VK vs NK NOVI JELKOVEC BIJELI" već ima 6b1fc14a01b24870ee575cb9
 - 6b24e2511d286fc2aac7d440 | 2026-12-13T14:20Z | kamera 87 | NK NOVI JELKOVEC ŽUTI vs NK NOVI JELKOVEC BIJELI | kopija: tekmu "TIKA TAKA · KAMPUS BORONGAJ T2 · 2020 · NK NOVI JELKOVEC ŽUTI vs NK NOVI JELKOVEC BIJELI" već ima 6b1fc20801b24870ee5765b9
 - 6b24db3d78220a6e81edc58c | 2026-12-13T08:56Z | kamera 85 | NK TREŠNJEVKA B vs NK DUBRAVA VK | kopija: tekmu "TIKA TAKA · DUBRAVA · 2013 · NK TREŠNJEVKA B vs NK DUBRAVA VK" već ima 6b1fb1420d51b19106b23618
-- 6b24d68da27a37ebe5b2ce4a | 2026-12-13T10:55Z | kamera 85 | NK TRNJE vs NK DUBRAVA | kopija: tekmu "TIKA TAKA · DUBRAVA · 2015 · NK TRNJE vs NK DUBRAVA" već ima 6b1fb6a4ae944d801e456ce2
-- 6b24d1be74697b15ecc04c42 | 2026-12-13T09:55Z | kamera 85 | HRVATSKI DRAGOVOLJAC vs NK DUBRAVA | kopija: tekmu "TIKA TAKA · DUBRAVA · 2014 · HRVATSKI DRAGOVOLJAC vs NK DUBRAVA" već ima 6b1fb3dd0d51b19106b2530d
